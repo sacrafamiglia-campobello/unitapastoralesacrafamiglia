@@ -538,6 +538,8 @@ html[lang="en"] [data-lang-en]{display:revert}
   font-size:.78rem;font-weight:600;color:#fff;background:rgba(17,22,52,.55);backdrop-filter:blur(6px);
   border:1px solid rgba(255,255,255,.25);border-radius:100px;padding:.32rem .7rem}
 .church-card.event .count-badge svg{width:15px;height:15px}
+/* l'occhiello non passa sotto il contatore foto (su telefono le righe lunghe arrivavano sotto il badge) */
+.church-card.event:has(.count-badge) .kicker{display:block;padding-right:4.75rem}
 .church-card.event .more{margin-top:1.1rem;background:rgba(196,160,82,.16);border:1px solid rgba(220,192,130,.4);
   padding:.42rem .9rem;border-radius:100px}
 .church-card.event .more svg{width:16px;height:16px}
