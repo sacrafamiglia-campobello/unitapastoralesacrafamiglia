@@ -13,7 +13,7 @@ const SITE = 'https://www.unitapastoralesacrafamiglia.it';
 const ROOT = __dirname;
 const OG_DIR = path.join(ROOT, 'assets', 'img', 'avvisi', 'og');
 const STUB_DIR = path.join(ROOT, 'avviso');
-const CATS = { parrocchia: 'La nostra comunità', chiesa: 'Chiesa universale', vita: 'Vita concreta' };
+const CATS = { parrocchia: 'La nostra comunità', chiesa: 'Chiesa universale', vita: 'Vita concreta', viaggi: 'Viaggi e pellegrinaggi' };
 
 const html = fs.readFileSync(path.join(ROOT, 'fede-e-vita.html'), 'utf8');
 const strip = s => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();

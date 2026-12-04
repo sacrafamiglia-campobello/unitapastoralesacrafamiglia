@@ -10,9 +10,9 @@ repl = {
     "<title>Vita Parrocchiale — gruppi, catechesi e carità · Unità Pastorale Sacra Famiglia</title>":
         "<title>Fede e vita concreta — avvisi e informazioni utili · Unità Pastorale Sacra Famiglia</title>",
     'content="La vita della comunità dell\'Unità Pastorale Sacra Famiglia: catechesi, coro liturgico, ministranti, Caritas, gruppi giovani e famiglie, e i tempi forti dell\'anno liturgico a Campobello di Licata."':
-        'content="Avvisi della comunità, appuntamenti della Chiesa e informazioni utili per la vita di ogni giorno a Campobello di Licata: coro dei bambini «Matite Colorate», Coro del Sabato con chitarra, doposcuola gratuito, Oratorio Terza Età, presentazione dei libri sul Beato Rosario Livatino, anno pastorale, catechismo, corso di Cresima per gli adulti, festa dei bambini per Tutti i Santi, Rosario per la pace, Carta Dedicata a te, tempi di attesa del CUP."',
+        'content="Avvisi della comunità, appuntamenti della Chiesa e informazioni utili per la vita di ogni giorno a Campobello di Licata: viaggi e pellegrinaggi (Ss. Crocifisso di San Giovanni Gemini e Presepe Vivente di Cammarata, Fatima e Santiago de Compostela), coro dei bambini «Matite Colorate», Coro del Sabato con chitarra, doposcuola gratuito, Oratorio Terza Età, presentazione dei libri sul Beato Rosario Livatino, anno pastorale, catechismo, corso di Cresima per gli adulti, festa dei bambini per Tutti i Santi, Rosario per la pace, Carta Dedicata a te, tempi di attesa del CUP."',
     'content="vita parrocchiale campobello, catechesi, caritas, gruppi giovani, coro liturgico, ministranti, anno liturgico"':
-        'content="avvisi parrocchia campobello di licata, anno pastorale 2026 2027, iscrizioni catechismo, corso cresima adulti campobello, festa di tutti i santi bambini, ognissanti campobello di licata, coro bambini matite colorate, coro del sabato chitarra, doposcuola gratuito campobello di licata, oratorio giovanni paolo ii, oratorio terza età campobello, ricamo uncinetto tombolo, presentazione libri rosario livatino, il profumo dell’onestà don angelo chillura, rosario per la pace, carta dedicata a te 2026, cup tempi di attesa intramoenia"',
+        'content="avvisi parrocchia campobello di licata, pellegrinaggio crocifisso san giovanni gemini, presepe vivente cammarata 2027, pellegrinaggio fatima santiago de compostela 2027, viaggi parrocchia campobello,anno pastorale 2026 2027, iscrizioni catechismo, corso cresima adulti campobello, festa di tutti i santi bambini, ognissanti campobello di licata, coro bambini matite colorate, coro del sabato chitarra, doposcuola gratuito campobello di licata, oratorio giovanni paolo ii, oratorio terza età campobello, ricamo uncinetto tombolo, presentazione libri rosario livatino, il profumo dell’onestà don angelo chillura, rosario per la pace, carta dedicata a te 2026, cup tempi di attesa intramoenia"',
     'href="https://www.unitapastoralesacrafamiglia.it/vita-parrocchiale.html">': 'href="https://www.unitapastoralesacrafamiglia.it/fede-e-vita.html">',
     '<meta property="og:title" content="Vita Parrocchiale — gruppi, catechesi e carità">': '<meta property="og:title" content="Fede e vita concreta — avvisi e informazioni utili">',
     '<meta property="og:description" content="Catechesi, coro, ministranti, Caritas, gruppi giovani e famiglie: la comunità che cammina insieme.">':
@@ -82,6 +82,7 @@ CATS = {
   'parrocchia': ('La nostra comunità', 'Our community'),
   'chiesa': ('Chiesa universale', 'Universal Church'),
   'vita': ('Vita concreta', 'Everyday life'),
+  'viaggi': ('Viaggi e pellegrinaggi', 'Trips and pilgrimages'),
 }
 
 def li(items):
@@ -528,6 +529,117 @@ items.append(item('cup-tempi-di-attesa', 'vita', '', '', '', '', '', '',
   credit=f'<p class="fv-credit">{I["info"]}<span><span data-lang-it>Grafica</span><span data-lang-en>Artwork</span>: Giovanna Cutri · <span data-lang-it>le modalità possono variare da Regione a Regione: in caso di dubbi rivolgiti all\'URP dell\'ASP di Agrigento.</span><span data-lang-en>procedures may vary by Region: if in doubt, contact the URP of ASP Agrigento.</span></span></p>',
   evergreen=True))
 
+# ★ VIAGGI E PELLEGRINAGGI «…manchi solo tu» (sezione propria sopra la bacheca, richiesta di P. Marco del 3/12/2026).
+#   Stesse card degli avvisi (stato automatico, locandina, Condividi → avviso/<id>.html), categoria 'viaggi'.
+#   Per un nuovo viaggio: aggiungerlo a `trips` e alla sezione #viaggi-e-pellegrinaggi della home.
+trips = []
+INFO_MARCO = ("Per informazioni e prenotazioni rivolgetevi a <strong>P. Marco</strong> in parrocchia oppure <a href=\"contatti.html\">scriveteci</a>.",
+              "For information and bookings ask <strong>Fr. Marco</strong> at the parish or <a href=\"contatti.html\">write to us</a>.")
+
+# 1) Domenica 3 gennaio 2027 — Ss. Crocifisso di San Giovanni Gemini + pranzo + Presepe Vivente di Cammarata (€ 50)
+trips.append(item('pellegrinaggio-crocifisso-cammarata-2027', 'viaggi', '2027-01-03', '2027-01-03', '3', 'gennaio', 'January', '2027',
+  'pellegrinaggio-crocifisso-cammarata-2027', "Locandina dell'Unità Pastorale Sacra Famiglia di Campobello di Licata: domenica 3 gennaio 2027 pellegrinaggio al Santissimo Crocifisso di San Giovanni Gemini e Santa Messa, pranzo in ristorante e visita del Presepe Vivente di Cammarata, con le foto del Crocifisso, della corona di spine d'argento, del pullman e del presepe illuminato; 50 euro a persona, comprensivi di pullman, ristorante e ingresso al presepe",
+  'Pellegrinaggio al Ss. Crocifisso di San Giovanni Gemini e Presepe Vivente di Cammarata', 'Pilgrimage to the Holy Crucifix of San Giovanni Gemini and the Living Nativity of Cammarata',
+  [('cal', 'Domenica 3 gennaio 2027 · in pullman da Campobello di Licata', 'Sunday 3 January 2027 · by coach from Campobello di Licata'),
+   ('pin', 'San Giovanni Gemini e Cammarata (AG)', 'San Giovanni Gemini and Cammarata (Agrigento)')],
+  "Una giornata insieme per iniziare il nuovo anno: il <strong>pellegrinaggio al Santissimo Crocifisso di San Giovanni Gemini</strong> con la Santa Messa, il pranzo in ristorante e, nel pomeriggio, la visita del <strong>Presepe Vivente di Cammarata</strong>.",
+  "A day together to begin the new year: the <strong>pilgrimage to the Holy Crucifix of San Giovanni Gemini</strong> with Holy Mass, lunch at a restaurant and, in the afternoon, a visit to the <strong>Living Nativity of Cammarata</strong>.",
+  [("<strong>Pellegrinaggio al Ss. Crocifisso</strong> di San Giovanni Gemini e <strong>Santa Messa</strong>.", "<strong>Pilgrimage to the Holy Crucifix</strong> of San Giovanni Gemini and <strong>Holy Mass</strong>."),
+   ("<strong>Pranzo in ristorante</strong>.", "<strong>Lunch at a restaurant</strong>."),
+   ("Visita del <strong>Presepe Vivente di Cammarata</strong>.", "Visit to the <strong>Living Nativity of Cammarata</strong>."),
+   ("<strong>50,00 € a persona</strong>: la quota comprende pullman, ristorante e ingresso al presepe.", "<strong>€50.00 per person</strong>: the price includes coach, restaurant and entry to the nativity."),
+   INFO_MARCO],
+  extra=f'<blockquote class="fv-quote">{I["quote"]}<p><span data-lang-it>«Andiamo fino a Betlemme, vediamo questo avvenimento che il Signore ci ha fatto conoscere»</span><span data-lang-en>“Let us go to Bethlehem and see this thing that has happened, which the Lord has made known to us”</span> <cite>Lc 2,15</cite></p></blockquote>',
+  flag_it='50 € a persona', flag_en='€50 per person'))
+
+# 2) Fatima e Santiago de Compostela, 13–20 luglio 2027 (programma di Ecumenia · Oby Whan T.O.; prenotazioni da P. Marco)
+FATIMA_DAYS = [
+  ('1° giorno · martedì 13 luglio', 'Day 1 · Tuesday 13 July', 'Catania – Porto', 'Catania – Porto',
+   "Ritrovo dei partecipanti all'aeroporto di Catania, disbrigo delle formalità d'imbarco e partenza per Porto. Arrivo, incontro con la guida e trasferimento in hotel. Sistemazione nelle camere riservate, cena e pernottamento.",
+   "Meeting at Catania airport, check-in and departure for Porto. On arrival, meeting with the guide and transfer to the hotel. Room allocation, dinner and overnight stay."),
+  ('2° giorno · mercoledì 14 luglio', 'Day 2 · Wednesday 14 July', 'Porto – Fatima', 'Porto – Fatima',
+   "Prima colazione in hotel e visita guidata della città di Porto. Pranzo in ristorante. Nel pomeriggio partenza per Fatima. Arrivo e sistemazione nelle camere riservate dell'hotel. Cena e pernottamento.",
+   "Breakfast at the hotel and guided tour of Porto. Lunch at a restaurant. In the afternoon departure for Fatima. Arrival and room allocation at the hotel. Dinner and overnight stay."),
+  ('3° giorno · giovedì 15 luglio', 'Day 3 · Thursday 15 July', 'Fatima', 'Fatima',
+   "Pensione completa in hotel. Dopo la Santa Messa, partenza per la Via Crucis a Los Valinhos (luogo delle Apparizioni dell'Angelo e della Vergine) e visita di Aljustrel, villaggio natale di Lucia, Francesco e Giacinta.",
+   "Full board at the hotel. After Holy Mass, departure for the Way of the Cross at Los Valinhos (place of the apparitions of the Angel and of Our Lady) and visit to Aljustrel, the home village of Lucia, Francisco and Jacinta."),
+  ('4° giorno · venerdì 16 luglio', 'Day 4 · Friday 16 July', 'Fatima – Lisbona', 'Fatima – Lisbon',
+   "Prima colazione e partenza per Lisbona. Intera giornata dedicata alla visita della città: Piazza dos Restauradores, Piazza Don Pedro IV, quartiere d'Alfama con la chiesa di Sant'Antonio e la Cattedrale, Piazza del Commercio e Rossio. Pranzo. Nel pomeriggio il quartiere di Belém: esterno del Monastero dos Jerónimos, la Torre di Belém, simbolo della città, e il Monumento alle Scoperte. Rientro in serata a Fatima per la cena e il pernottamento.",
+   "Breakfast and departure for Lisbon. A full day visiting the city: Restauradores Square, Dom Pedro IV Square, the Alfama district with the church of St Anthony and the Cathedral, Commerce Square and Rossio. Lunch. In the afternoon the Belém district: the outside of the Jerónimos Monastery, the Belém Tower, symbol of the city, and the Monument to the Discoveries. Return to Fatima in the evening for dinner and overnight stay."),
+  ('5° giorno · sabato 17 luglio', 'Day 5 · Saturday 17 July', 'Fatima – Nazaré – Fatima', 'Fatima – Nazaré – Fatima',
+   "Pensione completa in hotel. Dopo la Santa Messa, possibilità di visitare il museo del Santuario. Nel pomeriggio partenza per Nazaré e visita guidata della caratteristica spiaggia, con sosta al Santuario della Madonna di Nazaré.",
+   "Full board at the hotel. After Holy Mass, an opportunity to visit the Sanctuary museum. In the afternoon departure for Nazaré and guided visit of its typical beach, with a stop at the Sanctuary of Our Lady of Nazaré."),
+  ('6° giorno · domenica 18 luglio', 'Day 6 · Sunday 18 July', 'Fatima – Coimbra – Santiago de Compostela', 'Fatima – Coimbra – Santiago de Compostela',
+   "Prima colazione e partenza per Coimbra: visita della famosa città universitaria e del Convento del Carmelo dove visse e morì Suor Lucia. Pranzo. Proseguimento per Santiago, sistemazione in hotel, cena e pernottamento.",
+   "Breakfast and departure for Coimbra: visit of the famous university town and of the Carmelite Convent where Sister Lucia lived and died. Lunch. Continuation to Santiago, hotel check-in, dinner and overnight stay."),
+  ('7° giorno · lunedì 19 luglio', 'Day 7 · Monday 19 July', 'Santiago de Compostela', 'Santiago de Compostela',
+   "Prima colazione. Mattinata dedicata alla visita guidata del centro storico, con la possibilità di partecipare alla <strong>Messa del Pellegrino</strong> nella Cattedrale dove si trova la Tomba dell'Apostolo Giacomo il Maggiore. Pranzo. Nel pomeriggio visita al Monte do Gozo (ultimo tratto del Cammino a piedi fino a Santiago, 6 km) e tempo libero. Cena e pernottamento.",
+   "Breakfast. Morning guided tour of the historic centre, with the opportunity to attend the <strong>Pilgrim's Mass</strong> in the Cathedral that holds the Tomb of the Apostle James the Greater. Lunch. In the afternoon visit to Monte do Gozo (the last stretch of the Way on foot to Santiago, 6 km) and free time. Dinner and overnight stay."),
+  ('8° giorno · martedì 20 luglio', 'Day 8 · Tuesday 20 July', 'Santiago – Braga – Porto – Catania', 'Santiago – Braga – Porto – Catania',
+   "Prima colazione e partenza per Braga: visita al Santuario del Bom Jesus. Pranzo in ristorante. Nel pomeriggio trasferimento all'aeroporto di Porto e partenza per Catania. Arrivo e fine dei servizi.",
+   "Breakfast and departure for Braga: visit to the Sanctuary of Bom Jesus. Lunch at a restaurant. In the afternoon transfer to Porto airport and departure for Catania. Arrival and end of services."),
+]
+def fatima_program():
+    days = ''.join(f'<li class="imm-day{" is-feast" if i == 6 else ""}"><div class="imm-day-h"><b><span data-lang-it>{d_it}</span><span data-lang-en>{d_en}</span></b>'
+                   f'<em><span data-lang-it>{r_it}</span><span data-lang-en>{r_en}</span></em></div>'
+                   f'<p class="imm-note"><span data-lang-it>{t_it}</span><span data-lang-en>{t_en}</span></p></li>'
+                   for i, (d_it, d_en, r_it, r_en, t_it, t_en) in enumerate(FATIMA_DAYS))
+    inc = li([("Volo Catania – Porto e ritorno.", "Return flight Catania – Porto."),
+              ("Hotel 4 stelle in camera doppia.", "4-star hotel in a double room."),
+              ("Pensione completa come da programma, con ½ di acqua e ¼ di vino ai pasti, dalla cena del primo giorno al pranzo dell'ultimo.", "Full board as per programme, with ½ litre of water and ¼ litre of wine with meals, from dinner on day 1 to lunch on the last day."),
+              ("Pullman e guida/accompagnatore in lingua italiana per tutto l'itinerario.", "Coach and Italian-speaking guide/escort for the whole itinerary."),
+              ("Spese di gestione pratica e assicurazione medico-bagaglio.", "Booking fees and medical and luggage insurance.")])
+    exc = li([("Assicurazione annullamento viaggio (facoltativa, consigliata).", "Trip cancellation insurance (optional, recommended)."),
+              ("Mance, facchinaggi, <strong>tutti gli ingressi</strong>, escursioni facoltative ed extra personali.", "Tips, porterage, <strong>all entrance fees</strong>, optional excursions and personal extras."),
+              ("Quanto non indicato alla voce «la quota comprende».", "Anything not listed under “the price includes”.")])
+    return f'''<details class="imm-program">
+              <summary><span data-lang-it>Il programma giorno per giorno</span><span data-lang-en>The programme day by day</span></summary>
+              <ol class="imm-days">{days}</ol>
+            </details>
+            <details class="imm-program">
+              <summary><span data-lang-it>Cosa comprende la quota · voli · documenti</span><span data-lang-en>What the price includes · flights · documents</span></summary>
+              <div class="trip-terms">
+                <p class="trip-terms-h"><span data-lang-it>La quota comprende</span><span data-lang-en>The price includes</span></p>
+                <ul class="fv-facts">{inc}</ul>
+                <p class="trip-terms-h"><span data-lang-it>La quota non comprende</span><span data-lang-en>The price does not include</span></p>
+                <ul class="fv-facts">{exc}</ul>
+                <p class="trip-terms-h"><span data-lang-it>Voli previsti (soggetti a variazioni)</span><span data-lang-en>Scheduled flights (subject to change)</span></p>
+                <ul class="fv-facts">{li([("Andata 13 luglio · Catania 16:50 → Porto 19:15", "Outbound 13 July · Catania 4:50 pm → Porto 7:15 pm"), ("Ritorno 20 luglio · Porto 19:50 → Catania 00:05", "Return 20 July · Porto 7:50 pm → Catania 00:05")])}</ul>
+                <p class="trip-terms-h"><span data-lang-it>Da sapere</span><span data-lang-en>Good to know</span></p>
+                <ul class="fv-facts">{li([("Serve la <strong>carta d'identità valida per l'espatrio</strong>.", "You need an <strong>identity card valid for travel abroad</strong>."), ("Orari dei voli e ordine delle visite potrebbero subire variazioni.", "Flight times and the order of visits may change.")])}</ul>
+              </div>
+            </details>'''
+
+trips.append(item('fatima-santiago-2027', 'viaggi', '2027-07-13', '2027-07-20', '13', 'luglio', 'July', '2027',
+  'fatima-santiago-2027', "Programma del pellegrinaggio «Fatima e Santiago de Compostela dal 13 al 20 luglio 2027»: la statua della Madonna di Fatima tra la folla dei pellegrini, i bordoni con le conchiglie davanti alla Cattedrale di Santiago e il programma degli otto giorni con la quota",
+  'Pellegrinaggio a Fatima e Santiago de Compostela', 'Pilgrimage to Fatima and Santiago de Compostela',
+  [('cal', 'Dal 13 al 20 luglio 2027 · 8 giorni in aereo da Catania', 'From 13 to 20 July 2027 · 8 days by air from Catania'),
+   ('pin', 'Porto, Fatima, Lisbona, Nazaré, Coimbra, Santiago de Compostela, Braga', 'Porto, Fatima, Lisbon, Nazaré, Coimbra, Santiago de Compostela, Braga')],
+  "Otto giorni sulle strade della fede tra <strong>Portogallo e Spagna</strong>: il Santuario di <strong>Fatima</strong>, la Via Crucis a Los Valinhos e Aljustrel, Lisbona e Coimbra, fino alla Tomba dell'Apostolo Giacomo a <strong>Santiago de Compostela</strong>, con la Messa del Pellegrino.",
+  "Eight days on the roads of faith between <strong>Portugal and Spain</strong>: the Sanctuary of <strong>Fatima</strong>, the Way of the Cross at Los Valinhos and Aljustrel, Lisbon and Coimbra, all the way to the Tomb of the Apostle James in <strong>Santiago de Compostela</strong>, with the Pilgrim's Mass.",
+  [("Volo da <strong>Catania</strong> per Porto, <strong>hotel 4 stelle</strong> e pensione completa, pullman e guida in italiano.", "Flight from <strong>Catania</strong> to Porto, <strong>4-star hotels</strong> and full board, coach and Italian-speaking guide."),
+   ("Serve la <strong>carta d'identità valida per l'espatrio</strong>.", "You need an <strong>identity card valid for travel abroad</strong>."),
+   INFO_MARCO],
+  extra=fatima_program() + f'<blockquote class="fv-quote">{I["quote"]}<p><span data-lang-it>«Alla fine, il mio Cuore Immacolato trionferà»</span><span data-lang-en>“In the end, my Immaculate Heart will triumph”</span> <cite><span data-lang-it>Madonna di Fatima, 1917</span><span data-lang-en>Our Lady of Fatima, 1917</span></cite></p></blockquote>',
+  credit=f'<p class="fv-credit">{I["info"]}<span><span data-lang-it>Organizzazione tecnica:</span><span data-lang-en>Tour operator:</span> Ecumenia di Oby Whan T.O.</span></p>',
+  flag_it='8 giorni', flag_en='8 days'))
+
+viaggi = f'''<!-- ===== VIAGGI E PELLEGRINAGGI «…manchi solo tu» ===== -->
+<section class="pad bg-paper" id="viaggi-e-pellegrinaggi">
+  <div class="container">
+    <div class="section-head center trip-head" data-reveal>
+      <span class="eyebrow center"><span data-lang-it>Viaggi e Pellegrinaggi</span><span data-lang-en>Trips and Pilgrimages</span></span>
+      <h2 data-lang-it>…manchi solo tu!</h2><h2 data-lang-en>…all we need is you!</h2>
+      <p class="lead" data-lang-it>In cammino insieme, come comunità: giornate e viaggi per pregare, scoprire luoghi di fede e stare in compagnia.</p>
+      <p class="lead" data-lang-en>On the road together, as a community: days out and journeys to pray, discover places of faith and enjoy each other's company.</p>
+    </div>
+    <div class="fv-timeline">{''.join(trips)}
+    </div>
+  </div>
+</section>
+
+'''
+
 main = f'''<section class="page-hero">
   <div class="hero-glow"></div>
   <div class="container">
@@ -572,8 +684,9 @@ lightbox = '''<!-- ===== LOCANDINA A SCHERMO INTERO ===== -->
   var items = [].slice.call(document.querySelectorAll('.fv-item'));
   function d(s) { var p = s.split('-'); return new Date(+p[0], p[1] - 1, +p[2]); }
   function paint() {
-    var nextDone = false;
+    var nextDone = {};
     items.forEach(function (it) {
+      var box = it.closest('section').id;
       var st = it.querySelector('.fv-status');
       it.classList.remove('is-past', 'is-next');
       if (it.dataset.weekly) {
@@ -589,22 +702,23 @@ lightbox = '''<!-- ===== LOCANDINA A SCHERMO INTERO ===== -->
         var n = Math.round((s - now) / DAY);
         txt = n === 1 ? (en() ? 'Tomorrow' : 'Domani') : (en() ? 'In ' + n + ' days' : 'Tra ' + n + ' giorni'); cls = 'soon';
       }
-      if (cls !== 'past' && !nextDone) { it.classList.add('is-next'); nextDone = true; }
+      if (cls !== 'past' && !nextDone[box]) { it.classList.add('is-next'); nextDone[box] = true; }
       st.textContent = txt; st.className = 'fv-status ' + cls; st.hidden = false;
     });
   }
   paint();
   document.querySelectorAll('.lang-toggle button').forEach(function (b) { b.addEventListener('click', function () { setTimeout(paint, 0); }); });
 
-  // filtri
-  var counts = { all: items.length };
-  items.forEach(function (it) { counts[it.dataset.cat] = (counts[it.dataset.cat] || 0) + 1; });
+  // filtri (solo la bacheca #avvisi: i viaggi hanno la loro sezione)
+  var fitems = [].slice.call(document.querySelectorAll('#avvisi .fv-item'));
+  var counts = { all: fitems.length };
+  fitems.forEach(function (it) { counts[it.dataset.cat] = (counts[it.dataset.cat] || 0) + 1; });
   document.querySelectorAll('[data-count]').forEach(function (b) { b.textContent = counts[b.dataset.count] || 0; });
   document.querySelectorAll('[data-filter]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var f = btn.dataset.filter;
       document.querySelectorAll('[data-filter]').forEach(function (b) { var on = b === btn; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
-      items.forEach(function (it) { it.hidden = !(f === 'all' || it.dataset.cat === f); });
+      fitems.forEach(function (it) { it.hidden = !(f === 'all' || it.dataset.cat === f); });
     });
   });
 
@@ -752,6 +866,23 @@ ld.append({"@context": "https://schema.org", "@type": "Event", "name": "Famiglia
    "description": "Incontro per famiglie «Famiglia e Intelligenza Artificiale. Educare, proteggere, crescere insieme in un mondo che cambia»: venerdì 18 dicembre 2026 alle 18:30 nella Chiesa di San Giuseppe. Relatore il Prof. Francesco Pira, Associato di Sociologia all'Università di Messina. Ingresso libero.",
    "performer": {"@type": "Person", "name": "Francesco Pira"},
    "organizer": org, "isAccessibleForFree": True})
+ld.append({"@context": "https://schema.org", "@type": "Event", "name": "Pellegrinaggio al Ss. Crocifisso di San Giovanni Gemini e visita del Presepe Vivente di Cammarata",
+   "startDate": "2027-01-03", "endDate": "2027-01-03", "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": [{"@type": "Place", "name": "Santuario del Santissimo Crocifisso", "address": {"@type": "PostalAddress", "addressLocality": "San Giovanni Gemini", "addressRegion": "AG", "addressCountry": "IT"}},
+                {"@type": "Place", "name": "Presepe Vivente di Cammarata", "address": {"@type": "PostalAddress", "addressLocality": "Cammarata", "addressRegion": "AG", "addressCountry": "IT"}}],
+   "image": "https://www.unitapastoralesacrafamiglia.it/assets/img/avvisi/pellegrinaggio-crocifisso-cammarata-2027.jpg",
+   "description": "Domenica 3 gennaio 2027: pellegrinaggio in pullman da Campobello di Licata al Santissimo Crocifisso di San Giovanni Gemini e Santa Messa, pranzo in ristorante e visita del Presepe Vivente di Cammarata. 50 euro a persona, comprensivi di pullman, ristorante e ingresso al presepe. Informazioni e prenotazioni da P. Marco.",
+   "offers": {"@type": "Offer", "price": "50.00", "priceCurrency": "EUR", "url": "https://www.unitapastoralesacrafamiglia.it/fede-e-vita.html#pellegrinaggio-crocifisso-cammarata-2027"},
+   "organizer": org, "isAccessibleForFree": False})
+ld.append({"@context": "https://schema.org", "@type": "Event", "name": "Pellegrinaggio a Fatima e Santiago de Compostela",
+   "startDate": "2027-07-13", "endDate": "2027-07-20", "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": [{"@type": "Place", "name": "Santuario di Fatima", "address": {"@type": "PostalAddress", "addressLocality": "Fátima", "addressCountry": "PT"}},
+                {"@type": "Place", "name": "Cattedrale di Santiago de Compostela", "address": {"@type": "PostalAddress", "addressLocality": "Santiago de Compostela", "addressCountry": "ES"}}],
+   "image": "https://www.unitapastoralesacrafamiglia.it/assets/img/avvisi/fatima-santiago-2027.jpg",
+   "description": "Dal 13 al 20 luglio 2027, in aereo da Catania: Porto, Fatima (Via Crucis a Los Valinhos e Aljustrel), Lisbona, Nazaré, Coimbra, Santiago de Compostela con la Messa del Pellegrino e Braga. Hotel 4 stelle, pensione completa, pullman e guida in italiano. Informazioni e prenotazioni da P. Marco.",
+   "organizer": org})
 ld_html =''.join('<script type="application/ld+json">\n' + json.dumps(x, ensure_ascii=False) + '\n</script>\n' for x in ld)
 
 S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'
@@ -848,12 +979,13 @@ main = main.replace('''    <p class="lead" data-lang-en>Community events, the vo
 ''', '''    <p class="lead" data-lang-en>Community events, the voice of the Church and information that helps in everyday life: because the Gospel becomes real closeness.</p>
     <div class="hero-cta" style="display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem">
       <a class="btn btn-gold" href="#avvisi"><span data-lang-it>Gli avvisi</span><span data-lang-en>Notices</span></a>
+      <a class="btn btn-ghost-light" href="#viaggi-e-pellegrinaggi"><span data-lang-it>Viaggi e pellegrinaggi</span><span data-lang-en>Trips and pilgrimages</span></a>
       <a class="btn btn-ghost-light" href="#in-chiesa"><span data-lang-it>Come stare in chiesa</span><span data-lang-en>How to be in church</span></a>
     </div>
 ''', 1)
 assert 'hero-cta' in main
 
-page = (head + '<link rel="stylesheet" href="assets/css/style.css">\n' + ld_html + '</head>\n' + header + main + ic + footer + lightbox)
+page = (head + '<link rel="stylesheet" href="assets/css/style.css">\n' + ld_html + '</head>\n' + header + main.replace('<!-- ===== BACHECA IN ORDINE CRONOLOGICO ===== -->', viaggi + '<!-- ===== BACHECA IN ORDINE CRONOLOGICO ===== -->', 1) + ic + footer + lightbox)
 open('fede-e-vita.html', 'w', encoding='utf-8').write(page)
 for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
     json.loads(b)

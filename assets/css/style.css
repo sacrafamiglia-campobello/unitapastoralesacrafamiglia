@@ -1203,3 +1203,31 @@ html[lang=en] .imm-strip li.is-today .t::after{content:" · today"}
   .hero-event{font-size:.82rem}
   .imm-day li{grid-template-columns:2.8rem 1fr}
 }
+
+/* ---------- Viaggi e Pellegrinaggi «…manchi solo tu» (fede-e-vita #viaggi-e-pellegrinaggi + home) ---------- */
+.fv-tag.viaggi{background:rgba(95,127,184,.14);color:#3d5a92}
+.trip-head .eyebrow{font-size:.9rem;letter-spacing:.26em}
+.trip-head h2{font-style:italic;font-weight:600;font-size:clamp(2.5rem,6vw,4.2rem);line-height:1.05;margin-top:.5rem;
+  background:linear-gradient(120deg,var(--gold-deep),var(--gold) 45%,var(--indigo) 120%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.trip-terms{padding:0 1.1rem 1.1rem}
+.trip-terms .fv-facts{margin-top:.4rem}
+.trip-terms-h{margin-top:1rem!important;font-size:.72rem!important;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep)!important}
+.trip-terms-h:first-child{margin-top:.2rem!important}
+#viaggi-e-pellegrinaggi .fv-timeline{margin-top:0}
+/* home */
+.trip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem}
+.trip-card{display:grid;grid-template-columns:42% 1fr;background:var(--paper);border:1px solid var(--line-gold);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .35s,box-shadow .35s}
+.trip-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.trip-card .trip-img{position:relative;display:block;background:var(--indigo-2);min-height:100%}
+.trip-card .trip-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.trip-card .trip-date{position:absolute;left:.8rem;top:.8rem;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#2a2109;border-radius:12px;padding:.45rem .7rem;text-align:center;line-height:1.05;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.trip-card .trip-date b{display:block;font:600 1.6rem/1 var(--ff-display)}
+.trip-card .trip-date small{display:block;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.trip-body{padding:1.4rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.7rem}
+.trip-body h3{font-size:1.45rem;line-height:1.15}
+.trip-body .trip-where{display:flex;gap:.45rem;align-items:flex-start;font-size:.9rem;color:var(--muted)}
+.trip-body .trip-where svg{width:16px;height:16px;flex:none;margin-top:.15rem;color:var(--gold-deep)}
+.trip-body .trip-price{align-self:flex-start;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);background:rgba(196,160,82,.14);padding:.35rem .75rem;border-radius:100px}
+.trip-body .btn{margin-top:auto;align-self:flex-start}
+@media (max-width:980px){.trip-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.trip-card{grid-template-columns:1fr}.trip-card .trip-img{aspect-ratio:4/3;min-height:0}}
