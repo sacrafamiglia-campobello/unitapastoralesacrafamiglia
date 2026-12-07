@@ -232,6 +232,44 @@ items.append(item('festa-immacolata-2026', 'parrocchia', '2026-11-29', '2026-12-
   flag_it='Festa della comunità', flag_en='Community feast',
   badge=(None, '29 nov', '29 Nov', '8 dic', '8 Dec'), wico='cal'))
 
+# ★ Processione dell'Immacolata — martedì 8 dicembre 2026, dopo la Messa delle 18:00, partenza e rientro a Gesù e Maria.
+#   Mappa del parroco (images/avvisi/percorso-processione-immacolata-2026.jpg, ritagliata dalla foto del foglio) +
+#   immagine del simulacro col nuovo mantello (images/avvisi/processione-immacolata-2026.jpg = locandina/anteprima social).
+PROC_VIE = ['Via Napoli', 'Via Mazzini', 'Via Nicotera', 'Via Montenero', 'Via Libertà', 'Via Gen. Medici', 'Via Solferino',
+            'Via Montenero', 'Largo Martiri di Modena', 'Via della Resistenza', 'Via Taranto', 'Via Indipendenza', 'Via Montalbo',
+            'Via XXI Aprile', "Via D'Azeglio", 'Via Cascino', 'Via Vittorio Emanuele', 'Via Napoli']
+
+def proc_route():
+    vie = ''.join(f'<li>{v}</li>' for v in PROC_VIE)
+    return f'''<div class="proc-route">
+              <button class="proc-map" type="button" data-poster="assets/img/avvisi/percorso-processione-immacolata-2026.jpg" data-caption-it="Il percorso della processione dell'Immacolata · martedì 8 dicembre 2026" data-caption-en="The route of the Immaculate Conception procession · Tuesday 8 December 2026" aria-label="Apri la mappa del percorso della processione">
+                <img src="assets/img/avvisi/percorso-processione-immacolata-2026-t.jpg" alt="Mappa di Campobello di Licata con il percorso della processione dell'Immacolata segnato in verde, dalla Chiesa di Gesù e Maria in Via Napoli fino alla Chiesa di San Giuseppe e ritorno" loading="lazy" width="560" height="776">
+                <span class="fv-zoom">{I["zoom"]}<span data-lang-it>Ingrandisci la mappa</span><span data-lang-en>Enlarge the map</span></span>
+              </button>
+              <div class="proc-steps">
+                <p class="proc-h">{I["pin"]}<span data-lang-it>Le vie del percorso</span><span data-lang-en>The streets of the route</span></p>
+                <ol class="proc-list">
+                  <li class="proc-end"><span data-lang-it>Partenza: Chiesa di Gesù e Maria</span><span data-lang-en>Start: Church of Gesù e Maria</span></li>
+                  {vie}
+                  <li class="proc-end"><span data-lang-it>Rientro: Chiesa di Gesù e Maria</span><span data-lang-en>Return: Church of Gesù e Maria</span></li>
+                </ol>
+              </div>
+            </div>
+            <div class="proc-tradition">{I["heart"]}<p><span data-lang-it><strong>Secondo la nostra bella tradizione</strong>, chi vuole può accogliere il passaggio della Madre Celeste mettendo alle finestre e ai balconi <strong>coperte o lenzuola bianche, luci e altarini</strong>. Dio ci benedica.</span><span data-lang-en><strong>Following our beautiful tradition</strong>, anyone who wishes can welcome the passing of our Heavenly Mother by hanging <strong>white blankets or sheets, lights and small altars</strong> from windows and balconies. God bless us.</span></p></div>'''
+
+items.append(item('processione-immacolata-2026', 'parrocchia', '2026-12-08', '2026-12-08', '8', 'dicembre', 'December', '2026',
+  'processione-immacolata-2026', "Il simulacro dell'Immacolata della Chiesa di Gesù e Maria con il nuovo mantello di velluto blu ricamato in oro, la corona e l'aureola di dodici stelle, tra gigli bianchi, rose gialle e due lumi accesi",
+  "Processione dell'Immacolata: il percorso", 'Procession of the Immaculate Conception: the route',
+  [('clock', 'Martedì 8 dicembre · dopo la Santa Messa delle 18:00', 'Tuesday 8 December · after the 6 pm Holy Mass'),
+   ('pin', 'Partenza e rientro: Chiesa di Gesù e Maria', 'Start and return: Church of Gesù e Maria')],
+  "Nella sera della Solennità il <strong>Simulacro dell'Immacolata</strong> esce dalla Chiesa di Gesù e Maria e attraversa le vie del paese, passando anche davanti alla Chiesa di San Giuseppe, per tornare poi a Gesù e Maria. Ecco il percorso, con la mappa da ingrandire.",
+  "On the evening of the Solemnity the <strong>statue of the Immaculate Virgin</strong> leaves the Church of Gesù e Maria and passes through the streets of the town, including in front of the Church of San Giuseppe, before returning to Gesù e Maria. Here is the route, with a map you can enlarge.",
+  [("La processione segue la <strong>Santa Messa delle 18:00</strong>, animata dal Coro polifonico «Alma Laetitia Cantorum», con la presenza delle Autorità civili e militari.", "The procession follows the <strong>6 pm Holy Mass</strong>, with the polyphonic choir “Alma Laetitia Cantorum”, in the presence of the civil and military authorities."),
+   ("Prima che il Simulacro rientri in chiesa, <strong>Atto di affidamento della città alla Vergine Immacolata</strong>.", "Before the statue re-enters the church, <strong>Act of entrustment of the town to the Immaculate Virgin</strong>."),
+   ("Il programma completo della festa è nell'avviso <a href=\"#festa-immacolata-2026\">Festa dell'Immacolata 2026</a>.", "The full programme of the feast is in the notice <a href=\"#festa-immacolata-2026\">Feast of the Immaculate Conception 2026</a>.")],
+  extra=proc_route() + f'<blockquote class="fv-quote">{I["quote"]}<p><span data-lang-it>«Tutta bella sei, o Maria, e macchia originale non è in te»</span><span data-lang-en>“You are all beautiful, O Mary, and the original stain is not in you”</span> <cite>Tota pulchra</cite></p></blockquote>',
+  flag_it='Percorso e mappa', flag_en='Route and map'))
+
 
 # 0) Coro dei bambini «Matite Colorate» — ogni venerdì 18:15, iscrizioni aperte
 items.append(item('coro-matite-colorate', 'parrocchia', '', '', '', '', '', '',
@@ -851,6 +889,12 @@ ld.append({"@context": "https://schema.org", "@type": "Event", "name": "Festa de
    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": place("Chiesa di Gesù e Maria", "Via Napoli"),
    "image": "https://www.unitapastoralesacrafamiglia.it/assets/img/avvisi/festa-immacolata-2026.jpg",
    "description": "Dal 29 novembre all'8 dicembre 2026: ogni giorno Rosario e Novena e Santa Messa, con giornate dedicate a famiglie, anziani e nonni, ammalati, vita e carità, emigranti e disoccupati, vocazioni, imprenditori e lavoratori. Lunedì 7 dicembre alle 19:45 falò dell'Immacolata e tradizionale muffulittata; martedì 8 dicembre Messe alle 9:30, 11:00 (solenne, presieduta dal Vescovo emerito di Nicosia don Salvatore Muratore) e 18:00, poi la processione e l'Atto di affidamento della città alla Vergine Immacolata.",
+   "organizer": org, "isAccessibleForFree": True})
+ld.append({"@context": "https://schema.org", "@type": "Event", "name": "Processione dell'Immacolata 2026 per le vie di Campobello di Licata",
+   "startDate": "2026-12-08", "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": place("Chiesa di Gesù e Maria", "Via Napoli"),
+   "image": "https://www.unitapastoralesacrafamiglia.it/assets/img/avvisi/processione-immacolata-2026.jpg",
+   "description": "Martedì 8 dicembre 2026, dopo la Santa Messa delle 18:00, processione con il Simulacro dell'Immacolata dalla Chiesa di Gesù e Maria per " + ", ".join(PROC_VIE) + " e rientro nella Chiesa di Gesù e Maria, con l'Atto di affidamento della città alla Vergine Immacolata. Secondo tradizione, al passaggio si espongono coperte o lenzuola bianche, luci e altarini.",
    "organizer": org, "isAccessibleForFree": True})
 ld.append({"@context": "https://schema.org", "@type": "Event", "name": "Giornata contro la violenza sulle donne — Adorazione, Santa Messa di preghiera per le vittime e marcia silenziosa",
    "startDate": "2026-11-25T16:30:00+01:00", "eventStatus": "https://schema.org/EventScheduled",

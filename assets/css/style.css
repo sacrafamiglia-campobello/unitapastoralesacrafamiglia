@@ -1231,3 +1231,33 @@ html[lang=en] .imm-strip li.is-today .t::after{content:" · today"}
 .trip-body .btn{margin-top:auto;align-self:flex-start}
 @media (max-width:980px){.trip-grid{grid-template-columns:1fr}}
 @media (max-width:560px){.trip-card{grid-template-columns:1fr}.trip-card .trip-img{aspect-ratio:4/3;min-height:0}}
+
+/* ===== Processione dell'Immacolata (8/12/2026): percorso in Fede e vita + richiamo in home ===== */
+.proc-route{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:1.1rem;margin:1.1rem 0 .9rem;align-items:start}
+.proc-map{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line-gold);border-radius:14px;overflow:hidden;cursor:zoom-in;background:#fff}
+.proc-map img{display:block;width:100%;height:auto;transition:transform .8s var(--ease)}
+.proc-map:hover img{transform:scale(1.04)}
+.proc-map:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.proc-h{display:flex;align-items:center;gap:.4rem;margin:0 0 .6rem!important;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep)}
+.proc-h svg{width:16px;height:16px;flex:none}
+.proc-list{list-style:none;margin:0;padding:0;counter-reset:via;position:relative}
+.proc-list::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;width:2px;background:linear-gradient(var(--gold-2),var(--gold))}
+.proc-list li{position:relative;padding:.22rem 0 .22rem 2.1rem;font-size:.92rem;line-height:1.35;color:var(--ink)}
+.proc-list li:not(.proc-end){counter-increment:via}
+.proc-list li::before{content:counter(via);position:absolute;left:0;top:.18rem;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+  font-size:.68rem;font-weight:700;background:#fff;color:var(--gold-deep);border:2px solid var(--gold)}
+.proc-list li.proc-end{font-weight:700;color:var(--indigo)}
+.proc-list li.proc-end::before{content:"✝";background:var(--indigo);color:var(--gold-2);border-color:var(--indigo);font-size:.75rem}
+.proc-tradition{display:flex;gap:.7rem;align-items:flex-start;padding:.9rem 1rem;border-radius:12px;background:rgba(196,160,82,.12);border:1px solid var(--line-gold);margin:.4rem 0 1rem}
+.proc-tradition svg{width:20px;height:20px;flex:none;color:var(--gold-deep);margin-top:.1rem}
+.proc-tradition p{margin:0!important;font-size:.93rem;line-height:1.55}
+@media (max-width:640px){.proc-route{grid-template-columns:1fr}.proc-map{max-width:340px}}
+/* richiamo in home, dentro la sezione scura dell'Immacolata */
+.imm-route{display:grid;grid-template-columns:96px 1fr;gap:1rem;align-items:center;margin:0 0 1.5rem;padding:.8rem;border-radius:16px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(220,192,130,.45);color:#fff;text-decoration:none;transition:background .3s,transform .3s}
+.imm-route:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.imm-route img{width:96px;height:120px;object-fit:cover;object-position:50% 40%;border-radius:10px;background:#fff}
+.imm-route .k{display:block;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);font-weight:700;margin-bottom:.25rem}
+.imm-route b{display:block;font-family:var(--ff-display);font-size:1.35rem;line-height:1.15;margin-bottom:.3rem}
+.imm-route .v{display:block;font-size:.84rem;color:#cdd0e6;line-height:1.5}
+.imm-route .go{display:inline-flex;margin-top:.45rem;font-size:.82rem;font-weight:700;color:var(--gold-2)}
