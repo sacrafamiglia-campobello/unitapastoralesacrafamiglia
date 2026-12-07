@@ -267,7 +267,7 @@ items.append(item('processione-immacolata-2026', 'parrocchia', '2026-12-08', '20
   [("La processione segue la <strong>Santa Messa delle 18:00</strong>, animata dal Coro polifonico «Alma Laetitia Cantorum», con la presenza delle Autorità civili e militari.", "The procession follows the <strong>6 pm Holy Mass</strong>, with the polyphonic choir “Alma Laetitia Cantorum”, in the presence of the civil and military authorities."),
    ("Prima che il Simulacro rientri in chiesa, <strong>Atto di affidamento della città alla Vergine Immacolata</strong>.", "Before the statue re-enters the church, <strong>Act of entrustment of the town to the Immaculate Virgin</strong>."),
    ("Il programma completo della festa è nell'avviso <a href=\"#festa-immacolata-2026\">Festa dell'Immacolata 2026</a>.", "The full programme of the feast is in the notice <a href=\"#festa-immacolata-2026\">Feast of the Immaculate Conception 2026</a>.")],
-  extra=proc_route() + f'<blockquote class="fv-quote">{I["quote"]}<p><span data-lang-it>«Tutta bella sei, o Maria, e macchia originale non è in te»</span><span data-lang-en>“You are all beautiful, O Mary, and the original stain is not in you”</span> <cite>Tota pulchra</cite></p></blockquote>',
+  extra=proc_route(),
   flag_it='Percorso e mappa', flag_en='Route and map'))
 
 
