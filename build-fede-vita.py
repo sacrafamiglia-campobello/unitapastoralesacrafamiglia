@@ -171,7 +171,7 @@ NAT_DAYS = [
     ('16:45', 'Confessioni, fino alle 19:00', 'Confessions, until 7 pm'),
     ('20:00', '<strong>Santa Messa della Vigilia di Natale</strong>', '<strong>Christmas Eve Holy Mass</strong>')], '', ''),
   (' is-feast', 'Venerdì 25 dicembre', 'Friday 25 December', 'Natale del Signore', 'The Nativity of the Lord', '', '',
-   messe(('9:30', 'gm'), ('11:00', 'sg'), ('18:00', 'gm'), ('18:30', 'sg')), '', ''),
+   messe(('9:30', 'gm'), ('11:00', 'sg'), ('18:00', 'gm')), '', ''),
   ('', 'Sabato 26 dicembre', 'Saturday 26 December', 'Apertura del Presepe Vivente', 'Opening of the Living Nativity', '', '', [
     *messe(('17:30', 'gm')),
     ('18:30', '<strong>Inaugurazione e apertura del Presepe Vivente</strong>', '<strong>Inauguration and opening of the Living Nativity</strong>')], '', ''),
@@ -221,7 +221,7 @@ items.append(item('natale-2026', 'parrocchia', '2026-12-16', '2027-01-10', '', '
   "The Pastoral Unit prepares for the <strong>Nativity of the Lord</strong> with the Novena, in church and in people's homes, and celebrates together until the Baptism of the Lord: Christmas Eve Mass, the Living Nativity, the <strong>Feast of the Holy Family</strong> that gives our community its name, the tombola night, the year-end <em>Te Deum</em>, the pilgrimage and the Epiphany with the Three Kings.",
   [("<strong>Novena dal 16 al 24 dicembre</strong>: ore 17:00 Rosario e ore 17:30 Santa Messa con la Novena, secondo l'alternanza delle parrocchie; nei quartieri, presso le famiglie che lo chiedono al Parroco.", "<strong>Novena from 16 to 24 December</strong>: 5 pm Rosary and 5:30 pm Holy Mass with the Novena, alternating between the parishes; in the neighbourhoods, in the homes of families who ask the parish priest."),
    ("<strong>Vigilia, giovedì 24 dicembre</strong> (Gesù e Maria): confessioni dalle 16:45 alle 19:00 e alle <strong>20:00</strong> la Messa della Vigilia.", "<strong>Christmas Eve, Thursday 24 December</strong> (Gesù e Maria): confessions from 4:45 to 7 pm and at <strong>8 pm</strong> Christmas Eve Mass."),
-   ("<strong>Natale, venerdì 25 dicembre</strong>: Sante Messe alle 9:30 e 18:00 a Gesù e Maria, alle 11:00 e 18:30 a San Giuseppe.", "<strong>Christmas Day, Friday 25 December</strong>: Holy Mass at 9:30 am and 6 pm at Gesù e Maria, at 11 am and 6:30 pm at San Giuseppe."),
+   ("<strong>Natale, venerdì 25 dicembre</strong>: Sante Messe alle 9:30 e 18:00 a Gesù e Maria, alle 11:00 a San Giuseppe.", "<strong>Christmas Day, Friday 25 December</strong>: Holy Mass at 9:30 am and 6 pm at Gesù e Maria, at 11 am at San Giuseppe."),
    ("<strong>Domenica 27 dicembre, Festa della Sacra Famiglia</strong>: rinnovo delle promesse matrimoniali e benedizione delle famiglie.", "<strong>Sunday 27 December, Feast of the Holy Family</strong>: renewal of marriage vows and blessing of families.")],
   extra=nat_program() + f'<blockquote class="fv-quote">{I["quote"]}<p><span data-lang-it>«Oggi, nella città di Davide, è nato per voi un Salvatore, che è Cristo Signore»</span><span data-lang-en>“To you is born this day in the city of David a Saviour, who is Christ the Lord”</span> <cite>Lc 2,11</cite></p></blockquote>',
   flag_it='Tempo di Natale', flag_en='Christmas season',
@@ -964,7 +964,7 @@ ld.append({"@context": "https://schema.org", "@type": "Event", "name": "Natale 2
    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
    "location": [place("Chiesa di Gesù e Maria", "Via Napoli"), place("Chiesa di San Giuseppe", "Piazza San Giuseppe")],
    "image": "https://www.unitapastoralesacrafamiglia.it/assets/img/avvisi/natale-2026.jpg",
-   "description": "Novena di Natale dal 16 al 24 dicembre 2026 (ore 17:00 Rosario, ore 17:30 Santa Messa con la Novena, secondo l'alternanza delle parrocchie; Novena nei quartieri presso le famiglie su prenotazione). Giovedì 24 dicembre alle 20:00 Messa della Vigilia a Gesù e Maria; 25 dicembre Messe alle 9:30 e 18:00 a Gesù e Maria, alle 11:00 e 18:30 a San Giuseppe; 26 dicembre apertura del Presepe Vivente; 27 dicembre Festa della Sacra Famiglia; 28 dicembre tombolata nel salone di San Giuseppe; 31 dicembre Te Deum; 6 gennaio Epifania con i Re Magi; 10 gennaio Battesimo di Gesù. Lotteria di beneficenza.",
+   "description": "Novena di Natale dal 16 al 24 dicembre 2026 (ore 17:00 Rosario, ore 17:30 Santa Messa con la Novena, secondo l'alternanza delle parrocchie; Novena nei quartieri presso le famiglie su prenotazione). Giovedì 24 dicembre alle 20:00 Messa della Vigilia a Gesù e Maria; 25 dicembre Messe alle 9:30 e 18:00 a Gesù e Maria, alle 11:00 a San Giuseppe; 26 dicembre apertura del Presepe Vivente; 27 dicembre Festa della Sacra Famiglia; 28 dicembre tombolata nel salone di San Giuseppe; 31 dicembre Te Deum; 6 gennaio Epifania con i Re Magi; 10 gennaio Battesimo di Gesù. Lotteria di beneficenza.",
    "organizer": org, "isAccessibleForFree": True})
 ld.append({"@context": "https://schema.org", "@type": "Event", "name": "Santa Messa della Vigilia di Natale 2026",
    "startDate": "2026-12-24T20:00:00+01:00", "eventStatus": "https://schema.org/EventScheduled",
