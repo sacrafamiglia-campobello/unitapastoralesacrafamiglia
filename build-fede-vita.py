@@ -10,9 +10,9 @@ repl = {
     "<title>Vita Parrocchiale — gruppi, catechesi e carità · Unità Pastorale Sacra Famiglia</title>":
         "<title>Fede e vita concreta — avvisi e informazioni utili · Unità Pastorale Sacra Famiglia</title>",
     'content="La vita della comunità dell\'Unità Pastorale Sacra Famiglia: catechesi, coro liturgico, ministranti, Caritas, gruppi giovani e famiglie, e i tempi forti dell\'anno liturgico a Campobello di Licata."':
-        'content="Avvisi della comunità, appuntamenti della Chiesa e informazioni utili per la vita di ogni giorno a Campobello di Licata: viaggi e pellegrinaggi (Ss. Crocifisso di San Giovanni Gemini e Presepe Vivente di Cammarata, Fatima e Santiago de Compostela), coro dei bambini «Matite Colorate», Coro del Sabato con chitarra, doposcuola gratuito, Oratorio Terza Età, presentazione dei libri sul Beato Rosario Livatino, anno pastorale, catechismo, corso di Cresima per gli adulti, festa dei bambini per Tutti i Santi, Rosario per la pace, Carta Dedicata a te, tempi di attesa del CUP."',
+        'content="Avvisi della comunità, appuntamenti della Chiesa e informazioni utili per la vita di ogni giorno a Campobello di Licata: Novena e programma di Natale 2026 (Messa della Vigilia, Presepe Vivente, Festa della Sacra Famiglia, tombolata, Epifania), viaggi e pellegrinaggi (Ss. Crocifisso di San Giovanni Gemini e Presepe Vivente di Cammarata, Fatima e Santiago de Compostela), coro dei bambini «Matite Colorate», Coro del Sabato con chitarra, doposcuola gratuito, Oratorio Terza Età, presentazione dei libri sul Beato Rosario Livatino, anno pastorale, catechismo, corso di Cresima per gli adulti, festa dei bambini per Tutti i Santi, Rosario per la pace, Carta Dedicata a te, tempi di attesa del CUP."',
     'content="vita parrocchiale campobello, catechesi, caritas, gruppi giovani, coro liturgico, ministranti, anno liturgico"':
-        'content="avvisi parrocchia campobello di licata, pellegrinaggio crocifisso san giovanni gemini, presepe vivente cammarata 2027, pellegrinaggio fatima santiago de compostela 2027, viaggi parrocchia campobello,anno pastorale 2026 2027, iscrizioni catechismo, corso cresima adulti campobello, festa di tutti i santi bambini, ognissanti campobello di licata, coro bambini matite colorate, coro del sabato chitarra, doposcuola gratuito campobello di licata, oratorio giovanni paolo ii, oratorio terza età campobello, ricamo uncinetto tombolo, presentazione libri rosario livatino, il profumo dell’onestà don angelo chillura, rosario per la pace, carta dedicata a te 2026, cup tempi di attesa intramoenia"',
+        'content="avvisi parrocchia campobello di licata, novena di natale 2026 campobello di licata, messa della vigilia di natale, orari messe natale campobello, presepe vivente campobello di licata, festa della sacra famiglia, tombolata parrocchia, pellegrinaggio crocifisso san giovanni gemini, presepe vivente cammarata 2027, pellegrinaggio fatima santiago de compostela 2027, viaggi parrocchia campobello,anno pastorale 2026 2027, iscrizioni catechismo, corso cresima adulti campobello, festa di tutti i santi bambini, ognissanti campobello di licata, coro bambini matite colorate, coro del sabato chitarra, doposcuola gratuito campobello di licata, oratorio giovanni paolo ii, oratorio terza età campobello, ricamo uncinetto tombolo, presentazione libri rosario livatino, il profumo dell’onestà don angelo chillura, rosario per la pace, carta dedicata a te 2026, cup tempi di attesa intramoenia"',
     'href="https://www.unitapastoralesacrafamiglia.it/vita-parrocchiale.html">': 'href="https://www.unitapastoralesacrafamiglia.it/fede-e-vita.html">',
     '<meta property="og:title" content="Vita Parrocchiale — gruppi, catechesi e carità">': '<meta property="og:title" content="Fede e vita concreta — avvisi e informazioni utili">',
     '<meta property="og:description" content="Catechesi, coro, ministranti, Caritas, gruppi giovani e famiglie: la comunità che cammina insieme.">':
@@ -151,6 +151,81 @@ DL_CATECHISMO = '''<div class="dl-box" id="moduli-catechismo">
             </div>'''
 
 items = []
+
+# ★ Natale 2026 — Novena (16–24 dicembre) e programma delle feste fino al Battesimo di Gesù (10 gennaio 2027).
+#   Trascritto dalla locandina del parroco (images/avvisi/natale-2026.jpg); in evidenza anche in home (#natale-2026).
+#   Tuple: (classe, giorno IT, giorno EN, titolo IT, titolo EN, nota IT, nota EN, righe, piede IT, piede EN)
+GM, SG = 'Chiesa di Gesù e Maria', 'Chiesa di San Giuseppe'
+GM_EN, SG_EN = 'Church of Gesù e Maria', 'Church of San Giuseppe'
+def messe(*rows):
+    return [(t, f'Santa Messa · {GM if c == "gm" else SG}', f'Holy Mass · {GM_EN if c == "gm" else SG_EN}') for t, c in rows]
+NAT_DAYS = [
+  ('', 'Dal 16 al 24 dicembre', 'From 16 to 24 December', 'Novena di Natale in parrocchia', 'Christmas Novena in the parishes',
+   'Secondo i giorni di alternanza delle due parrocchie.', 'Following the alternating days of the two parishes.', [
+    ('17:00', 'Rosario', 'Rosary'),
+    ('17:30', 'Santa Messa con la Novena di Natale', 'Holy Mass with the Christmas Novena')],
+   "<strong>Novena nei quartieri</strong> (bisogna prenotarsi): chi ha fatto un bel presepe può chiedere al Parroco di fare la Novena e la benedizione nella propria casa, invitando il vicinato.",
+   "<strong>Novena in the neighbourhoods</strong> (booking required): anyone who has made a nice nativity scene can ask the parish priest to hold the Novena and the blessing in their home, inviting the neighbours."),
+  (' is-eve', 'Giovedì 24 dicembre', 'Thursday 24 December', 'Vigilia di Natale · Parrocchia Gesù e Maria', 'Christmas Eve · Gesù e Maria parish', '', '', [
+    ('10:00', 'Scambio degli auguri con i sacerdoti: ognuno può passare liberamente in parrocchia per un saluto', 'Exchange of Christmas greetings with the priests: everyone is welcome to drop in at the parish to say hello'),
+    ('16:45', 'Confessioni, fino alle 19:00', 'Confessions, until 7 pm'),
+    ('20:00', '<strong>Santa Messa della Vigilia di Natale</strong>', '<strong>Christmas Eve Holy Mass</strong>')], '', ''),
+  (' is-feast', 'Venerdì 25 dicembre', 'Friday 25 December', 'Natale del Signore', 'The Nativity of the Lord', '', '',
+   messe(('9:30', 'gm'), ('11:00', 'sg'), ('18:00', 'gm'), ('18:30', 'sg')), '', ''),
+  ('', 'Sabato 26 dicembre', 'Saturday 26 December', 'Apertura del Presepe Vivente', 'Opening of the Living Nativity', '', '', [
+    *messe(('17:30', 'gm')),
+    ('18:30', '<strong>Inaugurazione e apertura del Presepe Vivente</strong>', '<strong>Inauguration and opening of the Living Nativity</strong>')], '', ''),
+  (' is-feast', 'Domenica 27 dicembre', 'Sunday 27 December', 'Festa della Sacra Famiglia', 'Feast of the Holy Family',
+   'Rinnovo delle promesse matrimoniali e benedizione delle famiglie presenti.', 'Renewal of marriage vows and blessing of the families present.',
+   messe(('9:30', 'gm'), ('18:00', 'gm'), ('18:30', 'sg')), '', ''),
+  ('', 'Lunedì 28 dicembre', 'Monday 28 December', "Tombolata dell'Unità Pastorale", 'Pastoral Unit tombola night', '', '', [
+    ('19:30', 'Tombolata nel salone di San Giuseppe', 'Tombola in the San Giuseppe parish hall')],
+   'Ognuno porta un dolce o un panettone da condividere e una bibita.', 'Everyone brings a dessert or a panettone to share and a drink.'),
+  ('', 'Giovedì 31 dicembre', 'Thursday 31 December', "Ringraziamento di fine anno", 'End-of-year thanksgiving', '', '', [
+    ('10:00', 'Santa Messa di Ringraziamento e canto del <em>Te Deum</em>', 'Holy Mass of Thanksgiving and singing of the <em>Te Deum</em>')], '', ''),
+  ('', 'Venerdì 1° gennaio 2027', 'Friday 1 January 2027', 'Maria Santissima Madre di Dio', 'Mary, Mother of God', '', '',
+   messe(('9:30', 'gm'), ('18:00', 'gm'), ('18:30', 'sg')), '', ''),
+  ('', 'Domenica 3 gennaio', 'Sunday 3 January', "Pellegrinaggio e gita dell'Unità Pastorale", 'Pastoral Unit pilgrimage and outing',
+   'A San Giovanni Gemini e Cammarata: <a href="#pellegrinaggio-crocifisso-cammarata-2027">programma e prenotazioni</a>.', 'To San Giovanni Gemini and Cammarata: <a href="#pellegrinaggio-crocifisso-cammarata-2027">programme and booking</a>.',
+   messe(('9:30', 'gm'), ('18:00', 'gm')),
+   'In questa domenica la Santa Messa si celebra <strong>solamente nella Chiesa di Gesù e Maria</strong>.', 'On this Sunday Holy Mass is celebrated <strong>only in the Church of Gesù e Maria</strong>.'),
+  ('', 'Mercoledì 6 gennaio 2027', 'Wednesday 6 January 2027', 'Epifania del Signore', 'Epiphany of the Lord', '', '', [
+    *messe(('9:30', 'gm'), ('18:00', 'gm'), ('18:30', 'sg'))[:2],
+    ('18:30', 'Santa Messa · Chiesa di San Giuseppe, <strong>con la presenza dei Re Magi</strong>; a seguire la processione verso la Grotta', 'Holy Mass · Church of San Giuseppe, <strong>with the Three Kings</strong>; followed by the procession to the Grotto')], '', ''),
+  ('', 'Domenica 10 gennaio', 'Sunday 10 January', 'Battesimo di Gesù', 'Baptism of the Lord',
+   'Durante la Messa, rinnovo delle Promesse battesimali.', 'During Mass, renewal of baptismal promises.',
+   messe(('9:30', 'gm'), ('18:00', 'gm'), ('18:30', 'sg')), '', ''),
+]
+
+def nat_program():
+    out = ''
+    for cls, d_it, d_en, g_it, g_en, n_it, n_en, rows, f_it, f_en in NAT_DAYS:
+        lis = ''.join(f'<li><time>{t}</time><span><span data-lang-it>{it}</span><span data-lang-en>{en}</span></span></li>' for t, it, en in rows)
+        note = f'<p class="imm-note"><span data-lang-it>{n_it}</span><span data-lang-en>{n_en}</span></p>' if n_it else ''
+        foot = f'<p class="imm-foot"><span data-lang-it>{f_it}</span><span data-lang-en>{f_en}</span></p>' if f_it else ''
+        out += (f'<li class="imm-day{cls}"><div class="imm-day-h"><b><span data-lang-it>{d_it}</span><span data-lang-en>{d_en}</span></b>'
+                f'<em><span data-lang-it>{g_it}</span><span data-lang-en>{g_en}</span></em></div>{note}<ul>{lis}</ul>{foot}</li>')
+    return f'''<details class="imm-program" open>
+              <summary><span data-lang-it>Il programma giorno per giorno</span><span data-lang-en>The programme day by day</span></summary>
+              <ol class="imm-days">{out}</ol>
+            </details>
+            <div class="proc-tradition">{I["heart"]}<p><span data-lang-it><strong>Lotteria di Beneficenza</strong>, aperta per tutto il periodo della Novena e di Natale. Vieni e vedi!</span><span data-lang-en><strong>Charity Lottery</strong>, open throughout the Novena and Christmas season. Come and see!</span></p></div>'''
+
+items.append(item('natale-2026', 'parrocchia', '2026-12-16', '2027-01-10', '', '', '', '',
+  'natale-2026', "Locandina dell'Unità Pastorale Sacra Famiglia di Campobello di Licata per la Novena di Natale dal 16 al 24 dicembre 2026: la Sacra Famiglia nella grotta, con Gesù Bambino nella mangiatoia, la stella cometa e il programma delle celebrazioni fino al Battesimo di Gesù del 10 gennaio 2027",
+  'Natale 2026: Novena e programma delle feste', 'Christmas 2026: Novena and programme of celebrations',
+  [('cal', 'Dal 16 dicembre 2026 al 10 gennaio 2027 · Novena e celebrazioni di Natale', 'From 16 December 2026 to 10 January 2027 · Novena and Christmas celebrations'),
+   ('clock', 'Giovedì 24 dicembre, ore 20:00 · Santa Messa della Vigilia di Natale a Gesù e Maria', 'Thursday 24 December, 8 pm · Christmas Eve Holy Mass at Gesù e Maria'),
+   ('pin', 'Chiese di Gesù e Maria e di San Giuseppe', 'Churches of Gesù e Maria and San Giuseppe')],
+  "L'Unità Pastorale si prepara al <strong>Natale del Signore</strong> con la Novena, in parrocchia e nelle case, e vive insieme le feste fino al Battesimo di Gesù: la Messa della Vigilia, il Presepe Vivente, la <strong>Festa della Sacra Famiglia</strong> che dà il nome alla nostra comunità, la tombolata, il <em>Te Deum</em> di fine anno, il pellegrinaggio e l'Epifania con i Re Magi.",
+  "The Pastoral Unit prepares for the <strong>Nativity of the Lord</strong> with the Novena, in church and in people's homes, and celebrates together until the Baptism of the Lord: Christmas Eve Mass, the Living Nativity, the <strong>Feast of the Holy Family</strong> that gives our community its name, the tombola night, the year-end <em>Te Deum</em>, the pilgrimage and the Epiphany with the Three Kings.",
+  [("<strong>Novena dal 16 al 24 dicembre</strong>: ore 17:00 Rosario e ore 17:30 Santa Messa con la Novena, secondo l'alternanza delle parrocchie; nei quartieri, presso le famiglie che lo chiedono al Parroco.", "<strong>Novena from 16 to 24 December</strong>: 5 pm Rosary and 5:30 pm Holy Mass with the Novena, alternating between the parishes; in the neighbourhoods, in the homes of families who ask the parish priest."),
+   ("<strong>Vigilia, giovedì 24 dicembre</strong> (Gesù e Maria): confessioni dalle 16:45 alle 19:00 e alle <strong>20:00</strong> la Messa della Vigilia.", "<strong>Christmas Eve, Thursday 24 December</strong> (Gesù e Maria): confessions from 4:45 to 7 pm and at <strong>8 pm</strong> Christmas Eve Mass."),
+   ("<strong>Natale, venerdì 25 dicembre</strong>: Sante Messe alle 9:30 e 18:00 a Gesù e Maria, alle 11:00 e 18:30 a San Giuseppe.", "<strong>Christmas Day, Friday 25 December</strong>: Holy Mass at 9:30 am and 6 pm at Gesù e Maria, at 11 am and 6:30 pm at San Giuseppe."),
+   ("<strong>Domenica 27 dicembre, Festa della Sacra Famiglia</strong>: rinnovo delle promesse matrimoniali e benedizione delle famiglie.", "<strong>Sunday 27 December, Feast of the Holy Family</strong>: renewal of marriage vows and blessing of families.")],
+  extra=nat_program() + f'<blockquote class="fv-quote">{I["quote"]}<p><span data-lang-it>«Oggi, nella città di Davide, è nato per voi un Salvatore, che è Cristo Signore»</span><span data-lang-en>“To you is born this day in the city of David a Saviour, who is Christ the Lord”</span> <cite>Lc 2,11</cite></p></blockquote>',
+  flag_it='Tempo di Natale', flag_en='Christmas season',
+  badge=(None, '16 dic', '16 Dec', '10 gen', '10 Jan'), wico='cal'))
 
 # ★ Festa dell'Immacolata 2026 — novena e festa (29 novembre – 8 dicembre), Chiesa di Gesù e Maria.
 #   Programma trascritto dalla locandina (images/avvisi/festa-immacolata-2026.jpg); in evidenza anche in home (#festa-immacolata).
@@ -884,6 +959,26 @@ ld = [
    "performer": [{"@type": "Person", "name": "don Angelo Chillura"}, {"@type": "Person", "name": "don Giuseppe Livatino"}],
    "organizer": org, "isAccessibleForFree": True},
 ]
+ld.append({"@context": "https://schema.org", "@type": "Event", "name": "Natale 2026 — Novena e celebrazioni dell'Unità Pastorale Sacra Famiglia",
+   "startDate": "2026-12-16T17:00:00+01:00", "endDate": "2027-01-10T19:30:00+01:00", "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": [place("Chiesa di Gesù e Maria", "Via Napoli"), place("Chiesa di San Giuseppe", "Piazza San Giuseppe")],
+   "image": "https://www.unitapastoralesacrafamiglia.it/assets/img/avvisi/natale-2026.jpg",
+   "description": "Novena di Natale dal 16 al 24 dicembre 2026 (ore 17:00 Rosario, ore 17:30 Santa Messa con la Novena, secondo l'alternanza delle parrocchie; Novena nei quartieri presso le famiglie su prenotazione). Giovedì 24 dicembre alle 20:00 Messa della Vigilia a Gesù e Maria; 25 dicembre Messe alle 9:30 e 18:00 a Gesù e Maria, alle 11:00 e 18:30 a San Giuseppe; 26 dicembre apertura del Presepe Vivente; 27 dicembre Festa della Sacra Famiglia; 28 dicembre tombolata nel salone di San Giuseppe; 31 dicembre Te Deum; 6 gennaio Epifania con i Re Magi; 10 gennaio Battesimo di Gesù. Lotteria di beneficenza.",
+   "organizer": org, "isAccessibleForFree": True})
+ld.append({"@context": "https://schema.org", "@type": "Event", "name": "Santa Messa della Vigilia di Natale 2026",
+   "startDate": "2026-12-24T20:00:00+01:00", "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": place("Chiesa di Gesù e Maria", "Via Napoli"),
+   "image": "https://www.unitapastoralesacrafamiglia.it/assets/img/avvisi/natale-2026.jpg",
+   "description": "Giovedì 24 dicembre 2026 nella Parrocchia Gesù e Maria: alle 10:00 scambio degli auguri con i sacerdoti, confessioni dalle 16:45 alle 19:00 e alle 20:00 Santa Messa della Vigilia di Natale.",
+   "organizer": org, "isAccessibleForFree": True})
+ld.append({"@context": "https://schema.org", "@type": "Event", "name": "Tombolata dell'Unità Pastorale Sacra Famiglia",
+   "startDate": "2026-12-28T19:30:00+01:00", "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {"@type": "Place", "name": "Salone della Parrocchia San Giuseppe", "address": {"@type": "PostalAddress", "streetAddress": "Piazza San Giuseppe", "addressLocality": "Campobello di Licata", "addressRegion": "AG", "postalCode": "92023", "addressCountry": "IT"}},
+   "image": "https://www.unitapastoralesacrafamiglia.it/assets/img/avvisi/natale-2026.jpg",
+   "description": "Lunedì 28 dicembre 2026 alle 19:30 tombolata dell'Unità Pastorale nel salone di San Giuseppe: ognuno porta un dolce o un panettone da condividere e una bibita.",
+   "organizer": org, "isAccessibleForFree": True})
 ld.append({"@context": "https://schema.org", "@type": "Event", "name": "Festa dell'Immacolata 2026 — novena e solennità dell'Immacolata Concezione",
    "startDate": "2026-11-29T09:30:00+01:00", "endDate": "2026-12-08T21:00:00+01:00", "eventStatus": "https://schema.org/EventScheduled",
    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": place("Chiesa di Gesù e Maria", "Via Napoli"),

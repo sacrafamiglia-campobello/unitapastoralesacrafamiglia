@@ -1203,6 +1203,14 @@ html[lang=en] .imm-strip li.is-today .t::after{content:" · today"}
   .hero-event{font-size:.82rem}
   .imm-day li{grid-template-columns:2.8rem 1fr}
 }
+/* Variante natalizia (home #natale-2026): stesso impianto, bagliore rosso-oro della stella */
+.imm-feature.xmas{background:radial-gradient(55% 60% at 88% 6%,rgba(244,214,140,.3),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(160,32,40,.38),transparent 62%),linear-gradient(160deg,var(--indigo),var(--indigo-3) 75%)}
+.imm-feature.xmas .imm-strip .t{hyphens:manual}
+.xmas-lottery{display:flex;gap:.7rem;align-items:flex-start;max-width:620px;margin:0 0 1.5rem;padding:.85rem 1rem;border-radius:14px;
+  background:linear-gradient(160deg,rgba(160,32,40,.3),rgba(255,255,255,.04));border:1px solid rgba(232,120,120,.45);font-size:.92rem;line-height:1.5;color:#efe3e6}
+.xmas-lottery svg{flex:none;width:22px;height:22px;color:var(--gold-2);margin-top:.05rem}
+.xmas-lottery strong{color:#fff}
+@media (max-width:860px){.xmas-lottery{margin-left:auto;margin-right:auto}}
 
 /* ---------- Viaggi e Pellegrinaggi «…manchi solo tu» (fede-e-vita #viaggi-e-pellegrinaggi + home) ---------- */
 .fv-tag.viaggi{background:rgba(95,127,184,.14);color:#3d5a92}
