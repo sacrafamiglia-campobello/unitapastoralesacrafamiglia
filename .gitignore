@@ -19,3 +19,6 @@ documenti/
 public/
 resources/
 .hugo_build.lock
+
+# Codici e chiavi di accesso: mai nel repository
+*recovery-codes*
