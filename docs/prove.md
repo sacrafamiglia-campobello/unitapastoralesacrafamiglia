@@ -11,7 +11,8 @@
 | Eliminazione di un avviso da telefono | ok |
 | Immagine tolta per errore | ok, si vede la foto della chiesa |
 | Costruzione e controlli su GitHub (Linux) | ok |
-| Accesso reale al pannello e pubblicazione dal vivo | **da fare** |
+| Pubblicazione dal vivo (26/12): 401 indirizzi online, dominio, HTTPS, pannello raggiungibile | ok |
+| Accesso reale al pannello e primo salvataggio | **da fare** |
 | Telefono di Don Marco | **da fare** |
 
 Il pannello è stato provato su una copia locale dei file: `strumenti/pannello.mjs`.
