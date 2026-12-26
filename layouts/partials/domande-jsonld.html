@@ -1,0 +1,4 @@
+{{- $r := slice -}}
+{{- range hugo.Data.domande.domande }}{{ $t := .risposta }}{{ if eq .automatica "messe" }}{{ $t = partial "messe-testo.html" "it" }}{{ end -}}
+{{- $r = $r | append (dict "@type" "Question" "name" .domanda "acceptedAnswer" (dict "@type" "Answer" "text" (partial "md.html" $t | plainify | htmlUnescape))) }}{{ end -}}
+{{- return $r -}}

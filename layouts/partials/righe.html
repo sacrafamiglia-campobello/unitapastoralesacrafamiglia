@@ -1,0 +1,7 @@
+{{- /* Manda a capo un testo per disegnarlo su un'immagine. dict "t" "n" (caratteri per riga) "max" righe */ -}}
+{{- $r := slice -}}{{- $c := "" -}}
+{{- range split .t " " }}{{ $p := cond (eq $c "") . (printf "%s %s" $c .) }}
+{{- if and (gt (strings.RuneCount $p) $.n) (ne $c "") }}{{ $r = $r | append $c }}{{ $c = . }}{{ else }}{{ $c = $p }}{{ end }}{{ end -}}
+{{- if $c }}{{ $r = $r | append $c }}{{ end -}}
+{{- if gt (len $r) .max }}{{ $r = first .max $r }}{{ $u := printf "%s…" (index $r (sub .max 1)) }}{{ $r = (first (sub .max 1) $r) | append $u }}{{ end -}}
+{{- return $r -}}

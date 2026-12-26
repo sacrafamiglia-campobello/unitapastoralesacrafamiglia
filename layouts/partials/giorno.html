@@ -1,0 +1,2 @@
+{{- /* data del pannello -> "2026-12-24" (vuoto se manca) */ -}}
+{{- $r := "" -}}{{- if . }}{{ $r = substr (printf "%v" .) 0 10 }}{{ end -}}{{- return $r -}}

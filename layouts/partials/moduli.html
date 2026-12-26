@@ -1,0 +1,10 @@
+{{- $p := .Params }}
+<div class="dl-box" id="{{ $p.moduli_ancora | default (printf "moduli-%s" .File.ContentBaseName) }}">
+  <p class="dl-head">{{ partial "ico.html" "note" }}<span data-lang-it>Moduli da scaricare</span><span data-lang-en>Forms to download</span></p>
+  <div class="dl-list">{{ range $p.moduli }}{{ $f := strings.TrimPrefix "/" .file }}{{ $r := resources.Get $f }}{{ if not $r }}{{ errorf "Manca il documento «%s» (usato in %s)" .file $.File.Path }}{{ end }}
+    <a class="dl-item"{{ with .ancora }} id="{{ . }}"{{ end }} href="{{ $f }}?v={{ substr ($r.Content | sha256) 0 8 }}" target="_blank" rel="noopener" type="application/pdf"><span class="dl-ico" aria-hidden="true">PDF</span><span class="dl-txt"><b>{{ partial "t.html" (dict "it" .titolo "en" .en) }}</b><small>{{ partial "t.html" (dict "it" (.nota | default (printf "%.0f KB" (math.Ceil (div (float (len $r.Content)) 1024)))) "en" .nota_en) }}</small></span><span class="dl-go" aria-hidden="true">{{ partial "ico.html" "scarica" }}</span></a>{{ end }}
+  </div>
+  {{- with $p.moduli_istruzioni }}
+  <ol class="dl-steps">{{ range $i, $s := . }}<li><b>{{ add $i 1 }}</b>{{ partial "t.html" (dict "it" $s.testo "en" $s.en) }}</li>{{ end }}</ol>
+  {{- end }}
+</div>

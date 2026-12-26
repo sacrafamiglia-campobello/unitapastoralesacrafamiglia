@@ -1,0 +1,48 @@
+riquadri:
+  - nome: Catechesi
+    nome_en: Catechesis
+    testo: Percorsi di fede per bambini, ragazzi e adulti, verso i sacramenti e oltre.
+    testo_en: Faith journeys for children, teens and adults, towards the sacraments and beyond.
+    richiami:
+      - testo: Festa dei Santi per i bambini · sabato 31 ottobre 16:00–17:00
+        en: All Saints party for children · Saturday 31 October 4–5 pm
+        collegamento: vita-parrocchiale.html#festa-dei-santi
+      - testo: Iscrizioni aperte (7 anni) · si parte domenica 11 ottobre
+        en: Enrolment open (age 7) · starts Sunday 11 October
+        collegamento: vita-parrocchiale.html#catechismo
+      - testo: Scarica il modulo di iscrizione (PDF)
+        en: Download the enrolment form (PDF)
+        collegamento: vita-parrocchiale.html#moduli-catechismo
+      - testo: Le foto dell'incontro sul Beato Livatino · 16 novembre
+        en: Photos of the evening on Blessed Livatino · 16 November
+        collegamento: vita-parrocchiale.html#incontro-beato-livatino
+    icona: catechesi
+  - nome: Caritas
+    testo: La carità che si fa gesto concreto verso chi è nel bisogno.
+    testo_en: Charity that becomes a concrete gesture towards those in need.
+    icona: caritas
+  - nome: Gruppi e Ministeri
+    nome_en: Groups & Ministries
+    testo: 'Coro, ministranti, giovani e famiglie: doni al servizio di tutti.'
+    testo_en: 'Choir, altar servers, youth and families: gifts at the service of all.'
+    richiami:
+      - testo: Coro dei bambini «Matite Colorate» · ogni venerdì 18:15
+        en: “Matite Colorate” children's choir · Fridays 6:15 pm
+        collegamento: vita-parrocchiale.html#coro-matite-colorate
+      - testo: Coro del Sabato con chitarra · prove il giovedì 19:00–20:00
+        en: Saturday Choir with guitar · rehearsals Thursdays 7–8 pm
+        collegamento: vita-parrocchiale.html#coro-del-sabato
+      - testo: Doposcuola gratuito · ogni giovedì 15:30–17:30
+        en: Free after-school club · Thursdays 3:30–5:30 pm
+        collegamento: vita-parrocchiale.html#doposcuola
+      - testo: Oratorio Terza Età… per tutte le età · martedì e venerdì ore 15:45
+        en: Third Age Oratory… for all ages · Tuesdays & Fridays 3:45 pm
+        collegamento: vita-parrocchiale.html#oratorio-terza-eta
+      - testo: Incontro per famiglie «Famiglia e Intelligenza Artificiale» · venerdì 18 dicembre ore 18:30
+        en: Meeting for families “Family and Artificial Intelligence” · Friday 18 December 6:30 pm
+        collegamento: fede-e-vita.html#famiglia-e-intelligenza-artificiale
+        fino_al: '2026-12-18'
+      - testo: Gruppo Decoro Chiesa · turni di pulizia nelle due chiese
+        en: Church Care Group · cleaning days in both churches
+        collegamento: vita-parrocchiale.html#decoro-chiesa
+    icona: gruppi-e-ministeri

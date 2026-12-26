@@ -1,0 +1,4 @@
+{{- /* data in inglese: {d, f} con f = giorno | giornomese | mese | mesebreve | completa */ -}}
+{{- $m := slice "January" "February" "March" "April" "May" "June" "July" "August" "September" "October" "November" "December" -}}
+{{- $n := index $m (sub (int (.d.Format "1")) 1) -}}
+{{- $r := $n -}}{{- if eq .f "mesebreve" }}{{ $r = substr $n 0 3 }}{{ else if eq .f "completa" }}{{ $r = printf "%s %s %s" (.d.Format "2") $n (.d.Format "2006") }}{{ end -}}{{- return $r -}}

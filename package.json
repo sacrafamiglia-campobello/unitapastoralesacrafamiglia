@@ -1,0 +1,13 @@
+{
+  "name": "unita-pastorale-sacra-famiglia",
+  "private": true,
+  "description": "Sito dell'Unità Pastorale Sacra Famiglia (Hugo + pannello Sveltia CMS)",
+  "scripts": {
+    "build": "hugo --gc --minify=false --cleanDestinationDir",
+    "sito": "hugo server --port 1377 --disableFastRender",
+    "verifica": "node strumenti/verifica.mjs public",
+    "prova": "npm run build && npm run verifica"
+  },
+  "devDependencies": { "hugo-extended": "0.166.0" },
+  "engines": { "node": ">=22" }
+}

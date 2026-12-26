@@ -1,0 +1,14 @@
+{{- $i := .i -}}{{- with .p -}}{{- $p := .Params -}}{{- $e := $p.inglese | default dict -}}{{- $id := .File.ContentBaseName -}}{{- $n := len ($p.foto | default slice) -}}
+{{- $c := partial "foto.html" (dict "f" ($p.copertina | default (index ($p.foto | default (slice "")) 0)) "piccola" 1200 "larga" 1600 "chi" .File.Path) -}}{{- $te := $e.title | default .Title }}
+<article class="church-card event{{ if $p.in_evidenza }} featured{{ else }}{{ index (slice "" " d1" " d2") (mod $i 3) }}{{ end }}" id="{{ $id }}" data-gallery="{{ $id }}" role="button" tabindex="0" aria-label="Apri la galleria fotografica: {{ .Title }}" data-reveal>
+  <span class="photo" style="background-image:url('{{ $c.src }}')"></span>
+  <span class="count-badge">{{ partial "ico.html" "contafoto" }}{{ $n }}</span>
+  <div class="body">
+    {{- with $p.data_e_luogo }}<span class="kicker">{{ partial "ico.html" "kicker" }}{{ partial "t.html" (dict "it" . "en" $e.data_e_luogo) }}</span>{{ end }}
+    <h3 data-lang-it>{{ .Title }}</h3><h3 data-lang-en>{{ $te }}</h3>
+    {{ partial "paragrafi.html" (dict "it" ($p.testo | default "") "en" $e.testo) }}
+    <span class="more">{{ partial "ico.html" "foto" }}<span data-lang-it>Sfoglia le foto</span><span data-lang-en>Browse the photos</span></span>
+    {{ $q := delimit (where (slice ($p.data_e_luogo | default "") (printf "%d foto" $n)) "." "ne" "") " · " }}
+    {{- partial "condividi.html" (dict "url" (printf "%smomento/%s.html" site.BaseURL $id) "titolo" .Title "titolo_en" $te "quando" $q "quando_en" (printf "%s · %d photos" ($e.data_e_luogo | default $p.data_e_luogo | default "") $n) "img" $c.src "file" (printf "%s.jpg" $id) "scura" true) }}
+  </div>
+</article>{{ end }}

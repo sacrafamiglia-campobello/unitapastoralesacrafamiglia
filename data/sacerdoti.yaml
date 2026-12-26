@@ -1,0 +1,13 @@
+sacerdoti:
+  - nome: P. Marco Damanti
+    ruolo: Parroco
+    foto: /assets/img/parroco-marco-damanti.jpg
+    foto_descrizione: P. Marco Damanti, parroco
+    testo: Ordinato sacerdote il 21 settembre 2002 nella Cattedrale di Agrigento da Mons. Carmelo Ferraro. Guida l'Unità Pastorale Sacra Famiglia dal 9 ottobre 2025.
+    testo_en: Ordained a priest on 21 September 2002 in the Cathedral of Agrigento by Mons. Carmelo Ferraro. He has led the Sacra Famiglia Pastoral Unit since 9 October 2025.
+  - nome: don Augustino Japhet Mgovano
+    ruolo: Vicario Parrocchiale
+    foto: /assets/img/vicario-augustino.jpg
+    foto_descrizione: don Augustino Japhet Mgovano, vicario parrocchiale
+    testo: Vicario parrocchiale dell'Unità Pastorale, al servizio delle due comunità nella cura pastorale, nella liturgia e nell'accompagnamento dei fedeli.
+    testo_en: Parish vicar of the Pastoral Unit, at the service of both communities in pastoral care, liturgy and the accompaniment of the faithful.

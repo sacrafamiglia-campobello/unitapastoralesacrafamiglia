@@ -1,0 +1,27 @@
+domande:
+  - domanda: Quali parrocchie compongono l'Unità Pastorale?
+    risposta: L'Unità Pastorale Sacra Famiglia riunisce la Parrocchia Gesù e Maria (Via Napoli) e la Parrocchia San Giuseppe (Piazza San Giuseppe), entrambe a Campobello di Licata, nell'Arcidiocesi di Agrigento.
+    domanda_en: Which parishes form the Pastoral Unit?
+    risposta_en: The Sacra Famiglia Pastoral Unit brings together the Gesù e Maria parish (Via Napoli) and the San Giuseppe parish (Piazza San Giuseppe), both in Campobello di Licata, in the Archdiocese of Agrigento.
+  - domanda: Chi è il parroco?
+    risposta: Il parroco è P. Marco Damanti, guida dell'Unità Pastorale dal 9 ottobre 2025, affiancato dal vicario parrocchiale don Augustino Japhet Mgovano.
+    domanda_en: Who is the parish priest?
+    risposta_en: The parish priest is Fr. Marco Damanti, leading the Pastoral Unit since 9 October 2025, assisted by the parish vicar Fr. Augustino Japhet Mgovano.
+  - domanda: Come posso richiedere un sacramento?
+    risposta: Per Battesimo, Prima Comunione, Cresima, Matrimonio o altri sacramenti puoi scrivere a [sacrafamiglia.campobello@diocesiag.it](mailto:sacrafamiglia.campobello@diocesiag.it) o rivolgerti ai sacerdoti al termine delle celebrazioni.
+    domanda_en: How can I request a sacrament?
+    risposta_en: For Baptism, First Communion, Confirmation, Marriage or other sacraments you can write to [sacrafamiglia.campobello@diocesiag.it](mailto:sacrafamiglia.campobello@diocesiag.it) or speak to the priests after the celebrations.
+  - domanda: Come ci si prepara al Matrimonio in chiesa e quali documenti servono?
+    risposta: Bisogna presentarsi in parrocchia almeno 6-12 mesi prima della data fissata per le nozze per avviare l'istruttoria matrimoniale. Servono il certificato di Battesimo e Cresima ad uso matrimonio (richiesto nella parrocchia in cui si sono ricevuti i sacramenti), il certificato contestuale cumulativo civile (residenza, stato libero) rilasciato dal Comune e l'attestato di partecipazione al corso prematrimoniale. Il parroco guiderà la coppia nella richiesta delle pubblicazioni religiose e civili. Trovi tutti i dettagli, compreso il Matrimonio concordatario, nella pagina [Orari e Sacramenti](orari-e-sacramenti.html#matrimonio).
+    domanda_en: How do we prepare for a Church wedding and which documents are needed?
+    risposta_en: Come to the parish at least 6-12 months before the wedding date to begin the pre-marriage enquiry. You will need the certificate of Baptism and Confirmation for marriage purposes (from the parish where the sacraments were received), the combined civil certificate (residence, free status) issued by the Municipality and the certificate of attendance of the marriage preparation course. The parish priest will guide the couple in requesting the religious and civil banns. All the details, including the Concordat marriage, are on the [Times & Sacraments](orari-e-sacramenti.html#matrimonio) page.
+    ancora: faq-matrimonio
+  - domanda: A che ora sono le Messe della domenica?
+    risposta: 'La domenica: ore 9:30 a Gesù e Maria, ore 11:00 a San Giuseppe, ore 18:00 a Gesù e Maria e ore 18:30 a San Giuseppe. Le Messe delle 11:00 e delle 18:00 si celebrano a partire da domenica 11 ottobre. Dal lunedì al sabato la Santa Messa è alle 17:30.'
+    domanda_en: What time are the Sunday Masses?
+    risposta_en: 'On Sundays: 9:30 am at Gesù e Maria, 11 am at San Giuseppe, 6 pm at Gesù e Maria and 6:30 pm at San Giuseppe. The 11 am and 6 pm Masses are celebrated from Sunday 11 October. From Monday to Saturday Holy Mass is at 5:30 pm.'
+    automatica: messe
+  - domanda: Le chiese sono visitabili?
+    risposta: Sì. Le chiese di Gesù e Maria e San Giuseppe sono aperte in occasione delle celebrazioni. Per visite guidate o di gruppo è consigliato contattare la parrocchia.
+    domanda_en: Can the churches be visited?
+    risposta_en: Yes. The churches of Gesù e Maria and San Giuseppe are open during celebrations. For guided or group visits, it is best to contact the parish.

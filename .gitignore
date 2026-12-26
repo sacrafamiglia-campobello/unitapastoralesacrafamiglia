@@ -10,3 +10,12 @@ images/
 .DS_Store
 Thumbs.db
 node_modules/
+
+# Documenti riservati della parrocchia: MAI nel repository (è pubblico)
+documenti/
+*.xlsx
+
+# Hugo
+public/
+resources/
+.hugo_build.lock

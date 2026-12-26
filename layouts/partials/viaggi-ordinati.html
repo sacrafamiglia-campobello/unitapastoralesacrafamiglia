@@ -1,0 +1,6 @@
+{{- $oggi := now.Format "2006-01-02" -}}{{- $l := slice -}}
+{{- range where site.RegularPages "Section" "viaggi" -}}
+  {{- $f := partial "giorno.html" (.Params.fine | default .Params.inizio) -}}
+  {{- if or (not $f) (ge $f $oggi) }}{{ $l = $l | append (dict "k" (printf "%s-%s" ((partial "giorno.html" .Params.inizio) | default "9999") .File.ContentBaseName) "p" .) }}{{ end -}}
+{{- end -}}
+{{- $r := slice -}}{{- range sort $l "k" }}{{ $r = $r | append .p }}{{ end -}}{{- return $r -}}

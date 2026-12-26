@@ -9,7 +9,7 @@
   /* ---------- Config ---------- */
   // Il modulo NON invia nulla: prepara l'email e apre il programma di posta dell'utente (mailto:).
   // Nessun server intermedio, nessuna copia dei messaggi a terzi.
-  var PARISH_EMAIL = 'sacrafamiglia.campobello@diocesiag.it';
+  var PARISH_EMAIL = document.documentElement.getAttribute('data-email') || 'sacrafamiglia.campobello@diocesiag.it';
   var CONSENT_KEY = 'ups-cookie-consent';   // 'all' | 'necessary'
   var LANG_KEY = 'emc-lang';                 // chiave condivisa siti EMC
   var GA_ID = '';                            // impostare G-XXXXXXXXXX quando disponibile

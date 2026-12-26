@@ -1,0 +1,33 @@
+{{- /* Pagina ponte per WhatsApp e Facebook: mostra l'anteprima giusta e poi apre il sito. dict "p" "dove" "quando" "img" "invito" */ -}}
+{{- $p := .p -}}{{- $id := $p.File.ContentBaseName -}}{{- $url := printf "%s%s" site.BaseURL .dove -}}
+{{- $desc := partial "breve.html" (dict "t" (printf "%s — %s" .quando (replace ($p.Params.testo | default "") "\n" " ")) "n" 250) -}}
+{{- $og := partial "anteprima.html" (dict "p" $p "quando" .quando "img" .img) -}}
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $p.Title }} · Unità Pastorale Sacra Famiglia</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{{ $url }}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Unità Pastorale Sacra Famiglia">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="{{ $p.Title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ $p.Permalink }}">
+<meta property="og:image" content="{{ site.BaseURL }}{{ $og }}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ $p.Title }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $p.Title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ site.BaseURL }}{{ $og }}">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script>location.replace({{ printf "../%s#%s" .dove $id }});</script>
+</head>
+<body>
+<p>{{ $p.Title }}<br><a href="../{{ .dove }}#{{ $id }}">{{ .invito }}</a></p>
+</body>
+</html>

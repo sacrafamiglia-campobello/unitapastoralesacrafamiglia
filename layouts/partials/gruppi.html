@@ -1,0 +1,25 @@
+{{- /* Riquadri dei gruppi. dict "elenco" "classi" (ritardi di comparsa) */ -}}
+{{- $cl := slice "" " d1" " d2" -}}
+{{- range $i, $g := .elenco }}
+{{- if $g.turni }}
+<div class="card decoro-card"{{ with $g.ancora }} id="{{ . }}"{{ end }} data-reveal>
+  <div>
+    <div class="ico">{{ partial "ico.html" ($g.icona | default "gruppi-e-ministeri") }}</div>
+    <h3 data-lang-it>{{ $g.nome }}</h3><h3 data-lang-en>{{ $g.nome_en | default $g.nome }}</h3>
+    {{ partial "paragrafi.html" (dict "it" $g.testo "en" $g.testo_en) }}
+    {{- partial "richiami.html" $g.richiami }}
+  </div>
+  <div class="decoro-slots">{{ range $g.turni }}{{ $u := . }}
+    <div class="decoro-slot"{{ with .ancora }} id="{{ . }}"{{ end }}><span class="dc-church">{{ partial "t.html" (dict "it" .chiesa "en" .chiesa_en) }}</span>
+      {{- with .giorno }}<span class="dc-row">{{ partial "ico.html" "fiamma" }}<span>{{ partial "t.html" (dict "it" . "en" $u.giorno_en) }}</span></span>{{ end }}
+      {{- with .ora }}<span class="dc-row">{{ partial "ico.html" "orologio" }}<span>{{ partial "t.html" (dict "it" . "en" $u.ora_en) }}</span></span>{{ end }}</div>{{ end }}
+  </div>
+</div>
+{{- else }}
+<div class="card{{ index $cl (mod $i 3) }}"{{ with $g.ancora }} id="{{ . }}"{{ end }} data-reveal>
+  <div class="ico">{{ partial "ico.html" ($g.icona | default "gruppi-e-ministeri") }}</div>
+  <h3 data-lang-it>{{ $g.nome }}</h3><h3 data-lang-en>{{ $g.nome_en | default $g.nome }}</h3>
+  {{ partial "paragrafi.html" (dict "it" $g.testo "en" $g.testo_en) }}
+  {{- partial "richiami.html" $g.richiami }}
+</div>
+{{- end }}{{ end -}}

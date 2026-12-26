@@ -1,0 +1,79 @@
+gruppi:
+  - nome: Catechesi
+    nome_en: Catechesis
+    testo: Percorsi di iniziazione cristiana per bambini e ragazzi verso la Comunione e la Cresima, e itinerari di fede per adulti.
+    testo_en: Christian initiation for children and teens towards Communion and Confirmation, and faith journeys for adults.
+    richiami:
+      - testo: Festa dei Santi per i bambini · sabato 31 ottobre 16:00–17:00
+        en: All Saints party for children · Saturday 31 October, 4–5 pm
+        collegamento: '#festa-dei-santi'
+      - testo: Cresima per gli adulti · dal 16 ottobre ore 19:00
+        en: Confirmation for adults · from 16 October, 7 pm
+        collegamento: '#cresima-adulti'
+      - testo: Le foto dell'incontro sul Beato Livatino · 16 novembre
+        en: Photos of the evening on Blessed Livatino · 16 November
+        collegamento: '#incontro-beato-livatino'
+    ancora: catechesi
+    icona: catechesi
+  - nome: Coro e Liturgia
+    nome_en: Choir & Liturgy
+    testo: Il canto e l'animazione liturgica che accompagnano e rendono più bella la preghiera dell'assemblea.
+    testo_en: Singing and liturgical animation that accompany and enrich the prayer of the assembly.
+    richiami:
+      - testo: Nuovo coro dei bambini · ogni venerdì 18:15
+        en: New children's choir · Fridays 6:15 pm
+        collegamento: '#coro-matite-colorate'
+      - testo: Coro del Sabato · prove il giovedì 19:00
+        en: Saturday Choir · rehearsals Thursdays 7 pm
+        collegamento: '#coro-del-sabato'
+    ancora: coro
+    icona: coro-e-liturgia
+  - nome: Ministranti
+    nome_en: Altar servers
+    testo: I bambini e i ragazzi che servono all'altare, imparando a vivere da vicino il mistero dell'Eucaristia.
+    testo_en: Children and teens who serve at the altar, learning to live closely the mystery of the Eucharist.
+    icona: ministranti
+  - nome: Caritas
+    testo: 'L''ascolto e il sostegno concreto a chi vive nel bisogno: la carità che diventa gesto e prossimità.'
+    testo_en: 'Listening and concrete support for those in need: charity that becomes gesture and closeness.'
+    icona: caritas
+  - nome: Gruppi Giovani
+    nome_en: Youth groups
+    testo: Spazi di incontro, formazione e amicizia per adolescenti e giovani che cercano un cammino insieme.
+    testo_en: Spaces of encounter, formation and friendship for teenagers and young people seeking a path together.
+    icona: gruppi-giovani
+  - nome: Famiglie e Terza età
+    nome_en: Families & Elders
+    testo: Momenti di preghiera, festa e condivisione per le famiglie e per gli anziani, cuore vivo della comunità.
+    testo_en: Moments of prayer, celebration and sharing for families and the elderly, the living heart of the community.
+    richiami:
+      - testo: Incontro per famiglie «Famiglia e Intelligenza Artificiale» · venerdì 18 dicembre ore 18:30
+        en: Meeting for families “Family and Artificial Intelligence” · Friday 18 December 6:30 pm
+        collegamento: fede-e-vita.html#famiglia-e-intelligenza-artificiale
+        fino_al: '2026-12-18'
+      - testo: Oratorio Terza Età · martedì e venerdì ore 15:45
+        en: Third Age Oratory · Tuesdays & Fridays 3:45 pm
+        collegamento: '#oratorio-terza-eta'
+    ancora: famiglie-terza-eta
+    icona: famiglie-e-terza-eta
+  - nome: Gruppo Decoro Chiesa
+    nome_en: Church Care Group
+    testo: 'Prendersi cura della casa del Signore è già preghiera: il gruppo si ritrova per le **pulizie** e il decoro delle nostre chiese, perché siano sempre accoglienti e dignitose. Ogni mano in più è un dono.'
+    testo_en: 'Caring for the house of the Lord is already a prayer: the group meets to **clean** and look after our churches, so that they are always welcoming and dignified. Every extra pair of hands is a gift.'
+    ancora: decoro-chiesa
+    icona: gruppo-decoro-chiesa
+    turni:
+      - chiesa: Parrocchia Gesù e Maria
+        giorno: Ogni **1° e 3° mercoledì** del mese
+        ora: ore **08:15**
+        chiesa_en: Gesù e Maria parish
+        giorno_en: Every **1st and 3rd Wednesday** of the month
+        ora_en: at **8:15 am**
+        ancora: decoro-gesu-e-maria
+      - chiesa: Parrocchia San Giuseppe
+        giorno: Ogni **1° e 4° martedì** del mese
+        ora: ore **09:00**
+        chiesa_en: San Giuseppe parish
+        giorno_en: Every **1st and 4th Tuesday** of the month
+        ora_en: at **9:00 am**
+        ancora: decoro-san-giuseppe

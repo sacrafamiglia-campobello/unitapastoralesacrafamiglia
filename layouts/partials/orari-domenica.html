@@ -1,0 +1,13 @@
+{{- $o := hugo.Data.orari -}}{{- $oggi := now.Format "2006-01-02" }}
+<div class="hours hours-sun" id="domenica" data-reveal>
+  <div class="hh">{{ partial "ico.html" "domenica" }}<span data-lang-it>Domenica</span><span data-lang-en>Sunday</span><span class="tag" data-lang-it>Sante Messe</span><span class="tag" data-lang-en>Holy Masses</span></div>
+  <ol class="sun-list">
+    {{- range sort $o.domenica "ora" }}{{ $l := . }}{{ $f := partial "giorno.html" .nota_fino_al }}{{ $n := and .nota (or (not $f) (ge $f $oggi)) }}
+    <li{{ if $n }} class="is-from"{{ end }}><time>{{ .ora }}</time><span class="sun-church"><span class="sun-lbl" data-lang-it>{{ .celebrazione | default "Santa Messa" }}</span><span class="sun-lbl" data-lang-en>{{ .celebrazione_en | default (cond (eq (.celebrazione | default "Santa Messa") "Santa Messa") "Holy Mass" .celebrazione) }}</span>{{ .chiesa }}</span>{{ if $n }}<span class="sun-from"{{ with $f }} data-until="{{ . }}"{{ end }}>{{ partial "t.html" (dict "it" $l.nota "en" $l.nota_en) }}</span>{{ end }}</li>
+    {{- end }}
+  </ol>
+  {{- range $o.variazioni }}{{ $f := partial "giorno.html" .fino_al }}{{ if or (not $f) (ge $f $oggi) }}
+  <div class="note"{{ with $f }} data-until="{{ . }}"{{ end }} data-lang-it>{{ partial "md.html" .testo }}</div>
+  <div class="note"{{ with $f }} data-until="{{ . }}"{{ end }} data-lang-en>{{ partial "md.html" (.testo_en | default .testo) }}</div>
+  {{- end }}{{ end }}
+</div>

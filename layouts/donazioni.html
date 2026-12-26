@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="it" data-email="{{ hugo.Data.contatti.email }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem('emc-lang')==='en')document.documentElement.lang='en';}catch(e){}</script>
+
+<title>Dona — Sostieni la comunità · Unità Pastorale Sacra Famiglia</title>
+<meta name="description" content="Sostieni l'Unità Pastorale Sacra Famiglia di Campobello di Licata con un'offerta: dona online in modo sicuro con carta (Stripe) oppure tramite bonifico bancario. Ogni gesto aiuta la vita delle parrocchie Gesù e Maria e San Giuseppe.">
+<meta name="keywords" content="dona parrocchia campobello, offerta chiesa, donazione unità pastorale sacra famiglia, bonifico parrocchia, sostieni la chiesa">
+<link rel="canonical" href="https://www.unitapastoralesacrafamiglia.it/donazioni.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="geo.region" content="IT-AG"><meta name="geo.placename" content="Campobello di Licata">
+<meta name="geo.position" content="37.2575;13.9185"><meta name="ICBM" content="37.2575, 13.9185">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Unità Pastorale Sacra Famiglia">
+<meta property="og:title" content="Dona — Sostieni la comunità">
+<meta property="og:description" content="Sostieni l'Unità Pastorale Sacra Famiglia con un'offerta: online con carta o tramite bonifico bancario.">
+<meta property="og:url" content="https://www.unitapastoralesacrafamiglia.it/donazioni.html">
+<meta property="og:image" content="https://www.unitapastoralesacrafamiglia.it/assets/img/og-cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dona — Unità Pastorale Sacra Famiglia">
+<meta name="twitter:image" content="https://www.unitapastoralesacrafamiglia.it/assets/img/og-cover.jpg">
+<meta name="theme-color" content="#151b3c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://www.unitapastoralesacrafamiglia.it/"},
+{"@type":"ListItem","position":2,"name":"Dona","item":"https://www.unitapastoralesacrafamiglia.it/donazioni.html"}]}
+</script>
+</head>
+<body>
+
+{{ partial "testata.html" . }}
+
+<section class="page-hero">
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <span data-lang-it>Dona</span><span data-lang-en>Donate</span></div>
+    <span class="eyebrow hero-eyebrow">La tua offerta</span>
+    <h1 data-lang-it>Sostieni la comunità</h1><h1 data-lang-en>Support our community</h1>
+    <p class="lead" data-lang-it>Le tue offerte sostengono la vita delle parrocchie Gesù e Maria e San Giuseppe: le celebrazioni, la carità verso i più fragili, la cura delle chiese e le attività della comunità.</p>
+    <p class="lead" data-lang-en>Your offerings support the life of the parishes of Gesù e Maria and San Giuseppe: the celebrations, charity towards the most vulnerable, the care of the churches and the community's activities.</p>
+  </div>
+</section>
+
+<section class="pad bg-ivory">
+  <div class="container">
+    <div class="section-head center" data-reveal>
+      <span class="eyebrow center">Come donare</span>
+      <h2 data-lang-it>Due modi per fare del bene</h2><h2 data-lang-en>Two ways to do good</h2>
+      <p class="lead" data-lang-it>Puoi donare comodamente online con carta oppure tramite un bonifico bancario. Scegli il modo che preferisci.</p>
+      <p class="lead" data-lang-en>You can donate easily online by card or via bank transfer. Choose whichever you prefer.</p>
+    </div>
+
+    <div class="dona-grid">
+      <!-- ONLINE / STRIPE -->
+      <div class="dona-card" data-reveal>
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span data-lang-it>Online con carta</span><span data-lang-en>Online by card</span></span>
+        <h3 data-lang-it>Dona online</h3><h3 data-lang-en>Donate online</h3>
+        <p style="color:#54545f;margin-top:.5rem" data-lang-it>Scegli l'importo della tua offerta e completa in pochi secondi in modo sicuro.</p>
+        <p style="color:#54545f;margin-top:.5rem" data-lang-en>Choose the amount of your offering and complete it securely in a few seconds.</p>
+
+        <div class="amounts" role="group" aria-label="Importo della donazione">
+          <button type="button" class="amount" data-amount="10" aria-pressed="false">10€<small><span data-lang-it>Offerta</span><span data-lang-en>Gift</span></small></button>
+          <button type="button" class="amount" data-amount="25" aria-pressed="false">25€<small><span data-lang-it>Sostieni</span><span data-lang-en>Support</span></small></button>
+          <button type="button" class="amount active" data-amount="50" aria-pressed="true">50€<small><span data-lang-it>Generoso</span><span data-lang-en>Generous</span></small></button>
+          <button type="button" class="amount" data-amount="100" aria-pressed="false">100€<small><span data-lang-it>Benefattore</span><span data-lang-en>Benefactor</span></small></button>
+          <button type="button" class="amount" data-amount="150" aria-pressed="false">150€<small><span data-lang-it>Grande cuore</span><span data-lang-en>Great heart</span></small></button>
+          <button type="button" class="amount" data-amount="200" aria-pressed="false">200€<small><span data-lang-it>Sostenitore</span><span data-lang-en>Patron</span></small></button>
+        </div>
+
+        <button id="dona-ora" class="btn btn-gold btn-lg" style="width:100%">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 12c0 4.7-7 9-7 9Z"/></svg>
+          <span data-lang-it>Dona ora</span><span data-lang-en>Donate now</span>
+        </button>
+
+        <div class="secure-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <span data-lang-it>Pagamento protetto gestito da Stripe. Nessun dato della carta passa dal nostro sito.</span>
+          <span data-lang-en>Secure payment handled by Stripe. No card data passes through our site.</span>
+        </div>
+      </div>
+
+      <!-- BONIFICO -->
+      <div class="dona-card d2" data-reveal>
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg><span data-lang-it>Bonifico bancario</span><span data-lang-en>Bank transfer</span></span>
+        <h3 data-lang-it>Tramite bonifico</h3><h3 data-lang-en>By bank transfer</h3>
+        <p style="color:#54545f;margin-top:.5rem" data-lang-it>Puoi devolvere la tua offerta a una delle due parrocchie dell'Unità Pastorale, usando i dati qui sotto.</p>
+        <p style="color:#54545f;margin-top:.5rem" data-lang-en>You can send your offering to either of the two parishes of the Pastoral Unit, using the details below.</p>
+
+        <div class="mt-2">
+          <!-- Parrocchia San Giuseppe -->
+          <div class="dona-detail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-4 7 4v11M9 21v-6h6v6"/></svg>
+            <div><strong>Parrocchia San Giuseppe</strong><br><span style="font-size:.85rem;color:var(--muted)"><span data-lang-it>Filiale di Campobello di Licata</span><span data-lang-en>Campobello di Licata branch</span></span></div>
+          </div>
+          <div class="iban-box">
+            <span class="iban-val" data-iban><span class="ib-lbl">IBAN</span><span class="ib-part">IT76 X050 3482 8700</span> <span class="ib-part">0000 0002 599</span></span>
+            <button type="button" data-copy-iban>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              <span data-lang-it>Copia</span><span data-lang-en>Copy</span>
+            </button>
+          </div>
+
+          <!-- Parrocchia Gesù e Maria -->
+          <div class="dona-detail" style="margin-top:1.1rem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-4 7 4v11M9 21v-6h6v6"/></svg>
+            <div><strong>Parrocchia Gesù e Maria</strong><br><span style="font-size:.85rem;color:var(--muted)"><span data-lang-it>Filiale di Campobello di Licata</span><span data-lang-en>Campobello di Licata branch</span></span></div>
+          </div>
+          <div class="iban-box">
+            <span class="iban-val" data-iban><span class="ib-lbl">IBAN</span><span class="ib-part">IT48 U050 3482 8700</span> <span class="ib-part">0000 0002 596</span></span>
+            <button type="button" data-copy-iban>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              <span data-lang-it>Copia</span><span data-lang-en>Copy</span>
+            </button>
+          </div>
+
+          <div class="dona-detail" style="margin-top:1.1rem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H7l-3 3Z"/></svg>
+            <div><strong data-lang-it>Causale consigliata</strong><strong data-lang-en>Suggested reason</strong><br>
+              <span data-lang-it>«Offerta liberale — Unità Pastorale Sacra Famiglia»</span>
+              <span data-lang-en>“Free-will offering — Sacra Famiglia Pastoral Unit”</span></div>
+          </div>
+        </div>
+
+        <p style="font-size:.82rem;color:var(--muted);margin-top:1.2rem" data-lang-it>Per ricevute o informazioni sulle offerte, contatta la parrocchia via <a href="mailto:{{ hugo.Data.contatti.email }}" style="color:var(--gold-deep)">email</a>.</p>
+        <p style="font-size:.82rem;color:var(--muted);margin-top:1.2rem" data-lang-en>For receipts or information about offerings, contact the parish by <a href="mailto:{{ hugo.Data.contatti.email }}" style="color:var(--gold-deep)">email</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Ringraziamento -->
+<section class="pad-sm bg-indigo">
+  <div class="container text-center" data-reveal>
+    <svg class="divider-cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M7 8h10"/></svg>
+    <h2 class="mt-1" data-lang-it>Grazie di cuore</h2><h2 class="mt-1" data-lang-en>Heartfelt thanks</h2>
+    <p style="max-width:620px;margin-inline:auto" data-lang-it>Ogni offerta, piccola o grande, è un segno di amore verso Dio e verso il prossimo. La comunità ti è riconoscente.</p>
+    <p style="max-width:620px;margin-inline:auto" data-lang-en>Every offering, small or large, is a sign of love towards God and neighbour. The community is grateful to you.</p>
+  </div>
+</section>
+
+{{ partial "piede.html" . }}
+
+<script src="assets/js/main.js" defer></script>
+<script>
+/* Donazioni — Stripe Payment Links (nessun backend), stesso schema di Prestige Outlet.
+   Inserire qui i Payment Link dell'account Stripe della parrocchia (solo tagli fissi: 10/25/50/100/150/200 €, niente importo libero). */
+(function () {
+  var PAYMENT_LINKS = {
+    '10':  '',   // https://buy.stripe.com/...
+    '25':  '',
+    '50':  '',
+    '100': '',
+    '150': '',
+    '200': ''
+  };
+  var selected = '50';
+  var tiles = document.querySelectorAll('.amount');
+  tiles.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tiles.forEach(function (x) { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
+      t.classList.add('active'); t.setAttribute('aria-pressed', 'true');
+      selected = t.getAttribute('data-amount');
+    });
+  });
+  var btn = document.getElementById('dona-ora');
+  if (btn) btn.addEventListener('click', function () {
+    var en = document.documentElement.lang === 'en';
+    var link = PAYMENT_LINKS[selected];
+    if (link) { window.location.href = link; }
+    else { (window.upsToast || window.alert)(en ? 'Online donations are being activated — for now please use the bank transfer.' : 'Le donazioni online sono in attivazione — per ora usa il bonifico bancario qui accanto.'); }
+  });
+})();
+</script>
+</body>
+</html>

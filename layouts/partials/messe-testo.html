@@ -1,0 +1,8 @@
+{{- /* Risposta «A che ora sono le Messe della domenica?», sempre uguale agli orari del pannello. "it" | "en" */ -}}
+{{- $l := . -}}{{- $v := slice -}}
+{{- range sort hugo.Data.orari.domenica "ora" }}{{ $o := cond (hasPrefix .ora "0") (substr .ora 1) .ora -}}
+{{- $v = $v | append (cond (eq $l "en") (printf "%s at %s" (partial "oraen.html" .ora) .chiesa) (printf "ore %s a %s" $o .chiesa)) }}{{ end -}}
+{{- $f := "" -}}{{- range hugo.Data.orari.riquadri }}{{ if and (not $f) (eq .icona "ogni-settimana") }}{{ range .righe }}{{ if eq .nome "Santa Messa" }}{{ $f = .orario }}{{ end }}{{ end }}{{ end }}{{ end -}}
+{{- $r := printf "La domenica: %s." (delimit $v ", " " e ") -}}{{- if $f }}{{ $r = printf "%s Dal lunedì al sabato la Santa Messa è alle %s." $r $f }}{{ end -}}
+{{- if eq $l "en" }}{{ $r = printf "On Sundays: %s." (delimit $v ", " " and ") }}{{ if $f }}{{ $r = printf "%s From Monday to Saturday Holy Mass is at %s." $r (partial "oraen.html" $f) }}{{ end }}{{ end -}}
+{{- return $r -}}

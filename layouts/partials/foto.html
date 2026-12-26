@@ -1,0 +1,17 @@
+{{- /* Immagine caricata dal pannello -> {src, piccola, w, h, pw, ph}. dict "f" percorso "larga" 1600 "piccola" 560
+     ["riquadro" "260x195"] ["luogo" "gesu-e-maria"]. Se accanto c'è già la miniatura "-t.jpg" (foto storiche) si usa quella.
+     Senza immagine, o se il file è stato tolto, si usa la foto della chiesa: la pubblicazione non si ferma. */ -}}
+{{- $ris := cond (eq (.luogo | default "") "gesu-e-maria") "assets/img/gesu-e-maria-1.jpg" "assets/img/san-giuseppe-1.jpg" -}}
+{{- $p := strings.TrimPrefix "/" (.f | default $ris) -}}{{- $r := resources.Get $p -}}
+{{- if not $r }}{{ warnf "Manca l'immagine %s (usata in %v): uso la foto della chiesa" $p .chi }}{{ $p = $ris }}{{ $r = resources.Get $p }}{{ end -}}
+{{- $o := dict "src" $p "piccola" $p "w" 560 "h" 560 "pw" 560 "ph" 560 -}}
+{{- if in (slice "jpg" "jpeg" "png" "webp") (lower $r.MediaType.SubType) -}}
+  {{- $largo := .larga | default 1600 -}}{{- $s := $r -}}
+  {{- if gt (math.Max $r.Width $r.Height) (mul $largo 1.05) }}{{ $g := $r.Fit (printf "%dx%d jpg q82" $largo $largo) }}{{ $o = merge $o (dict "src" (strings.TrimPrefix "/" $g.RelPermalink)) }}{{ end -}}
+  {{- $t := cond (eq (path.Ext $p) ".jpg") (printf "%s-t.jpg" (strings.TrimSuffix ".jpg" $p)) "nessuna" -}}
+  {{- with resources.Get $t }}{{ $s = . }}
+  {{- else }}{{ if .riquadro }}{{ $s = $r.Fill (printf "%s jpg q78" .riquadro) }}
+  {{- else if .piccola }}{{ if gt $r.Width .piccola }}{{ $s = $r.Resize (printf "%dx jpg q82" .piccola) }}{{ end }}{{ end }}{{ end -}}
+  {{- $o = merge $o (dict "w" $r.Width "h" $r.Height "piccola" (strings.TrimPrefix "/" $s.RelPermalink) "pw" $s.Width "ph" $s.Height) -}}
+{{- end -}}
+{{- return $o -}}

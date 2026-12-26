@@ -1,0 +1,6 @@
+{{- /* Uno o più paragrafi (riga vuota = nuovo paragrafo) in due lingue. */ -}}
+{{- $c := .class -}}{{- $it := .it -}}{{- $en := .en | default .it -}}
+{{- range split (replace $it "\r" "") "\n\n" }}{{ with trim . " \n" }}<p{{ with $c }} class="{{ . }}"{{ end }} data-lang-it>{{ partial "md.html" . }}</p>
+{{ end }}{{ end -}}
+{{- range split (replace $en "\r" "") "\n\n" }}{{ with trim . " \n" }}<p{{ with $c }} class="{{ . }}"{{ end }} data-lang-en>{{ partial "md.html" . }}</p>
+{{ end }}{{ end -}}

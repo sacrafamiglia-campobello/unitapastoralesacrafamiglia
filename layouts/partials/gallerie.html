@@ -1,0 +1,7 @@
+{{- /* {id: {it, en, foto: [{g: grande, p: piccola}, …]}} per il visore di «Momenti di comunità» */ -}}
+{{- $r := dict -}}
+{{- range where site.RegularPages "Section" "momenti" }}{{ $p := .Params }}{{ $f := slice }}
+{{- range $p.foto }}{{ $o := partial "foto.html" (dict "f" . "larga" 1600 "riquadro" "260x195" "chi" $.File) }}{{ $f = $f | append (dict "g" $o.src "p" $o.piccola) }}{{ end -}}
+{{- $t := $p.titolo_galleria | default .Title -}}
+{{- $r = merge $r (dict .File.ContentBaseName (dict "it" $t "en" (($p.inglese | default dict).titolo_galleria | default ($p.inglese | default dict).title | default $t) "foto" $f)) -}}{{ end -}}
+{{- return $r -}}

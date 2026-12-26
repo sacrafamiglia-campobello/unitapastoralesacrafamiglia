@@ -1,0 +1,13 @@
+{{- /* dict "r" riquadro "i" indice */ -}}{{- $r := .r }}
+<div class="hours{{ index (slice "" " d1" " d1" " d2" " d2" " d3") (math.Min .i 5 | int) }}" data-reveal>
+  <div class="hh">{{ partial "ico.html" ($r.icona | default "ogni-settimana") }}<span data-lang-it>{{ $r.titolo }}</span><span data-lang-en>{{ $r.titolo_en | default $r.titolo }}</span>{{ with $r.etichetta }}<span class="tag" data-lang-it>{{ . }}</span><span class="tag" data-lang-en>{{ $r.etichetta_en | default . }}</span>{{ end }}</div>
+  <ul>
+    {{- range $r.righe }}{{ $w := findRE `^[\d:.\-– ]+$` .orario }}
+    <li><span data-lang-it>{{ .nome }}</span><span data-lang-en>{{ .nome_en | default .nome }}</span>{{ if $w }}<span>{{ .orario }}</span>{{ else }}<span class="val-gold" data-lang-it>{{ .orario }}</span><span class="val-gold" data-lang-en>{{ .orario_en | default .orario }}</span>{{ end }}</li>
+    {{- end }}
+  </ul>
+  {{- with $r.nota }}
+  <div class="note" data-lang-it>{{ partial "md.html" . }}</div>
+  <div class="note" data-lang-en>{{ partial "md.html" ($r.nota_en | default .) }}</div>
+  {{- end }}
+</div>

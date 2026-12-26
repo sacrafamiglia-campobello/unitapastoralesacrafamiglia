@@ -1,0 +1,14 @@
+{{- /* Avvisi nell'ordine della bacheca: in evidenza, in arrivo (dal più vicino), appuntamenti fissi,
+     sempre validi, informazioni utili, conclusi (dal più recente). Ricalcolato a ogni pubblicazione e ogni notte. */ -}}
+{{- $oggi := now.Format "2006-01-02" -}}{{- $l := slice -}}
+{{- range where site.RegularPages "Section" "avvisi" -}}
+  {{- $p := .Params -}}{{- $in := partial "giorno.html" $p.inizio -}}{{- $fi := partial "giorno.html" ($p.fine | default $p.inizio) -}}
+  {{- $g := "5" -}}{{- $k := printf "%s" ($p.pubblicato | default "2026-01-01") -}}{{- $k = printf "%012d" (sub 999999999999 (int (partial "numero.html" $k))) -}}
+  {{- if $p.giorni_settimana }}{{ $g = "4" }}
+  {{- else if and $fi (lt $fi $oggi) }}{{ $g = "9" }}{{ $k = printf "%012d" (sub 999999999999 (int (partial "numero.html" $in))) }}
+  {{- else if eq $p.categoria "vita" }}{{ $g = "6" }}
+  {{- else if $in }}{{ $g = "2" }}{{ $k = printf "%012d" (int (partial "numero.html" $in)) }}{{ end -}}
+  {{- if and $p.in_home (ne $g "9") }}{{ $g = "1" }}{{ end -}}
+  {{- $l = $l | append (dict "k" (printf "%s-%s-%s" $g $k .File.ContentBaseName) "p" .) -}}
+{{- end -}}
+{{- $r := slice -}}{{- range sort $l "k" }}{{ $r = $r | append .p }}{{ end -}}{{- return $r -}}
