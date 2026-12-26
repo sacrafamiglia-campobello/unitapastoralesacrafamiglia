@@ -96,7 +96,7 @@ programma:
   - giorno: Domenica 27 dicembre
     titolo: Festa della Sacra Famiglia
     evidenza: festa
-    nota: Rinnovo delle promesse matrimoniali e benedizione delle famiglie presenti.
+    nota: 'Rinnovo delle promesse matrimoniali e benedizione delle famiglie presenti: [l''invito dei sacerdoti](#festa-sacra-famiglia-2026).'
     orari:
       - ora: '9:30'
         testo: Santa Messa · Chiesa di Gesù e Maria
@@ -110,7 +110,7 @@ programma:
     inglese:
       giorno: Sunday 27 December
       titolo: Feast of the Holy Family
-      nota: Renewal of marriage vows and blessing of the families present.
+      nota: 'Renewal of marriage vows and blessing of the families present: [the invitation from our priests](#festa-sacra-famiglia-2026).'
   - giorno: Lunedì 28 dicembre
     titolo: Tombolata dell'Unità Pastorale
     orari:

@@ -1269,3 +1269,5 @@ html[lang=en] .imm-strip li.is-today .t::after{content:" · today"}
 .imm-route b{display:block;font-family:var(--ff-display);font-size:1.35rem;line-height:1.15;margin-bottom:.3rem}
 .imm-route .v{display:block;font-size:.84rem;color:#cdd0e6;line-height:1.5}
 .imm-route .go{display:inline-flex;margin-top:.45rem;font-size:.82rem;font-weight:700;color:var(--gold-2)}
+/* Riquadro in home con più paragrafi: spazio tra l'uno e l'altro */
+.imm-feature .lead[data-lang-it]+.lead[data-lang-it],.imm-feature .lead[data-lang-en]+.lead[data-lang-en]{margin-top:.8em}
