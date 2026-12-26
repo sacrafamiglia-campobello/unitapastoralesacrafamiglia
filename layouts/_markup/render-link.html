@@ -1,0 +1,3 @@
+{{- $d := .Destination -}}{{- if hasPrefix $d "/assets" }}{{ $d = strings.TrimPrefix "/" $d }}{{ end -}}
+<a href="{{ $d | safeURL }}"{{ if or (hasPrefix $d "http") (hasPrefix $d "assets/") }} target="_blank" rel="noopener"{{ end }}>{{ .Text }}</a>
+{{- /**/ -}}

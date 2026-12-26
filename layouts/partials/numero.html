@@ -1,0 +1,1 @@
+{{- return (strings.TrimLeft "0" (replaceRE `\D` "" (substr (printf "%v" .) 0 10)) | default "0") -}}

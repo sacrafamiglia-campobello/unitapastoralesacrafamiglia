@@ -1,0 +1,2 @@
+{{- $d := index (partial "dettagli.html" .) 0 | default dict -}}
+{{- partial "ponte.html" (dict "p" . "dove" "fede-e-vita.html" "quando" ($d.testo | default "Unità Pastorale Sacra Famiglia") "img" .Params.locandina "invito" "Apri l'avviso sul sito dell'Unità Pastorale Sacra Famiglia") -}}

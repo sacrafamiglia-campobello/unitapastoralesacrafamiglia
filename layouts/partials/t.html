@@ -1,0 +1,2 @@
+{{- /* Testo in due lingue: se manca l'inglese si vede l'italiano. */ -}}
+{{- with .it }}<span data-lang-it>{{ partial "md.html" . }}</span><span data-lang-en>{{ partial "md.html" ($.en | default .) }}</span>{{ end -}}

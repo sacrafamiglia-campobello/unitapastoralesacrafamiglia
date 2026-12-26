@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="it" data-email="{{ hugo.Data.contatti.email }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem('emc-lang')==='en')document.documentElement.lang='en';}catch(e){}</script>
+
+<title>Contatti e mappe — Unità Pastorale Sacra Famiglia · Campobello di Licata</title>
+<meta name="description" content="Contatti dell'Unità Pastorale Sacra Famiglia: email, indirizzi e mappe delle chiese di Gesù e Maria (Via Napoli) e San Giuseppe (Piazza San Giuseppe) a Campobello di Licata. Scrivici con il modulo di contatto.">
+<meta name="keywords" content="contatti parrocchia campobello di licata, indirizzo chiesa gesù e maria, chiesa san giuseppe mappa, email unità pastorale sacra famiglia">
+<link rel="canonical" href="https://www.unitapastoralesacrafamiglia.it/contatti.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="geo.region" content="IT-AG"><meta name="geo.placename" content="Campobello di Licata">
+<meta name="geo.position" content="37.2575;13.9185"><meta name="ICBM" content="37.2575, 13.9185">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Unità Pastorale Sacra Famiglia">
+<meta property="og:title" content="Contatti e mappe — Unità Pastorale Sacra Famiglia">
+<meta property="og:description" content="Email, indirizzi e mappe delle chiese di Gesù e Maria e San Giuseppe a Campobello di Licata.">
+<meta property="og:url" content="https://www.unitapastoralesacrafamiglia.it/contatti.html">
+<meta property="og:image" content="https://www.unitapastoralesacrafamiglia.it/assets/img/og-cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contatti — Unità Pastorale Sacra Famiglia">
+<meta name="twitter:image" content="https://www.unitapastoralesacrafamiglia.it/assets/img/og-cover.jpg">
+<meta name="theme-color" content="#151b3c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://www.unitapastoralesacrafamiglia.it/"},
+{"@type":"ListItem","position":2,"name":"Contatti","item":"https://www.unitapastoralesacrafamiglia.it/contatti.html"}]}
+</script>
+</head>
+<body>
+
+{{ partial "testata.html" . }}
+
+<section class="page-hero">
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <span data-lang-it>Contatti</span><span data-lang-en>Contact</span></div>
+    <span class="eyebrow hero-eyebrow">Restiamo in contatto</span>
+    <h1 data-lang-it>Contatti</h1><h1 data-lang-en>Contact</h1>
+    <p class="lead" data-lang-it>La porta della parrocchia è sempre aperta: scrivici, vieni a trovarci o inviaci un messaggio.</p>
+    <p class="lead" data-lang-en>The parish door is always open: write to us, come and visit, or send us a message.</p>
+  </div>
+</section>
+
+<!-- ===== CONTATTI + FORM ===== -->
+<section class="pad bg-ivory">
+  <div class="container">
+    <div class="contact-grid">
+      <div data-reveal>
+        <span class="eyebrow">Recapiti</span>
+        <h2 data-lang-it>Come raggiungerci</h2><h2 data-lang-en>How to reach us</h2>
+        <div class="mt-2">
+          <div class="info-item">
+            <span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <div><h4>Email</h4><a href="mailto:{{ hugo.Data.contatti.email }}">{{ hugo.Data.contatti.email }}</a></div>
+          </div>
+          {{ with hugo.Data.contatti.telefono }}<div class="info-item">
+            <span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+            <div><h4 data-lang-it>Telefono</h4><h4 data-lang-en>Phone</h4><a href="tel:{{ replaceRE `[^+\d]` "" . }}">{{ . }}</a></div>
+          </div>
+          {{ end }}          <div class="info-item">
+            <span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span>
+            <div><h4>Parrocchia Gesù e Maria</h4><p>Via Napoli — Campobello di Licata (AG)</p></div>
+          </div>
+          <div class="info-item">
+            <span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span>
+            <div><h4>Parrocchia San Giuseppe</h4><p>Piazza San Giuseppe — Campobello di Licata (AG)</p></div>
+          </div>
+          <div class="info-item">
+            <span class="ii"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span>
+            <div><h4 data-lang-it>Diocesi</h4><h4 data-lang-en>Diocese</h4><a href="https://www.diocesiag.it/" target="_blank" rel="noopener">Arcidiocesi di Agrigento</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div data-reveal class="d2">
+        <span class="eyebrow">Scrivici</span>
+        <h2 data-lang-it>Inviaci un messaggio</h2><h2 data-lang-en>Send us a message</h2>
+        <form id="contact-form" class="mt-2" novalidate>
+          <div class="field">
+            <label for="name" data-lang-it>Nome e cognome</label><label for="name" data-lang-en>Full name</label>
+            <input type="text" id="name" name="name" required autocomplete="name" data-ph-it="Il tuo nome" data-ph-en="Your name">
+          </div>
+          <div class="field">
+            <label for="phone" data-lang-it>Telefono (facoltativo)</label><label for="phone" data-lang-en>Phone (optional)</label>
+            <input type="tel" id="phone" name="phone" inputmode="numeric" autocomplete="tel" data-ph-it="Il tuo numero" data-ph-en="Your number">
+          </div>
+          <div class="field">
+            <label for="message" data-lang-it>Messaggio</label><label for="message" data-lang-en>Message</label>
+            <textarea id="message" name="message" required data-ph-it="Come possiamo aiutarti?" data-ph-en="How can we help you?"></textarea>
+          </div>
+          <p class="form-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span data-lang-it>Premendo il pulsante si apre il <strong>tuo programma di posta</strong> con il messaggio già pronto per la parrocchia: controllalo e invialo tu. Il sito non invia né conserva i tuoi dati (<a href="privacy.html">Privacy</a>).</span>
+            <span data-lang-en>Pressing the button opens <strong>your email app</strong> with the message ready for the parish: check it and send it yourself. The site does not send or store your data (<a href="privacy.html">Privacy</a>).</span>
+          </p>
+          <button type="submit" class="btn btn-gold btn-lg mt-2" style="width:100%">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            <span data-lang-it>Scrivi con la tua email</span><span data-lang-en>Write with your email</span>
+          </button>
+          <div class="mail-fallback" id="mail-fallback" hidden>
+            <p data-lang-it><strong>Non si è aperto nulla?</strong> Copia il messaggio e incollalo in una nuova email a <a href="mailto:{{ hugo.Data.contatti.email }}">{{ hugo.Data.contatti.email }}</a>.</p>
+            <p data-lang-en><strong>Nothing opened?</strong> Copy the message and paste it into a new email to <a href="mailto:{{ hugo.Data.contatti.email }}">{{ hugo.Data.contatti.email }}</a>.</p>
+            <div class="mf-btns">
+              <button type="button" class="btn btn-outline" data-copy-mail="text"><span data-lang-it>Copia il messaggio</span><span data-lang-en>Copy the message</span></button>
+              <button type="button" class="btn btn-outline" data-copy-mail="to"><span data-lang-it>Copia l'indirizzo</span><span data-lang-en>Copy the address</span></button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MAPPE ===== -->
+<section class="pad-sm bg-paper" id="mappe">
+  <div class="container">
+    <div class="section-head center" data-reveal>
+      <span class="eyebrow center">Dove siamo</span>
+      <h2 data-lang-it>Le nostre chiese sulla mappa</h2><h2 data-lang-en>Our churches on the map</h2>
+    </div>
+    <div class="grid g-2">
+      <div data-reveal>
+        <h3 style="margin-bottom:1rem">Gesù e Maria <small style="color:var(--muted);font-family:var(--ff-body);font-size:.9rem;font-weight:400">· Via Napoli</small></h3>
+        <div class="map-wrap">
+          <iframe class="map" title="Mappa Chiesa Gesù e Maria — Campobello di Licata" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+            data-src="https://www.google.com/maps?q=Chiesa%20Ges%C3%B9%20e%20Maria%2C%20Via%20Napoli%2C%20Campobello%20di%20Licata&output=embed"></iframe>
+          <div class="map-consent">
+            <div class="mc-inner">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <p data-lang-it>Per rispettare la tua privacy non carichiamo Google Maps finché non acconsenti ai suoi cookie di terze parti.</p>
+              <p data-lang-en>To respect your privacy we do not load Google Maps until you consent to its third-party cookies.</p>
+              <button class="btn btn-gold" data-load-maps><span data-lang-it>Mostra la mappa</span><span data-lang-en>Show the map</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-reveal class="d2">
+        <h3 style="margin-bottom:1rem">San Giuseppe <small style="color:var(--muted);font-family:var(--ff-body);font-size:.9rem;font-weight:400">· Piazza San Giuseppe</small></h3>
+        <div class="map-wrap">
+          <iframe class="map" title="Mappa Chiesa San Giuseppe — Campobello di Licata" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+            data-src="https://www.google.com/maps?q=Chiesa%20San%20Giuseppe%2C%20Piazza%20San%20Giuseppe%2C%20Campobello%20di%20Licata&output=embed"></iframe>
+          <div class="map-consent">
+            <div class="mc-inner">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <p data-lang-it>Per rispettare la tua privacy non carichiamo Google Maps finché non acconsenti ai suoi cookie di terze parti.</p>
+              <p data-lang-en>To respect your privacy we do not load Google Maps until you consent to its third-party cookies.</p>
+              <button class="btn btn-gold" data-load-maps><span data-lang-it>Mostra la mappa</span><span data-lang-en>Show the map</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="text-center mt-2" style="font-size:.85rem;color:var(--muted)" data-reveal>
+      <span data-lang-it>La posizione esatta dei segnaposto verrà affinata; per indicazioni precise contatta la parrocchia.</span>
+      <span data-lang-en>The exact pin location will be refined; for precise directions please contact the parish.</span>
+    </p>
+  </div>
+</section>
+
+{{ partial "piede.html" . }}
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

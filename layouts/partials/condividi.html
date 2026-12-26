@@ -1,0 +1,14 @@
+{{- /* Barra di condivisione: url, titolo/titolo_en, quando/quando_en, img, file, scura */ -}}
+{{- $nudo := newScratch -}}
+{{- range slice "titolo" "titolo_en" "quando" "quando_en" }}{{ $nudo.Set . (partial "md.html" (index $ . | default "") | plainify | htmlUnescape) }}{{ end -}}
+{{- $te := $nudo.Get "titolo_en" | default ($nudo.Get "titolo") -}}{{- $qe := $nudo.Get "quando_en" | default ($nudo.Get "quando") -}}
+{{- $msg := printf "*%s*\n%s\n\n%s" ($nudo.Get "titolo") ($nudo.Get "quando") .url -}}
+<div class="fv-share{{ if .scura }} on-dark{{ end }}" data-share-bar data-url="{{ .url }}" data-title-it="{{ $nudo.Get "titolo" }}" data-title-en="{{ $te }}" data-when-it="{{ $nudo.Get "quando" }}" data-when-en="{{ $qe }}" data-img="{{ .img }}" data-file="{{ .file }}">
+  <span class="fv-share-lbl"><span data-lang-it>Condividi</span><span data-lang-en>Share</span></span>
+  <div class="fv-share-btns">
+    <a class="sh sh-wa" data-sh="wa" href="{{ printf "https://wa.me/?text=%s" (partial "enc.html" $msg) | safeURL }}" target="_blank" rel="noopener">{{ partial "ico.html" "wa" }}<span>WhatsApp</span></a>
+    <a class="sh sh-fb" data-sh="fb" href="{{ printf "https://www.facebook.com/sharer/sharer.php?u=%s" (partial "enc.html" .url) | safeURL }}" target="_blank" rel="noopener">{{ partial "ico.html" "fb" }}<span>Facebook</span></a>
+    <button class="sh sh-ig" data-sh="ig" type="button">{{ partial "ico.html" "ig" }}<span>Instagram</span></button>
+    <button class="sh sh-link" data-sh="link" type="button">{{ partial "ico.html" "link" }}<span data-lang-it>Copia link</span><span data-lang-en>Copy link</span></button>
+  </div>
+</div>

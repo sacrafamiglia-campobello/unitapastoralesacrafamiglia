@@ -1,0 +1,3 @@
+{{- range . }}
+<a class="card-news" href="{{ .collegamento | default "fede-e-vita.html" | safeURL }}"{{ with .fino_al }} data-until="{{ partial "giorno.html" . }}"{{ end }}><span class="dot"></span>{{ partial "t.html" (dict "it" .testo "en" .en) }}</a>
+{{- end -}}

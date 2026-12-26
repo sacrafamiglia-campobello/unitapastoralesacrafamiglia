@@ -1,0 +1,15 @@
+{{- /* dict "p" pagina "i" indice */ -}}{{- $pg := .p -}}{{- $p := $pg.Params -}}{{- $e := $p.inglese | default dict -}}{{- $id := $pg.File.ContentBaseName -}}
+{{- $loc := partial "foto.html" (dict "f" $p.locandina "luogo" $p.luogo "piccola" 560 "chi" $pg.File.Path) -}}
+{{- $in := partial "giorno.html" $p.inizio -}}{{- $fi := partial "giorno.html" ($p.fine | default $p.inizio) -}}{{- $t := $p.titolo_breve | default $pg.Title }}
+<article class="trip-card{{ if .i }} d{{ math.Min .i 3 }}{{ end }}" id="viaggio-{{ $id }}"{{ with $fi }} data-until="{{ . }}"{{ end }} data-reveal>
+  <a class="trip-img" href="fede-e-vita.html#{{ $id }}" tabindex="-1" aria-hidden="true"><img src="{{ $loc.piccola }}" alt="" loading="lazy" width="{{ $loc.pw }}" height="{{ $loc.ph }}">
+    {{- if $in }}{{ $a := time.AsTime $in }}{{ $b := time.AsTime $fi }}{{ $un := eq ($a.Format "2006-01") ($b.Format "2006-01") }}<span class="trip-date"><b>{{ $a.Format "2" }}{{ if ne $in $fi }}{{ if $un }}–{{ $b.Format "2" }}{{ end }}{{ end }}</b><small><span data-lang-it>{{ partial "datait.html" (dict "d" $a "f" "mesebreve") }} {{ $a.Format "2006" }}</span><span data-lang-en>{{ partial "dataen.html" (dict "d" $a "f" "mesebreve") }} {{ $a.Format "2006" }}</span></small></span>{{ end }}</a>
+  <div class="trip-body">
+    <h3 data-lang-it>{{ $t }}</h3><h3 data-lang-en>{{ $e.titolo_breve | default $e.title | default $t }}</h3>
+    {{- with $p.in_breve | default (index (partial "dettagli.html" $pg) 0 | default dict).testo }}
+    <p class="trip-where">{{ partial "ico.html" "viaggio" }}<span>{{ partial "t.html" (dict "it" . "en" $e.in_breve) }}</span></p>{{ end }}
+    {{- with $p.prezzo | default $p.etichetta }}
+    <span class="trip-price">{{ partial "t.html" (dict "it" . "en" ($e.prezzo | default $e.etichetta)) }}</span>{{ end }}
+    <a class="btn btn-outline" href="fede-e-vita.html#{{ $id }}">{{ if $p.programma }}<span data-lang-it>Il programma completo</span><span data-lang-en>The full programme</span>{{ else }}<span data-lang-it>Dettagli e prenotazioni</span><span data-lang-en>Details and bookings</span>{{ end }}{{ partial "ico.html" "freccia" }}</a>
+  </div>
+</article>

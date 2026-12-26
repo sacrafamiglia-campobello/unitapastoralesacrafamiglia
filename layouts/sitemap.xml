@@ -1,0 +1,7 @@
+{{ printf "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{{- $vivi := slice "" "orari-e-sacramenti" "vita-parrocchiale" "fede-e-vita" }}
+{{- range slice "" "le-chiese" "orari-e-sacramenti" "vita-parrocchiale" "fede-e-vita" "donazioni" "contatti" }}
+  <url><loc>{{ site.BaseURL }}{{ with . }}{{ . }}.html{{ end }}</loc>{{ if in $vivi . }}<lastmod>{{ now.Format "2006-01-02" }}</lastmod><changefreq>weekly</changefreq>{{ else }}<changefreq>monthly</changefreq>{{ end }}<priority>{{ if . }}{{ if in (slice "donazioni" "contatti") . }}0.7{{ else }}0.9{{ end }}{{ else }}1.0{{ end }}</priority></url>
+{{- end }}
+</urlset>

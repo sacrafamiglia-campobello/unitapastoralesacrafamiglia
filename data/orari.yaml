@@ -1,0 +1,120 @@
+periodo: Orario invernale
+periodo_en: Winter schedule
+domenica:
+  - ora: '09:30'
+    celebrazione: Santa Messa
+    celebrazione_en: Holy Mass
+    chiesa: Gesù e Maria
+  - ora: '11:00'
+    celebrazione: Santa Messa
+    celebrazione_en: Holy Mass
+    chiesa: San Giuseppe
+    nota: dall'11 ottobre
+    nota_en: from 11 October
+    nota_fino_al: '2026-10-11'
+  - ora: '18:00'
+    celebrazione: Santa Messa
+    celebrazione_en: Holy Mass
+    chiesa: Gesù e Maria
+    nota: dall'11 ottobre
+    nota_en: from 11 October
+    nota_fino_al: '2026-10-11'
+  - ora: '18:30'
+    celebrazione: Santa Messa
+    celebrazione_en: Holy Mass
+    chiesa: San Giuseppe
+variazioni:
+  - testo: Le Messe delle 11:00 a San Giuseppe e delle 18:00 a Gesù e Maria si celebrano a partire da domenica 11 ottobre.
+    testo_en: The 11 am Mass at San Giuseppe and the 6 pm Mass at Gesù e Maria are celebrated from Sunday 11 October.
+    fino_al: '2026-10-11'
+  - testo: Domenica 1° novembre, festa di Tutti i Santi, le Messe seguono questi orari; lunedì 2 novembre, Commemorazione dei fedeli defunti, Santa Messa alle 11:00 al cimitero e alle 17:30 per gli iscritti al Suffragio perpetuo · [avvisi e locandina](fede-e-vita.html#tutti-i-santi-2026)
+    testo_en: On Sunday 1 November, All Saints' Day, Masses follow these times; on Monday 2 November, Commemoration of the Faithful Departed, Holy Mass at 11 am at the cemetery and at 5:30 pm for those enrolled in the Perpetual Suffrage · [notices and poster](fede-e-vita.html#tutti-i-santi-2026)
+    fino_al: '2026-11-02'
+  - testo: '**Tempo di Natale**: venerdì 25 dicembre Messe alle 9:30 e 18:00 a Gesù e Maria, alle 11:00 a San Giuseppe; domenica 27 dicembre, 1° gennaio e domenica 10 gennaio alle 9:30 e 18:00 a Gesù e Maria e alle 18:30 a San Giuseppe; domenica 3 gennaio solo a Gesù e Maria (9:30 e 18:00) · [programma di Natale](fede-e-vita.html#natale-2026)'
+    testo_en: '**Christmas season**: on Friday 25 December Masses at 9:30 am and 6 pm at Gesù e Maria, at 11 am at San Giuseppe; on Sunday 27 December, 1 January and Sunday 10 January at 9:30 am and 6 pm at Gesù e Maria and at 6:30 pm at San Giuseppe; on Sunday 3 January only at Gesù e Maria (9:30 am and 6 pm) · [Christmas programme](fede-e-vita.html#natale-2026)'
+    fino_al: '2027-01-10'
+riquadri:
+  - titolo: Ogni settimana
+    titolo_en: Every week
+    etichetta: Lun–Sab
+    righe:
+      - nome: Adorazione Eucaristica
+        nome_en: Eucharistic Adoration
+        orario: '16:45'
+      - nome: Santo Rosario
+        nome_en: Holy Rosary
+        orario: '17:00'
+      - nome: Santa Messa
+        nome_en: Holy Mass
+        orario: '17:30'
+    nota: Dal lunedì al sabato, nelle chiese dell'Unità Pastorale.
+    nota_en: Monday to Saturday, in the churches of the Pastoral Unit.
+    icona: ogni-settimana
+    in_home: true
+  - titolo: Lectio Divina
+    etichetta: Martedì
+    etichetta_en: Tuesday
+    righe:
+      - nome: Lettura orante della Parola
+        nome_en: Prayerful reading of the Word
+        orario: '18:30'
+    nota: Ogni martedì · Chiesa di Gesù e Maria · [guarda le foto](vita-parrocchiale.html#lectio-martedi)
+    nota_en: Every Tuesday · Church of Gesù e Maria · [see the photos](vita-parrocchiale.html#lectio-martedi)
+    icona: lectio-divina
+    in_home: true
+  - titolo: Primo Venerdì del mese
+    titolo_en: First Friday
+    righe:
+      - nome: Adorazione Eucaristica
+        nome_en: Eucharistic Adoration
+        orario: '16:30'
+      - nome: Santo Rosario
+        nome_en: Holy Rosary
+        orario: '17:00'
+      - nome: Santa Messa
+        nome_en: Holy Mass
+        orario: '17:30'
+    nota: A seguire, processione del Santissimo Sacramento verso la piazza della chiesa di San Giuseppe.
+    nota_en: Followed by the procession of the Blessed Sacrament to the square of the church of San Giuseppe.
+    icona: primo-venerdi-del-mese
+  - titolo: Primo Sabato del mese
+    titolo_en: First Saturday
+    righe:
+      - nome: Santo Rosario
+        nome_en: Holy Rosary
+        orario: '17:00'
+      - nome: Santa Messa
+        nome_en: Holy Mass
+        orario: '17:30'
+    nota: Chiesa di Gesù e Maria · a seguire, breve adorazione con processione interna.
+    nota_en: Church of Gesù e Maria · followed by a brief adoration with an internal procession.
+    icona: primo-sabato-del-mese
+  - titolo: I Mercoledì di San Giuseppe
+    titolo_en: Wednesdays of St Joseph
+    etichetta: da Ottobre
+    etichetta_en: from Oct.
+    righe:
+      - nome: Adorazione Eucaristica
+        nome_en: Eucharistic Adoration
+        orario: '16:45'
+      - nome: Santo Rosario di San Giuseppe
+        nome_en: Rosary of St Joseph
+        orario: '17:00'
+      - nome: Santa Messa
+        nome_en: Holy Mass
+        orario: '17:30'
+    nota: Devozione a San Giuseppe, a partire dal mese di ottobre.
+    nota_en: Devotion to St Joseph, from the month of October.
+    icona: i-mercoledi-di-san-giuseppe
+  - titolo: Confessioni
+    titolo_en: Confessions
+    righe:
+      - nome: Sacramento della Riconciliazione
+        nome_en: Sacrament of Reconciliation
+        orario: Tutti i giorni
+        orario_en: Every day
+    nota: 'Per le confessioni i sacerdoti sono disponibili tutti i giorni: è sufficiente rivolgersi a loro.'
+    nota_en: For confessions the priests are available every day — simply ask them.
+    icona: confessioni
+    in_home: true
+locandina: /assets/img/locandina-orari.jpg

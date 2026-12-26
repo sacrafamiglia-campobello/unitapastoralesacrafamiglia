@@ -1,0 +1,4 @@
+{{- /* Avvisi da mettere in evidenza in home, non ancora conclusi: al massimo due. */ -}}
+{{- $oggi := now.Format "2006-01-02" -}}{{- $r := slice -}}
+{{- range partial "avvisi-ordinati.html" . }}{{ $f := partial "giorno.html" (.Params.fine | default .Params.inizio) }}{{ if and .Params.in_home (or (not $f) (ge $f $oggi)) }}{{ $r = $r | append . }}{{ end }}{{ end -}}
+{{- return (first 2 $r) -}}

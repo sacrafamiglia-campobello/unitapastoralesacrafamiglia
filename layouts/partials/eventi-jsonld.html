@@ -1,0 +1,25 @@
+{{- /* Dati strutturati (schema.org/Event) degli appuntamenti non conclusi. */ -}}
+{{- $oggi := now.Format "2006-01-02" -}}{{- $luoghi := dict "gesu-e-maria" (dict "n" "Chiesa di Gesù e Maria" "v" "Via Napoli") "san-giuseppe" (dict "n" "Chiesa di San Giuseppe" "v" "Piazza San Giuseppe") -}}
+{{- $giorni := slice "Sunday" "Monday" "Tuesday" "Wednesday" "Thursday" "Friday" "Saturday" -}}
+{{- range . }}{{ $p := .Params }}{{ $in := partial "giorno.html" $p.inizio }}{{ $f := partial "giorno.html" ($p.fine | default $p.inizio) }}
+{{- $sett := $p.giorni_settimana }}
+{{- if and (ne $p.categoria "vita") (ne $p.categoria "chiesa") (or $sett (and $in (ge $f $oggi))) }}
+{{- $loc := partial "foto.html" (dict "f" $p.locandina "luogo" $p.luogo "larga" 1600 "chi" .File.Path) -}}
+{{- $l := index $luoghi ($p.luogo | default "") -}}
+{{- $place := dict "@type" "Place" "name" ($p.luogo_altro | default "Unità Pastorale Sacra Famiglia") "address" (dict "@type" "PostalAddress" "addressLocality" "Campobello di Licata" "addressRegion" "AG" "addressCountry" "IT") -}}
+{{- if $l }}{{ $place = dict "@type" "Church" "name" $l.n "address" (dict "@type" "PostalAddress" "streetAddress" $l.v "addressLocality" "Campobello di Licata" "addressRegion" "AG" "postalCode" "92023" "addressCountry" "IT") }}
+{{- else if eq .Section "viaggi" }}{{ $place = dict "@type" "Place" "name" ($p.luogo_altro | default ($p.titolo_breve | default .Title)) "address" ($p.titolo_breve | default .Title) }}{{ end -}}
+{{- $ev := dict "@context" "https://schema.org" "@type" "Event" "name" .Title "eventStatus" "https://schema.org/EventScheduled" "eventAttendanceMode" "https://schema.org/OfflineEventAttendanceMode" "location" $place "image" (printf "%s%s" site.BaseURL $loc.src) "url" (printf "%sfede-e-vita.html#%s" site.BaseURL .File.ContentBaseName) "description" (partial "breve.html" (dict "t" (printf "%s" $p.testo) "n" 400)) "organizer" (dict "@type" "Organization" "name" "Unità Pastorale Sacra Famiglia" "url" site.BaseURL) -}}
+{{- if $sett -}}
+  {{- $bd := slice }}{{ range $sett }}{{ $bd = $bd | append (printf "https://schema.org/%s" (index $giorni (int .))) }}{{ end -}}
+  {{- /* prossima ricorrenza, così la data non è mai nel passato */ -}}
+  {{- $pros := "" }}{{ range $k := seq 0 6 }}{{ $g := now.AddDate 0 0 $k }}{{ if and (not $pros) (in (apply $sett "string" ".") (string (int $g.Weekday))) }}{{ $pros = $g.Format "2006-01-02" }}{{ end }}{{ end -}}
+  {{- $sch := dict "@type" "Schedule" "repeatFrequency" "P1W" "byDay" $bd "scheduleTimezone" "Europe/Rome" -}}
+  {{- with $p.ora_inizio }}{{ $sch = merge $sch (dict "startTime" .) }}{{ end -}}
+  {{- $ev = merge $ev (dict "startDate" (partial "istante.html" (dict "g" $pros "o" $p.ora_inizio)) "eventSchedule" $sch) -}}
+{{- else -}}
+  {{- $ev = merge $ev (dict "startDate" (partial "istante.html" (dict "g" $in "o" $p.ora_inizio))) -}}
+  {{- if or (ne $in $f) $p.ora_fine }}{{ $ev = merge $ev (dict "endDate" (partial "istante.html" (dict "g" $f "o" $p.ora_fine))) }}{{ end -}}
+{{- end }}
+<script type="application/ld+json">{{ $ev | jsonify | safeJS }}</script>
+{{- end }}{{ end -}}

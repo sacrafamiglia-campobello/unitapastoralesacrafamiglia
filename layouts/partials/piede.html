@@ -1,0 +1,67 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Home">
+          <img class="crest" src="assets/img/crest.svg" alt="" width="44" height="44">
+          <span class="brand-txt"><span class="t1">Sacra Famiglia</span><span class="t2">Unità Pastorale</span></span>
+        </a>
+        <p data-lang-it>Parrocchie Gesù e Maria e San Giuseppe — Campobello di Licata (AG). Arcidiocesi di Agrigento.</p>
+        <p data-lang-en>Parishes of Gesù e Maria and San Giuseppe — Campobello di Licata (AG). Archdiocese of Agrigento.</p>
+        <a class="diocese-badge" href="https://www.diocesiag.it/" target="_blank" rel="noopener"><span class="db-ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 40h20l2.5-17.5L24 6 11.5 22.5 14 40Z"/><path d="M14 40l-1-7M34 40l1-7M24 6c-3 6-6.5 10-12.5 16.5M24 6c3 6 6.5 10 12.5 16.5"/><path d="M24 20v12M19.5 25h9"/><path d="M17 40l-2 5M31 40l2 5"/></svg></span><span class="db-txt"><small><span data-lang-it>In comunione con</span><span data-lang-en>In communion with</span></small><strong><span data-lang-it>Arcidiocesi di Agrigento</span><span data-lang-en>Archdiocese of Agrigento</span></strong></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+      </div>
+      <div class="footer-col">
+        <h4 data-lang-it>Naviga</h4><h4 data-lang-en>Explore</h4>
+        <ul>
+          <li><a href="le-chiese.html"><span data-lang-it>Le Chiese</span><span data-lang-en>The Churches</span></a></li>
+          <li><a href="orari-e-sacramenti.html"><span data-lang-it>Orari e Sacramenti</span><span data-lang-en>Times &amp; Sacraments</span></a></li>
+          <li><a href="vita-parrocchiale.html"><span data-lang-it>Vita Parrocchiale</span><span data-lang-en>Parish Life</span></a></li>
+          <li><a href="fede-e-vita.html"><span data-lang-it>Fede e Vita</span><span data-lang-en>Faith &amp; Life</span></a></li>
+          <li><a href="donazioni.html"><span data-lang-it>Dona</span><span data-lang-en>Donate</span></a></li>
+          <li><a href="contatti.html"><span data-lang-it>Contatti</span><span data-lang-en>Contact</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-lang-it>Le Chiese</h4><h4 data-lang-en>The Churches</h4>
+        <ul>
+          <li><a href="le-chiese.html#gesu-e-maria">Gesù e Maria<br><small style="opacity:.7">Via Napoli</small></a></li>
+          <li><a href="le-chiese.html#san-giuseppe">San Giuseppe<br><small style="opacity:.7">Piazza San Giuseppe</small></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-lang-it>Contatti</h4><h4 data-lang-en>Contact</h4>
+        <ul>
+          <li><a href="mailto:{{ hugo.Data.contatti.email }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a></li>
+          {{ with hugo.Data.contatti.telefono }}{{ $n := replaceRE `[^+\d]` "" . }}<li><a href="tel:{{ $n }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>{{ . }}</a></li>{{ end }}
+          <li><a href="https://www.diocesiag.it/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>Arcidiocesi di Agrigento</a></li>
+          <li><span style="color:#7b7fa2">Campobello di Licata (AG)</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year></span> Unità Pastorale Sacra Famiglia · <a href="privacy.html">Privacy &amp; Cookie</a></span>
+      <a class="emc-credit" href="https://www.emcdigitalsolutions.it" target="_blank" rel="noopener" aria-label="Progettato e Sviluppato da EMC Digital Solutions">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" height="26" aria-hidden="true">
+          <defs>
+            <linearGradient id="emcBarG" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#dcc082"/><stop offset="100%" stop-color="#a67f34"/></linearGradient>
+            <linearGradient id="emcTxtG" x1="0" y1="0" x2="120" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#c3c7e0"/><stop offset="45%" stop-color="#dcc082"/><stop offset="100%" stop-color="#a67f34"/></linearGradient>
+          </defs>
+          <path d="M4,4 H24 L32,8 L24,12 H4 A4,4 0 0,1 4,4Z" fill="url(#emcBarG)"/>
+          <path d="M4,15 H20 L28,19 L20,23 H4 A4,4 0 0,1 4,15Z" fill="url(#emcBarG)" opacity="0.85"/>
+          <path d="M4,26 H24 L32,30 L24,34 H4 A4,4 0 0,1 4,26Z" fill="url(#emcBarG)"/>
+          <text x="46" y="27" font-family="'Inter','Segoe UI',Arial,sans-serif" font-size="20" font-weight="700" fill="url(#emcTxtG)" letter-spacing="3">EMC</text>
+        </svg>
+        <span>Progettato e Sviluppato da EMC Digital Solutions</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<div class="cookie-banner" role="dialog" aria-live="polite" aria-label="Preferenze cookie">
+  <p data-lang-it>Usiamo solo cookie tecnici necessari al funzionamento del sito. Le mappe di Google vengono caricate soltanto con il tuo consenso. Leggi l'<a href="privacy.html">informativa</a>.</p>
+  <p data-lang-en>We only use technical cookies necessary for the site to work. Google Maps is loaded only with your consent. Read our <a href="privacy.html">policy</a>.</p>
+  <div class="cookie-actions">
+    <button class="btn btn-gold" data-cookie="all"><span data-lang-it>Accetta</span><span data-lang-en>Accept</span></button>
+    <button class="btn btn-sm-ghost" data-cookie="necessary"><span data-lang-it>Solo necessari</span><span data-lang-en>Necessary only</span></button>
+  </div>
+</div>

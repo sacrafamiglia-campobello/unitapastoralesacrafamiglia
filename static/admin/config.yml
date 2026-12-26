@@ -1,0 +1,537 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@5.23.0/schema/sveltia-cms.json
+# Pannello del sito (Sveltia CMS). REGOLA: ogni campo presente nei file di content/ e data/ va
+# dichiarato qui, anche nascosto, altrimenti si perde al primo salvataggio (controllo: strumenti/pannello.mjs).
+backend:
+  name: github
+  repo: sacrafamiglia-campobello/unitapastoralesacrafamiglia
+  branch: main
+  auth_methods: [token]   # con il servizio Cloudflare attivo: [oauth, token] + base_url (vedi README)
+  commit_messages:
+    create: "Pubblica {{collection}}: {{slug}}"
+    update: "Aggiorna {{collection}}: {{slug}}"
+    delete: "Elimina {{collection}}: {{slug}}"
+    uploadMedia: "Carica {{path}}"
+    deleteMedia: "Elimina {{path}}"
+
+site_url: https://www.unitapastoralesacrafamiglia.it
+display_url: https://www.unitapastoralesacrafamiglia.it
+logo_url: /assets/img/crest.svg
+app_title: Gestione del sito
+media_folder: assets/img/caricate
+public_folder: /assets/img/caricate
+slug: { encoding: ascii, clean_accents: true, sanitize_replacement: "-", maxlength: 70, timezone: local }
+output: { omit_empty_optional_fields: true }
+editor: { preview: false, assistant: false }
+media_libraries:
+  default:
+    config:
+      max_file_size: 26214400
+      slugify_filename: true
+      transformations:      # riduce le foto e toglie i dati nascosti (per esempio il luogo dello scatto)
+        raster_image: { format: webp, quality: 84, width: 2000, height: 2000 }
+
+fieldsets:
+  bilingue:
+    - { name: testo, label: "Testo", widget: text }
+    - { name: en, label: "In inglese", widget: text, required: false }
+  dettaglio:
+    - name: tipo
+      label: "Simbolo"
+      widget: select
+      default: data
+      options:
+        - { label: "Calendario (data)", value: data }
+        - { label: "Orologio (orario)", value: orario }
+        - { label: "Segnaposto (luogo)", value: luogo }
+        - { label: "Informazione", value: info }
+        - { label: "Cuore", value: heart }
+    - { name: testo, label: "Testo", widget: string, hint: "Es. «Sabato 16 gennaio, ore 18:30» oppure «Chiesa di San Giuseppe»." }
+    - { name: en, label: "In inglese", widget: string, required: false }
+  richiamo:
+    - { name: testo, label: "Testo", widget: string }
+    - { name: en, label: "In inglese", widget: string, required: false }
+    - { name: collegamento, label: "Dove porta", widget: string, hint: "Es. fede-e-vita.html#natale-2026 oppure un indirizzo completo https://…" }
+    - { name: fino_al, label: "Mostra fino al", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false, hint: "Dopo questo giorno sparisce da solo." }
+  # Avvisi e viaggi hanno in comune quasi tutto
+  quando:
+    - { name: inizio, label: "Giorno di inizio", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false, hint: "Lascia vuoto se non ha una data." }
+    - { name: fine, label: "Ultimo giorno", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false, hint: "Solo se dura più giorni. Dopo questo giorno risulta «concluso» e sparisce dalla home." }
+    - { name: ora_inizio, label: "Ora di inizio", widget: string, required: false, pattern: ["^([01]?\\d|2[0-3]):[0-5]\\d$", "Scrivi l'ora così: 18:30"], hint: "Es. 18:30" }
+    - { name: ora_fine, label: "Ora di fine", widget: string, required: false, pattern: ["^([01]?\\d|2[0-3]):[0-5]\\d$", "Scrivi l'ora così: 20:00"] }
+    - name: luogo
+      label: "Luogo"
+      widget: select
+      required: false
+      options:
+        - { label: "Chiesa di Gesù e Maria", value: gesu-e-maria }
+        - { label: "Chiesa di San Giuseppe", value: san-giuseppe }
+        - { label: "Altro luogo", value: altro }
+    - { name: luogo_altro, label: "Quale luogo", widget: string, required: false, condition: { field: luogo, value: altro } }
+  contenuto:
+    - { name: locandina, label: "Locandina o foto", widget: image, required: false, choose_url: false, media_folder: "/assets/img/avvisi", public_folder: "/assets/img/avvisi", hint: "Anche direttamente dal telefono: il sito la riduce da solo." }
+    - { name: locandina_descrizione, label: "Che cosa si vede nella locandina", widget: string, required: false, hint: "Una frase per chi non vede l'immagine." }
+    - name: dettagli
+      label: "Quando e dove (come si legge sul sito)"
+      label_singular: "riga"
+      widget: list
+      required: false
+      summary: "{{fields.testo}}"
+      hint: "Lascia vuoto: si scrive da solo con giorno, ora e luogo. Aggiungi righe solo se vuoi scriverlo a modo tuo."
+      fields: [ { include: dettaglio } ]
+    - { name: testo, label: "Testo", widget: markdown, modes: [rich_text, raw], buttons: [bold, italic, link], editor_components: [], hint: "Invio due volte per un nuovo paragrafo." }
+    - { name: punti, label: "Punti in evidenza", label_singular: "punto", widget: list, required: false, collapsed: true, summary: "{{fields.testo}}", hint: "Elenco con la spunta, sotto il testo.", fields: [ { include: bilingue } ] }
+  programma:
+    - name: programma
+      label: "Programma giorno per giorno"
+      label_singular: "giorno"
+      widget: list
+      required: false
+      collapsed: true
+      summary: "{{fields.giorno}} · {{fields.titolo}}"
+      fields:
+        - { name: giorno, label: "Giorno", widget: string, hint: "Es. «Venerdì 19 marzo»." }
+        - { name: titolo, label: "Titolo", widget: string, required: false }
+        - { name: evidenza, label: "In risalto", widget: select, required: false, options: [ { label: "Giorno di festa", value: festa }, { label: "Vigilia", value: vigilia } ] }
+        - { name: nota, label: "Descrizione", widget: text, required: false }
+        - name: orari
+          label: "Orari"
+          label_singular: "orario"
+          widget: list
+          required: false
+          summary: "{{fields.ora}} {{fields.testo}}"
+          fields:
+            - { name: ora, label: "Ora", widget: string, required: false }
+            - { name: testo, label: "Che cosa", widget: string }
+            - { name: en, label: "In inglese", widget: string, required: false }
+        - { name: in_fondo, label: "Nota in fondo", widget: text, required: false }
+        - name: inglese
+          label: "In inglese (facoltativo)"
+          widget: object
+          required: false
+          collapsed: true
+          fields:
+            - { name: giorno, label: "Giorno", widget: string, required: false }
+            - { name: titolo, label: "Titolo", widget: string, required: false }
+            - { name: nota, label: "Descrizione", widget: text, required: false }
+            - { name: in_fondo, label: "Nota in fondo", widget: text, required: false }
+    - { name: programma_aperto, label: "Mostra il programma già aperto", widget: boolean, required: false, default: false }
+  chiusura:
+    - name: citazione
+      label: "Citazione (Vangelo, preghiera…)"
+      widget: object
+      required: false
+      collapsed: true
+      fields:
+        - { name: testo, label: "Testo", widget: text }
+        - { name: fonte, label: "Da dove è tratta", widget: string, required: false, hint: "Es. Lc 2,11" }
+        - { name: en, label: "In inglese", widget: text, required: false }
+        - { name: fonte_en, label: "Da dove è tratta, in inglese", widget: string, required: false }
+    - { name: aiuto, label: "A chi rivolgersi", widget: text, required: false }
+    - { name: fonte, label: "Fonte o autore della grafica", widget: text, required: false }
+  tecnici:   # nascosti: li compila il sito o li cura l'assistenza
+    - { name: pubblicato, widget: datetime, format: "YYYY-MM-DD", time_format: false, default: "{{now}}", required: false }
+    - { name: miniatura, widget: string, required: false }
+    - { name: vecchia_ancora, widget: string, required: false }
+    - { name: blocco_speciale, widget: string, required: false }
+    - { name: riquadro_home, widget: string, required: false }
+    - { name: moduli_ancora, widget: string, required: false }
+    - name: riquadro_data
+      widget: object
+      required: false
+      fields:
+        - { name: riga1, widget: string, required: false }
+        - { name: riga2, widget: string, required: false }
+        - { name: riga1_en, widget: string, required: false }
+        - { name: riga2_en, widget: string, required: false }
+        - { name: icona, widget: string, required: false }
+    - name: immagine_condivisione
+      widget: object
+      required: false
+      fields:
+        - { name: file, widget: string, required: false }
+        - { name: titolo, widget: string, required: false }
+
+collections:
+  # ------------------------------------------------------------------ AVVISI
+  - name: avvisi
+    label: "Avvisi ed eventi"
+    label_singular: "Avviso"
+    icon: campaign
+    description: "Un avviso si scrive una volta sola: compare in «Fede e vita» e, se vuoi, anche in home e in «Vita parrocchiale»."
+    folder: content/avvisi
+    create: true
+    slug: "{{title}}"
+    preview_path: "fede-e-vita.html#{{slug}}"
+    summary: "{{title}}"
+    thumbnail: locandina
+    sortable_fields: { fields: [pubblicato, inizio, title], default: { field: pubblicato, direction: descending } }
+    field_groups:
+      - name: avviso
+        label: "Avviso"
+        fields:
+          - { name: title, label: "Titolo", widget: string, hint: "Chiaro e breve: «Incontro per le famiglie»." }
+          - name: categoria
+            label: "Tipo di avviso"
+            widget: select
+            default: parrocchia
+            options:
+              - { label: "La nostra comunità", value: parrocchia }
+              - { label: "Chiesa universale", value: chiesa }
+              - { label: "Vita concreta (bonus, servizi, diritti)", value: vita }
+          - { include: quando }
+          - name: giorni_settimana
+            label: "Si ripete ogni settimana"
+            widget: select
+            multiple: true
+            required: false
+            hint: "Solo per gli appuntamenti fissi: scegli il giorno."
+            options:
+              - { label: "Lunedì", value: "1" }
+              - { label: "Martedì", value: "2" }
+              - { label: "Mercoledì", value: "3" }
+              - { label: "Giovedì", value: "4" }
+              - { label: "Venerdì", value: "5" }
+              - { label: "Sabato", value: "6" }
+              - { label: "Domenica", value: "0" }
+          - { include: contenuto }
+      - name: dove
+        label: "Dove mostrarlo"
+        fields:
+          - { name: in_home, label: "In evidenza nella home", widget: boolean, required: false, default: false, hint: "Riquadro grande in home, fino all'ultimo giorno. Al massimo due insieme." }
+          - { name: etichetta, label: "Etichetta colorata", widget: string, required: false, hint: "Poche parole. Es. «Iscrizioni aperte»." }
+          - { name: etichetta_home, label: "Etichetta in home, se diversa", widget: string, required: false }
+          - { name: testo_home, label: "Testo in home, se diverso", widget: text, required: false }
+          - { name: in_vita_parrocchiale, label: "Anche nella pagina «Vita parrocchiale»", widget: boolean, required: false, default: false }
+          - name: riquadro_vita
+            label: "Testi per «Vita parrocchiale», se diversi"
+            widget: object
+            required: false
+            collapsed: true
+            condition: { field: in_vita_parrocchiale, value: true }
+            fields:
+              - { name: etichetta, label: "Etichetta", widget: string, required: false }
+              - { name: titolo, label: "Titolo", widget: string, required: false }
+              - { name: testo, label: "Testo", widget: text, required: false }
+              - { name: dettagli, label: "Quando e dove", label_singular: "riga", widget: list, required: false, summary: "{{fields.testo}}", fields: [ { include: dettaglio } ] }
+              - { name: collegamento_foto, label: "Collegamento alle foto", widget: string, required: false }
+              - { name: fino_al, label: "Mostra fino al", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false }
+              - { name: etichetta_en, label: "Etichetta in inglese", widget: string, required: false }
+              - { name: titolo_en, label: "Titolo in inglese", widget: string, required: false }
+              - { name: testo_en, label: "Testo in inglese", widget: text, required: false }
+      - name: programma
+        label: "Programma e moduli"
+        fields:
+          - { include: programma }
+          - name: moduli
+            label: "Moduli da scaricare (PDF)"
+            label_singular: "modulo"
+            widget: list
+            required: false
+            summary: "{{fields.titolo}}"
+            fields:
+              - { name: titolo, label: "Titolo", widget: string }
+              - { name: file, label: "File PDF", widget: file, accept: ".pdf", choose_url: false, media_folder: "/assets/doc", public_folder: "/assets/doc" }
+              - { name: nota, label: "Nota", widget: string, required: false }
+              - { name: en, label: "Titolo in inglese", widget: string, required: false }
+              - { name: nota_en, label: "Nota in inglese", widget: string, required: false }
+              - { name: ancora, widget: hidden }
+          - { name: moduli_istruzioni, label: "Come compilare i moduli", label_singular: "passo", widget: list, required: false, collapsed: true, summary: "{{fields.testo}}", fields: [ { include: bilingue } ] }
+          - { include: chiusura }
+      - name: inglese
+        label: "Inglese"
+        fields:
+          - name: inglese
+            label: "Traduzione (facoltativa)"
+            widget: object
+            required: false
+            hint: "Se manca, chi legge in inglese vede il testo italiano."
+            fields:
+              - { name: title, label: "Titolo", widget: string, required: false }
+              - { name: etichetta, label: "Etichetta", widget: string, required: false }
+              - { name: testo, label: "Testo", widget: markdown, required: false, modes: [rich_text, raw], buttons: [bold, italic, link], editor_components: [] }
+              - { name: aiuto, label: "A chi rivolgersi", widget: text, required: false }
+              - { name: fonte, label: "Fonte", widget: text, required: false }
+              - { name: etichetta_home, label: "Etichetta in home", widget: string, required: false }
+              - { name: testo_home, label: "Testo in home", widget: text, required: false }
+      - name: tecnici
+        label: "Assistenza"
+        hidden: true
+        fields: [ { include: tecnici } ]
+
+  # ------------------------------------------------------------------ VIAGGI
+  - name: viaggi
+    label: "Viaggi e pellegrinaggi"
+    label_singular: "Viaggio"
+    icon: directions_bus
+    description: "Compaiono in alto in «Fede e vita» e nel riquadro dei viaggi in home, fino alla partenza."
+    folder: content/viaggi
+    create: true
+    slug: "{{title}}"
+    preview_path: "fede-e-vita.html#{{slug}}"
+    summary: "{{title}}"
+    thumbnail: locandina
+    sortable_fields: { fields: [inizio, title], default: { field: inizio, direction: descending } }
+    field_groups:
+      - name: viaggio
+        label: "Viaggio"
+        fields:
+          - { name: title, label: "Titolo", widget: string }
+          - { name: titolo_breve, label: "Titolo breve per la home", widget: string, required: false }
+          - { name: in_breve, label: "In breve, per la home", widget: text, required: false }
+          - { name: prezzo, label: "Quota", widget: string, required: false, hint: "Es. «€ 35 a persona»." }
+          - { name: etichetta, label: "Etichetta colorata", widget: string, required: false, hint: "Es. «Prenotazioni entro il 20 gennaio»." }
+          - { include: quando }
+          - { include: contenuto }
+      - name: programma
+        label: "Programma e condizioni"
+        fields:
+          - { include: programma }
+          - name: condizioni
+            label: "Cosa comprende, documenti, pagamenti"
+            label_singular: "gruppo"
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{fields.titolo}}"
+            fields:
+              - { name: titolo, label: "Titolo", widget: string, hint: "Es. «La quota comprende»." }
+              - { name: en, label: "Titolo in inglese", widget: string, required: false }
+              - { name: voci, label: "Voci", label_singular: "voce", widget: list, summary: "{{fields.testo}}", fields: [ { include: bilingue } ] }
+          - { include: chiusura }
+      - name: inglese
+        label: "Inglese"
+        fields:
+          - name: inglese
+            label: "Traduzione (facoltativa)"
+            widget: object
+            required: false
+            fields:
+              - { name: title, label: "Titolo", widget: string, required: false }
+              - { name: titolo_breve, label: "Titolo breve", widget: string, required: false }
+              - { name: in_breve, label: "In breve", widget: text, required: false }
+              - { name: prezzo, label: "Quota", widget: string, required: false }
+              - { name: etichetta, label: "Etichetta", widget: string, required: false }
+              - { name: testo, label: "Testo", widget: markdown, required: false, modes: [rich_text, raw], buttons: [bold, italic, link], editor_components: [] }
+              - { name: aiuto, label: "A chi rivolgersi", widget: text, required: false }
+              - { name: fonte, label: "Fonte", widget: text, required: false }
+      - name: tecnici
+        label: "Assistenza"
+        hidden: true
+        fields: [ { include: tecnici } ]
+
+  # ----------------------------------------------------------------- MOMENTI
+  - name: momenti
+    label: "Momenti di comunità (foto)"
+    label_singular: "Momento"
+    icon: photo_library
+    description: "Racconti e gallerie di foto in «Vita parrocchiale». Per le foto con bambini o ragazzi serve prima il consenso dei genitori."
+    folder: content/momenti
+    create: true
+    slug: "{{title}}"
+    preview_path: "vita-parrocchiale.html#{{slug}}"
+    summary: "{{title}}"
+    thumbnail: copertina
+    sortable_fields: { fields: [data, title], default: { field: data, direction: descending } }
+    fields:
+      - { name: title, label: "Titolo", widget: string }
+      - { name: data, label: "Giorno", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, default: "{{now}}", hint: "Serve a metterli in ordine: il più recente in alto." }
+      - { name: data_e_luogo, label: "Data e luogo, come si leggono", widget: string, required: false, hint: "Es. «29 novembre 2026 · Gesù e Maria»." }
+      - { name: in_evidenza, label: "Riquadro grande", widget: boolean, required: false, default: false }
+      - { name: testo, label: "Racconto", widget: markdown, modes: [rich_text, raw], buttons: [bold, italic, link], editor_components: [] }
+      - { name: copertina, label: "Foto di copertina", widget: image, choose_url: false, media_folder: "/assets/img/gallery/{{slug}}", public_folder: "/assets/img/gallery/{{slug}}" }
+      - { name: foto, label: "Galleria", widget: image, multiple: true, required: false, choose_url: false, media_folder: "/assets/img/gallery/{{slug}}", public_folder: "/assets/img/gallery/{{slug}}", hint: "Puoi sceglierne molte insieme. Con foto di minori: solo con il consenso dei genitori." }
+      - { name: titolo_galleria, label: "Titolo della galleria, se diverso", widget: string, required: false }
+      - name: inglese
+        label: "In inglese (facoltativo)"
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: title, label: "Titolo", widget: string, required: false }
+          - { name: data_e_luogo, label: "Data e luogo", widget: string, required: false }
+          - { name: testo, label: "Racconto", widget: markdown, required: false, modes: [rich_text, raw], buttons: [bold, italic, link], editor_components: [] }
+          - { name: titolo_galleria, label: "Titolo della galleria", widget: string, required: false }
+      - { name: immagine_condivisione, widget: hidden }
+
+singletons:
+  # ------------------------------------------------------------------- ORARI
+  - name: orari
+    label: "Orari"
+    icon: schedule
+    file: data/orari.yaml
+    preview_path: orari-e-sacramenti.html
+    fields:
+      - { name: periodo, label: "Periodo", widget: string, hint: "Es. «Orario invernale»." }
+      - { name: periodo_en, label: "Periodo in inglese", widget: string, required: false }
+      - name: domenica
+        label: "Messe della domenica"
+        label_singular: "Messa"
+        widget: list
+        summary: "{{fields.ora}} · {{fields.chiesa}}"
+        fields:
+          - { name: ora, label: "Ora", widget: string, pattern: ["^([01]\\d|2[0-3]):[0-5]\\d$", "Scrivi l'ora così: 09:30"] }
+          - { name: chiesa, label: "Chiesa", widget: select, options: ["Gesù e Maria", "San Giuseppe"] }
+          - { name: celebrazione, label: "Celebrazione", widget: string, default: "Santa Messa" }
+          - { name: celebrazione_en, label: "Celebrazione in inglese", widget: string, required: false, default: "Holy Mass" }
+          - { name: nota, label: "Nota", widget: string, required: false }
+          - { name: nota_en, label: "Nota in inglese", widget: string, required: false }
+          - { name: nota_fino_al, label: "Mostra la nota fino al", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false }
+      - name: variazioni
+        label: "Variazioni (feste, estate, sospensioni)"
+        label_singular: "variazione"
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{fields.testo}}"
+        hint: "Compaiono sotto gli orari e spariscono da sole dopo il giorno indicato."
+        fields:
+          - { name: testo, label: "Testo", widget: text }
+          - { name: testo_en, label: "In inglese", widget: text, required: false }
+          - { name: fino_al, label: "Mostra fino al", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false }
+      - name: riquadri
+        label: "Altri appuntamenti (settimana, confessioni, adorazione…)"
+        label_singular: "riquadro"
+        widget: list
+        collapsed: true
+        summary: "{{fields.titolo}}"
+        fields:
+          - { name: titolo, label: "Titolo", widget: string }
+          - { name: etichetta, label: "Etichetta", widget: string, required: false, hint: "Es. «Lun–Sab»." }
+          - name: righe
+            label: "Orari"
+            label_singular: "orario"
+            widget: list
+            required: false
+            summary: "{{fields.nome}} {{fields.orario}}"
+            fields:
+              - { name: nome, label: "Che cosa", widget: string }
+              - { name: orario, label: "Orario", widget: string }
+              - { name: nome_en, label: "Che cosa, in inglese", widget: string, required: false }
+              - { name: orario_en, label: "Orario in inglese", widget: string, required: false }
+          - { name: nota, label: "Nota", widget: text, required: false }
+          - { name: in_home, label: "Mostra anche in home", widget: boolean, required: false, default: false }
+          - { name: titolo_en, label: "Titolo in inglese", widget: string, required: false }
+          - { name: etichetta_en, label: "Etichetta in inglese", widget: string, required: false }
+          - { name: nota_en, label: "Nota in inglese", widget: text, required: false }
+          - { name: icona, widget: hidden }
+      - { name: locandina, label: "Locandina degli orari", widget: image, required: false, choose_url: false, media_folder: "/assets/img", public_folder: "/assets/img" }
+
+  # --------------------------------------------------------------- MESSAGGIO
+  - name: messaggio
+    label: "Messaggio della Regina della Pace"
+    icon: favorite
+    file: data/messaggio.yaml
+    preview_path: "index.html#regina-della-pace"
+    fields:
+      - { name: data, label: "Data del messaggio", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
+      - { name: testo, label: "Testo", widget: text, hint: "Una riga vuota tra un paragrafo e l'altro." }
+      - { name: testo_en, label: "Testo in inglese", widget: text, required: false, hint: "Ricordati di aggiornarlo o svuotarlo, altrimenti resta quello del mese prima." }
+
+  # ------------------------------------------------------------------ GRUPPI
+  - name: gruppi
+    label: "Gruppi parrocchiali"
+    icon: groups
+    file: data/gruppi.yaml
+    preview_path: vita-parrocchiale.html
+    fields:
+      - name: gruppi
+        label: "Gruppi"
+        label_singular: "gruppo"
+        widget: list
+        collapsed: true
+        summary: "{{fields.nome}}"
+        fields:
+          - { name: nome, label: "Nome", widget: string }
+          - { name: testo, label: "Descrizione", widget: text }
+          - { name: richiami, label: "Collegamenti", label_singular: "collegamento", widget: list, required: false, summary: "{{fields.testo}}", fields: [ { include: richiamo } ] }
+          - name: turni
+            label: "Turni"
+            label_singular: "turno"
+            widget: list
+            required: false
+            summary: "{{fields.chiesa}}"
+            fields:
+              - { name: chiesa, label: "Chiesa", widget: string }
+              - { name: giorno, label: "Giorno", widget: string }
+              - { name: ora, label: "Ora", widget: string }
+              - { name: chiesa_en, label: "Chiesa in inglese", widget: string, required: false }
+              - { name: giorno_en, label: "Giorno in inglese", widget: string, required: false }
+              - { name: ora_en, label: "Ora in inglese", widget: string, required: false }
+              - { name: ancora, widget: hidden }
+          - { name: nome_en, label: "Nome in inglese", widget: string, required: false }
+          - { name: testo_en, label: "Descrizione in inglese", widget: text, required: false }
+          - { name: icona, widget: hidden }
+          - { name: ancora, widget: hidden }
+
+  - name: home_vita
+    label: "Riquadri «Vita della comunità» in home"
+    icon: home
+    file: data/home_vita.yaml
+    preview_path: "index.html"
+    fields:
+      - name: riquadri
+        label: "Riquadri"
+        label_singular: "riquadro"
+        widget: list
+        collapsed: true
+        allow_add: false
+        allow_remove: false
+        summary: "{{fields.nome}}"
+        fields:
+          - { name: nome, label: "Titolo", widget: string }
+          - { name: testo, label: "Descrizione", widget: text }
+          - { name: richiami, label: "Collegamenti", label_singular: "collegamento", widget: list, required: false, summary: "{{fields.testo}}", fields: [ { include: richiamo } ] }
+          - { name: nome_en, label: "Titolo in inglese", widget: string, required: false }
+          - { name: testo_en, label: "Descrizione in inglese", widget: text, required: false }
+          - { name: icona, widget: hidden }
+
+  # -------------------------------------------------------------- SACERDOTI
+  - name: sacerdoti
+    label: "Sacerdoti"
+    icon: person
+    file: data/sacerdoti.yaml
+    preview_path: "index.html"
+    fields:
+      - name: sacerdoti
+        label: "Sacerdoti"
+        label_singular: "sacerdote"
+        widget: list
+        summary: "{{fields.nome}}"
+        fields:
+          - { name: nome, label: "Nome", widget: string }
+          - { name: ruolo, label: "Ruolo", widget: select, options: ["Parroco", "Vicario Parrocchiale", "Collaboratore", "Diacono"] }
+          - { name: foto, label: "Foto", widget: image, required: false, choose_url: false, media_folder: "/assets/img", public_folder: "/assets/img" }
+          - { name: foto_descrizione, label: "Descrizione della foto", widget: string, required: false }
+          - { name: testo, label: "Presentazione", widget: text }
+          - { name: testo_en, label: "Presentazione in inglese", widget: text, required: false }
+
+  - name: domande
+    label: "Domande frequenti"
+    icon: help
+    file: data/domande.yaml
+    preview_path: "index.html#faq"
+    fields:
+      - name: domande
+        label: "Domande"
+        label_singular: "domanda"
+        widget: list
+        collapsed: true
+        summary: "{{fields.domanda}}"
+        fields:
+          - { name: domanda, label: "Domanda", widget: string }
+          - { name: risposta, label: "Risposta", widget: text, hint: "Nella domanda sugli orari delle Messe gli orari si aggiornano da soli dalla sezione «Orari»." }
+          - { name: domanda_en, label: "Domanda in inglese", widget: string, required: false }
+          - { name: risposta_en, label: "Risposta in inglese", widget: text, required: false }
+          - { name: automatica, widget: hidden }
+          - { name: ancora, widget: hidden }
+
+  - name: contatti
+    label: "Contatti"
+    icon: call
+    file: data/contatti.yaml
+    preview_path: contatti.html
+    fields:
+      - { name: email, label: "Email", widget: string, type: email }
+      - { name: telefono, label: "Telefono", widget: string, required: false, hint: "Se lo scrivi compare in tutte le pagine; se è vuoto non compare." }
+      - { name: gesu_e_maria, label: "Indirizzo Gesù e Maria", widget: string }
+      - { name: san_giuseppe, label: "Indirizzo San Giuseppe", widget: string }

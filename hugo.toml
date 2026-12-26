@@ -1,0 +1,58 @@
+# Unità Pastorale Sacra Famiglia. Le pagine restano agli indirizzi di sempre (…/fede-e-vita.html).
+baseURL = "https://www.unitapastoralesacrafamiglia.it/"
+locale = "it"
+defaultContentLanguage = "it"
+title = "Unità Pastorale Sacra Famiglia"
+timeZone = "Europe/Rome"
+uglyURLs = true
+buildFuture = true
+disableKinds = ["section", "taxonomy", "term", "rss"]
+enableRobotsTXT = false
+
+[permalinks.page]
+  avvisi = "/avviso/:contentbasename"
+  viaggi = "/avviso/:contentbasename"
+  momenti = "/momento/:contentbasename"
+
+[markup.goldmark.extensions]
+  linkify = true
+  [markup.goldmark.extensions.typographer]
+    disable = true
+[markup.goldmark.renderer]
+  unsafe = false
+  hardWraps = true
+
+[imaging]
+  resampleFilter = "Lanczos"
+  anchor = "Center"
+[imaging.jpeg]
+  quality = 82
+
+[outputs]
+  home = ["html", "llms"]
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "data"
+    target = "data"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  # le immagini restano dove sono: pubblicate così come sono E disponibili per le riduzioni
+  [[module.mounts]]
+    source = "assets"
+    target = "static/assets"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets/assets"

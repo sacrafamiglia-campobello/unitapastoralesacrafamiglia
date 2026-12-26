@@ -1,0 +1,23 @@
+{{- /* Avviso in evidenza su «Vita parrocchiale». dict "p" pagina "i" indice */ -}}
+{{- $pg := .p -}}{{- $p := $pg.Params -}}{{- $e := $p.inglese | default dict -}}{{- $r := $p.riquadro_vita | default dict -}}
+{{- $loc := partial "foto.html" (dict "f" $p.locandina "luogo" $p.luogo "piccola" 560 "chi" $pg.File.Path) -}}
+{{- $t := $r.titolo | default $pg.Title -}}{{- $te := cond (isset $r "titolo") $r.titolo_en $e.title | default $t }}
+<div class="notice-card" id="{{ $p.vecchia_ancora | default $pg.File.ContentBaseName }}"{{ if gt .i 0 }} style="margin-top:1.6rem"{{ end }}{{ with $r.fino_al }} data-until="{{ partial "giorno.html" . }}"{{ end }} data-reveal>
+  <div class="poster"><img src="{{ $loc.piccola }}" alt="{{ $p.locandina_descrizione | default (printf "Locandina: %s" $pg.Title) }}" loading="lazy" decoding="async" width="{{ $loc.pw }}" height="{{ $loc.ph }}"></div>
+  <div>
+    {{- with $r.etichetta | default $p.etichetta }}
+    <span class="notice-chip">{{ partial "ico.html" (cond (findRE `(?i)\bcoro\b` $t) "campana" "stella") }}{{ partial "t.html" (dict "it" . "en" (cond (isset $r "etichetta") $r.etichetta_en $e.etichetta)) }}</span>
+    {{- end }}
+    <h2 style="font-size:clamp(1.7rem,3.2vw,2.4rem)" data-lang-it>{{ $t }}</h2>
+    <h2 style="font-size:clamp(1.7rem,3.2vw,2.4rem)" data-lang-en>{{ $te }}</h2>
+    {{ partial "paragrafi.html" (dict "it" ($r.testo | default $p.testo | default "") "en" (cond (isset $r "testo") $r.testo_en $e.testo) "class" "lead mt-1") }}
+    {{- with $r.dettagli | default (partial "dettagli.html" $pg) }}
+    <div class="notice-meta">{{ range . }}<span>{{ partial "ico.html" (index (dict "data" "cal" "orario" "clock" "luogo" "pin") (.tipo | default "data")) }}{{ partial "t.html" (dict "it" .testo "en" .en) }}</span>{{ end }}</div>
+    {{- end }}
+    {{- if $p.moduli }}{{ partial "moduli.html" $pg }}{{ end }}
+    {{- with $r.collegamento_foto }}
+    <a class="btn btn-gold mt-2" href="{{ . | safeURL }}">{{ partial "ico.html" "foto" }}<span data-lang-it>Guarda le foto dell'incontro</span><span data-lang-en>See the photos of the evening</span></a>
+    {{- end }}
+    <a class="btn btn-outline mt-2" href="fede-e-vita.html#{{ $pg.File.ContentBaseName }}"><span data-lang-it>Tutti i dettagli e la locandina</span><span data-lang-en>Details and poster</span>{{ partial "ico.html" "freccia" }}</a>
+  </div>
+</div>

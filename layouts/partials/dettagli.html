@@ -1,0 +1,29 @@
+{{- /* Righe «quando e dove»: quelle scritte a mano oppure, se mancano, ricavate da giorno, ora e luogo. */ -}}
+{{- $p := .Params -}}{{- $r := $p.dettagli | default slice -}}
+{{- if not $r -}}
+  {{- $gi := slice "Domenica" "Lunedì" "Martedì" "Mercoledì" "Giovedì" "Venerdì" "Sabato" -}}{{- $ge := slice "Sunday" "Monday" "Tuesday" "Wednesday" "Thursday" "Friday" "Saturday" -}}
+  {{- $in := partial "giorno.html" $p.inizio -}}{{- $fi := partial "giorno.html" ($p.fine | default $p.inizio) -}}
+  {{- if $p.giorni_settimana -}}
+    {{- $a := slice -}}{{- $b := slice -}}{{- range $p.giorni_settimana }}{{ $a = $a | append (lower (index $gi (int .))) }}{{ $b = $b | append (index $ge (int .)) }}{{ end -}}
+    {{- $r = $r | append (dict "tipo" "data" "testo" (printf "Ogni %s" (delimit $a ", " " e ")) "en" (printf "Every %s" (delimit $b ", " " and "))) -}}
+  {{- else if $in -}}
+    {{- $a := time.AsTime $in -}}{{- $b := time.AsTime $fi -}}
+    {{- if eq $in $fi -}}
+      {{- $r = $r | append (dict "tipo" "data" "testo" (printf "%s %s" (index $gi (int $a.Weekday)) (partial "datait.html" (dict "d" $a "f" "completa"))) "en" (printf "%s %s" (index $ge (int $a.Weekday)) (partial "dataen.html" (dict "d" $a "f" "completa")))) -}}
+    {{- else -}}
+      {{- $dal := cond (in (slice 1 8 11) (int ($a.Format "2"))) "Dall'" "Dal " -}}{{- $al := cond (in (slice 1 8 11) (int ($b.Format "2"))) "all'" "al " -}}
+      {{- if eq (int ($a.Format "2")) 1 }}{{ $dal = "Dal " }}{{ end }}{{ if eq (int ($b.Format "2")) 1 }}{{ $al = "al " }}{{ end -}}
+      {{- $da := partial "datait.html" (dict "d" $a "f" "completa") -}}{{- $de := partial "dataen.html" (dict "d" $a "f" "completa") -}}
+      {{- if eq $a.Year $b.Year }}{{ $da = strings.TrimSuffix (printf " %d" $a.Year) $da }}{{ $de = strings.TrimSuffix (printf " %d" $a.Year) $de }}{{ if eq $a.Month $b.Month }}{{ $da = $a.Format "2" }}{{ $de = $a.Format "2" }}{{ end }}{{ end -}}
+      {{- $r = $r | append (dict "tipo" "data" "testo" (printf "%s%s %s%s" $dal $da $al (partial "datait.html" (dict "d" $b "f" "completa"))) "en" (printf "From %s to %s" $de (partial "dataen.html" (dict "d" $b "f" "completa")))) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $p.ora_inizio -}}
+    {{- $t := printf "Ore %s" . -}}{{- $e := partial "oraen.html" . -}}
+    {{- with $p.ora_fine }}{{ $t = printf "Dalle %s alle %s" $p.ora_inizio . }}{{ $e = printf "From %s to %s" (partial "oraen.html" $p.ora_inizio) (partial "oraen.html" .) }}{{ end -}}
+    {{- $r = $r | append (dict "tipo" "orario" "testo" $t "en" $e) -}}
+  {{- end -}}
+  {{- $l := index (dict "gesu-e-maria" (slice "Chiesa di Gesù e Maria" "Church of Gesù e Maria") "san-giuseppe" (slice "Chiesa di San Giuseppe" "Church of San Giuseppe")) ($p.luogo | default "x") -}}
+  {{- if $l }}{{ $r = $r | append (dict "tipo" "luogo" "testo" (index $l 0) "en" (index $l 1)) }}{{ else }}{{ with $p.luogo_altro }}{{ $r = $r | append (dict "tipo" "luogo" "testo" .) }}{{ end }}{{ end -}}
+{{- end -}}
+{{- return $r -}}

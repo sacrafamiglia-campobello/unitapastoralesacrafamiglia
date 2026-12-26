@@ -1,0 +1,24 @@
+{{- /* Immagine 1200×630 per WhatsApp e Facebook. Quella già pronta si usa solo se il titolo non è cambiato. */ -}}
+{{- $p := .p -}}{{- $pr := $p.Params.immagine_condivisione | default dict -}}
+{{- $esito := "" -}}
+{{- if and $pr.file (eq $pr.titolo $p.Title) (resources.Get (strings.TrimPrefix "/" ($pr.file | default "x"))) }}{{ $esito = strings.TrimPrefix "/" $pr.file }}{{ else -}}
+{{- $m := eq $p.Section "momenti" -}}
+{{- $base := resources.Get (printf "assets/img/anteprime/%s.png" (cond $m "momento" "avviso")) -}}
+{{- $foto := resources.Get (strings.TrimPrefix "/" (.img | default "x")) -}}{{- if not $foto }}{{ $foto = resources.Get (cond (eq ($p.Params.luogo | default "") "gesu-e-maria") "assets/img/gesu-e-maria-1.jpg" "assets/img/san-giuseppe-1.jpg") }}{{ end -}}
+{{- $C := resources.Get "assets/fonts/CormorantGaramond-SemiBold.ttf" -}}{{- $I := resources.Get "assets/fonts/Inter-SemiBold.ttf" -}}
+{{- $x := cond $m 64 560 -}}{{- $f := slice -}}{{- $img := $base -}}
+{{- if $m -}}
+  {{- $img = $foto.Fill "1200x630 jpg q90" -}}{{- $f = $f | append (images.Overlay $base 0 0) -}}
+{{- else -}}
+  {{- $l := $foto.Fit "460x542 jpg q90" -}}
+  {{- $f = $f | append (images.Overlay $l (add 44 (div (sub 460 $l.Width) 2)) (add 44 (div (sub 542 $l.Height) 2))) -}}
+  {{- $nomi := dict "parrocchia" "LA NOSTRA COMUNITÀ" "chiesa" "CHIESA UNIVERSALE" "vita" "VITA CONCRETA" -}}
+  {{- $f = $f | append (images.Text (cond (eq $p.Section "viaggi") "VIAGGI E PELLEGRINAGGI" (index $nomi ($p.Params.categoria | default "parrocchia"))) (dict "font" $I "size" 17 "color" "#dcc082" "x" 560 "y" 172)) -}}
+{{- end -}}
+{{- $lungo := gt (strings.RuneCount $p.Title) 60 -}}{{- $sz := cond $lungo 46 58 -}}{{- $y := 218 -}}
+{{- range partial "righe.html" (dict "t" $p.Title "n" (cond $lungo 27 21) "max" 4) }}{{ $f = $f | append (images.Text . (dict "font" $C "size" $sz "color" "#ffffff" "x" $x "y" $y)) }}{{ $y = add $y (int (mul $sz 1.1)) }}{{ end -}}
+{{- $y = add $y 18 -}}
+{{- range partial "righe.html" (dict "t" (partial "breve.html" (dict "t" .quando "n" 110)) "n" 46 "max" 2) }}{{ $f = $f | append (images.Text . (dict "font" $I "size" 21 "color" "#dfe2f2" "x" $x "y" $y)) }}{{ $y = add $y 30 }}{{ end -}}
+{{- $r := ($img.Filter $f).Process "jpg q84" -}}
+{{- $esito = strings.TrimPrefix "/" $r.RelPermalink -}}{{- end -}}
+{{- return $esito -}}

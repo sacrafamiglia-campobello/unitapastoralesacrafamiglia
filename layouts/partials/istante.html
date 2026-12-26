@@ -1,0 +1,1 @@
+{{- $r := .g -}}{{- if and .g .o }}{{ $r = (time.AsTime (printf "%sT%s:00" .g .o) "Europe/Rome").Format "2006-01-02T15:04:05-07:00" }}{{ end -}}{{- return $r -}}

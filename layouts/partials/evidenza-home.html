@@ -1,0 +1,21 @@
+{{- /* Riquadro grande in home per l'avviso in evidenza. */ -}}
+{{- $p := .Params -}}{{- $e := $p.inglese | default dict -}}{{- $id := .File.ContentBaseName -}}
+{{- $loc := partial "foto.html" (dict "f" $p.locandina "luogo" $p.luogo "piccola" 560 "larga" 1600 "chi" .File.Path) -}}{{- $f := partial "giorno.html" ($p.fine | default $p.inizio) -}}{{- $d := partial "dettagli.html" . }}
+<section class="pad imm-feature" id="{{ $id }}"{{ with $f }} data-until="{{ . }}"{{ end }} aria-label="{{ .Title }}">
+  <div class="container imm-grid">
+    <a class="imm-poster" href="fede-e-vita.html#{{ $id }}" data-reveal><img src="{{ $loc.src }}" alt="{{ $p.locandina_descrizione | default (printf "Locandina: %s" .Title) }}" loading="lazy"></a>
+    <div data-reveal>
+      <div class="imm-head">
+        <span class="imm-chip">{{ partial "ico.html" "stella" }}{{ partial "t.html" (dict "it" ($p.etichetta_home | default $p.etichetta | default "In evidenza") "en" ($e.etichetta_home | default $e.etichetta | default (cond (or (isset $p "etichetta_home") (isset $p "etichetta")) "" "Featured"))) }}</span>
+        <h2 data-lang-it>{{ .Title }}</h2><h2 data-lang-en>{{ $e.title | default .Title }}</h2>
+        {{- with index $d 0 }}<p class="imm-dates">{{ partial "t.html" (dict "it" .testo "en" .en) }}</p>{{ end }}
+      </div>
+      {{ with $p.testo }}{{ partial "paragrafi.html" (dict "it" . "en" $e.testo "class" "lead") }}{{ end }}
+      {{- with after 1 $d }}
+      <div class="imm-high">{{ range . }}<div class="imm-hi"><b>{{ partial "t.html" (dict "it" .testo "en" .en) }}</b></div>{{ end }}</div>
+      {{- end }}
+      <div class="imm-cta"><a class="btn btn-gold btn-lg" href="fede-e-vita.html#{{ $id }}"><span data-lang-it>Tutti i dettagli</span><span data-lang-en>All the details</span>{{ partial "ico.html" "freccia" }}</a></div>
+      {{ $q := index $d 0 | default dict }}{{ partial "condividi.html" (dict "url" (printf "%savviso/%s.html" site.BaseURL $id) "titolo" .Title "titolo_en" $e.title "quando" $q.testo "quando_en" $q.en "img" $loc.src "file" (path.Base $loc.src) "scura" true) }}
+    </div>
+  </div>
+</section>

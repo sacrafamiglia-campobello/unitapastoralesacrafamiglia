@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="it" data-email="{{ hugo.Data.contatti.email }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem('emc-lang')==='en')document.documentElement.lang='en';}catch(e){}</script>
+
+<title>Fede e vita concreta — avvisi e informazioni utili · Unità Pastorale Sacra Famiglia</title>
+{{ $prossimi := slice }}{{ range first 6 (partial "avvisi-ordinati.html" .) }}{{ $prossimi = $prossimi | append .Title }}{{ end }}<meta name="description" content="Avvisi della comunità, appuntamenti della Chiesa, viaggi e informazioni utili a Campobello di Licata: {{ delimit $prossimi ", " }}.">
+<meta name="keywords" content="avvisi parrocchia campobello di licata, orari messe campobello di licata, viaggi e pellegrinaggi parrocchia, unità pastorale sacra famiglia, bonus sociale bollette, carta dedicata a te, catechismo, coro parrocchiale, oratorio">
+<link rel="canonical" href="https://www.unitapastoralesacrafamiglia.it/fede-e-vita.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="geo.region" content="IT-AG"><meta name="geo.placename" content="Campobello di Licata">
+<meta name="geo.position" content="37.2575;13.9185"><meta name="ICBM" content="37.2575, 13.9185">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Unità Pastorale Sacra Famiglia">
+<meta property="og:title" content="Fede e vita concreta — avvisi e informazioni utili">
+<meta property="og:description" content="Gli appuntamenti della comunità e le informazioni che aiutano nella vita di ogni giorno.">
+<meta property="og:url" content="https://www.unitapastoralesacrafamiglia.it/fede-e-vita.html">
+<meta property="og:image" content="https://www.unitapastoralesacrafamiglia.it/assets/img/og-cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fede e vita concreta — Unità Pastorale Sacra Famiglia">
+<meta name="twitter:image" content="https://www.unitapastoralesacrafamiglia.it/assets/img/og-cover.jpg">
+<meta name="theme-color" content="#151b3c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.unitapastoralesacrafamiglia.it/"}, {"@type": "ListItem", "position": 2, "name": "Fede e vita", "item": "https://www.unitapastoralesacrafamiglia.it/fede-e-vita.html"}]}
+</script>
+{{ partial "eventi-jsonld.html" (partial "viaggi-ordinati.html" .) }}
+{{ partial "eventi-jsonld.html" (partial "avvisi-ordinati.html" .) }}
+</head>
+<body>
+
+{{ partial "testata.html" . }}
+
+<section class="page-hero">
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <span data-lang-it>Fede e vita</span><span data-lang-en>Faith &amp; life</span></div>
+    <span class="eyebrow hero-eyebrow"><span data-lang-it>Fede e vita concreta</span><span data-lang-en>Faith in everyday life</span></span>
+    <h1 data-lang-it>Fede e vita</h1><h1 data-lang-en>Faith &amp; life</h1>
+    <p class="lead" data-lang-it>Gli appuntamenti della comunità, la voce della Chiesa e le informazioni che aiutano nella vita di ogni giorno: perché il Vangelo si fa vicinanza concreta.</p>
+    <p class="lead" data-lang-en>Community events, the voice of the Church and information that helps in everyday life: because the Gospel becomes real closeness.</p>
+    <div class="hero-cta" style="display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem">
+      <a class="btn btn-gold" href="#avvisi"><span data-lang-it>Gli avvisi</span><span data-lang-en>Notices</span></a>
+      <a class="btn btn-ghost-light" href="#viaggi-e-pellegrinaggi"><span data-lang-it>Viaggi e pellegrinaggi</span><span data-lang-en>Trips and pilgrimages</span></a>
+      <a class="btn btn-ghost-light" href="#in-chiesa"><span data-lang-it>Come stare in chiesa</span><span data-lang-en>How to be in church</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VIAGGI E PELLEGRINAGGI «…manchi solo tu» ===== -->
+{{ $viaggi := partial "viaggi-ordinati.html" . }}{{ with $viaggi }}
+<section class="pad bg-paper" id="viaggi-e-pellegrinaggi">
+  <div class="container">
+    <div class="section-head center trip-head" data-reveal>
+      <span class="eyebrow center"><span data-lang-it>Viaggi e Pellegrinaggi</span><span data-lang-en>Trips and Pilgrimages</span></span>
+      <h2 data-lang-it>…manchi solo tu!</h2><h2 data-lang-en>…all we need is you!</h2>
+      <p class="lead" data-lang-it>In cammino insieme, come comunità: giornate e viaggi per pregare, scoprire luoghi di fede e stare in compagnia.</p>
+      <p class="lead" data-lang-en>On the road together, as a community: days out and journeys to pray, discover places of faith and enjoy each other's company.</p>
+    </div>
+    <div class="fv-timeline">
+      {{ range . }}{{ partial "avviso.html" . }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+<!-- ===== BACHECA IN ORDINE CRONOLOGICO ===== -->
+<section class="pad bg-ivory" id="avvisi">
+  <div class="container">
+    <div class="fv-filters" role="group" aria-label="Filtra gli avvisi" data-reveal>
+      <button type="button" class="active" data-filter="all" aria-pressed="true"><span data-lang-it>Tutti</span><span data-lang-en>All</span><b data-count="all"></b></button>
+      <button type="button" data-filter="parrocchia" aria-pressed="false"><span data-lang-it>La nostra comunità</span><span data-lang-en>Our community</span><b data-count="parrocchia"></b></button>
+      <button type="button" data-filter="chiesa" aria-pressed="false"><span data-lang-it>Chiesa universale</span><span data-lang-en>Universal Church</span><b data-count="chiesa"></b></button>
+      <button type="button" data-filter="vita" aria-pressed="false"><span data-lang-it>Vita concreta</span><span data-lang-en>Everyday life</span><b data-count="vita"></b></button>
+    </div>
+    <div class="fv-timeline">
+      {{ range partial "avvisi-ordinati.html" . }}{{ partial "avviso.html" . }}
+      {{ end }}
+    </div>
+    <p class="fv-foot" data-reveal><span data-lang-it>Hai un avviso utile per la comunità? <a href="contatti.html">Scrivici</a>: lo valuteremo con i sacerdoti.</span><span data-lang-en>Do you have a useful notice for the community? <a href="contatti.html">Write to us</a> and we will consider it with the priests.</span></p>
+  </div>
+</section>
+
+<!-- ===== IN CHIESA: UN LUOGO SACRO DA VIVERE CON RISPETTO ===== -->
+<section class="pad bg-paper" id="in-chiesa">
+  <div class="container">
+    <div class="ic-intro">
+      <div data-reveal>
+        <span class="eyebrow"><span data-lang-it>Come stare in chiesa</span><span data-lang-en>How to be in church</span></span>
+        <h2 data-lang-it>In chiesa, un luogo sacro da vivere con rispetto</h2><h2 data-lang-en>In church, a sacred place to live with respect</h2>
+        <p class="lead" data-lang-it>La chiesa è la casa di Dio e la nostra casa: entriamo con rispetto, viviamo con fede, usciamo per essere testimoni nel mondo.</p>
+        <p class="lead" data-lang-en>The church is God's house and our home: let us enter with respect, live with faith and go out to be witnesses in the world.</p>
+        <p class="ic-motto" data-lang-it>Un invito semplice, per tutti: grandi e piccoli, fedeli di ogni giorno e ospiti di passaggio.</p>
+        <p class="ic-motto" data-lang-en>A simple invitation for everyone: young and old, daily faithful and passing guests.</p>
+      </div>
+      <button class="fv-poster ic-poster" type="button" data-poster="assets/img/avvisi/in-chiesa-rispetto.jpg" data-caption-it="In chiesa, un luogo sacro da vivere con rispetto" data-caption-en="In church, a sacred place to live with respect" aria-label="Apri la locandina: In chiesa, un luogo sacro da vivere con rispetto" data-reveal>
+        <img src="assets/img/avvisi/in-chiesa-rispetto-t.jpg" alt="Locandina: In chiesa, un luogo sacro da vivere con rispetto" loading="lazy" width="560" height="840">
+        <span class="fv-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg><span data-lang-it>Locandina</span><span data-lang-en>Poster</span></span>
+      </button>
+    </div>
+    <div class="ic-rules">
+      <article class="ic-rule" data-reveal>
+        <span class="ic-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l-1 4 4 13H6l4-13-1-4Z"/><path d="M9 3 7 5M15 3l2 2"/></svg></span>
+        <h3><span data-lang-it>Abbigliamento consono</span><span data-lang-en>Appropriate clothing</span></h3>
+        <p data-lang-it>Vesti in modo decoroso e rispettoso del luogo sacro. Evita abiti scollati, corti, trasparenti o troppo appariscenti.</p><p data-lang-en>Dress decently and respectfully for the sacred place. Avoid low-cut, short, see-through or showy clothes.</p>
+        <p class="ic-key" data-lang-it>Il tuo abbigliamento parli di te e del rispetto verso Dio.</p><p class="ic-key" data-lang-en>Let your clothing speak of you and of your respect for God.</p>
+      </article>
+      <article class="ic-rule d1" data-reveal>
+        <span class="ic-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M4 21c0-3.5 2.7-6 6-6"/><path d="M17 9v7M15 12.5h4"/></svg></span>
+        <h3><span data-lang-it>Silenzio e raccoglimento</span><span data-lang-en>Silence and recollection</span></h3>
+        <p data-lang-it>In chiesa si parla con Dio, non con gli altri. Manteniamo un tono basso, evitiamo chiacchiere e custodiamo il silenzio prima, durante e dopo le celebrazioni.</p><p data-lang-en>In church we speak with God, not with each other. Let us keep our voices low, avoid chatting and keep silence before, during and after the celebrations.</p>
+        <p class="ic-key" data-lang-it>Il silenzio è preghiera che sale al cielo.</p><p class="ic-key" data-lang-en>Silence is prayer rising to heaven.</p>
+      </article>
+      <article class="ic-rule d2" data-reveal>
+        <span class="ic-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2M3 3l18 18"/></svg></span>
+        <h3><span data-lang-it>Cellulari spenti</span><span data-lang-en>Phones off</span></h3>
+        <p data-lang-it>Spegni o metti in modalità silenziosa il cellulare. Evitiamo ogni distrazione e rispettiamo chi è in preghiera.</p><p data-lang-en>Switch off your phone or put it on silent. Let us avoid distractions and respect those who are praying.</p>
+        <p class="ic-key" data-lang-it>Dio merita la tua attenzione, non le notifiche.</p><p class="ic-key" data-lang-en>God deserves your attention, not your notifications.</p>
+      </article>
+      <article class="ic-rule" data-reveal>
+        <span class="ic-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><path d="M12 9v5l-4 7M12 14l4 7M9 11l3 2 3-2"/></svg></span>
+        <h3><span data-lang-it>Partecipazione attiva</span><span data-lang-en>Active participation</span></h3>
+        <p data-lang-it>Partecipa con fede: ascolta la Parola, rispondi, canta e prega con il cuore. La Messa non è uno spettacolo, ma un incontro con Dio.</p><p data-lang-en>Take part with faith: listen to the Word, respond, sing and pray from the heart. Mass is not a show but an encounter with God.</p>
+        <p class="ic-key" data-lang-it>Essere presenti non è sufficiente, conta essere coinvolti.</p><p class="ic-key" data-lang-en>Being present is not enough: what matters is being involved.</p>
+      </article>
+      <article class="ic-rule d1" data-reveal>
+        <span class="ic-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="5" r="2"/><circle cx="17" cy="5" r="2"/><circle cx="12" cy="11" r="1.6"/><path d="M4 21v-7a3 3 0 0 1 6 0v7M14 21v-7a3 3 0 0 1 6 0v7M10.5 21v-4.5a1.5 1.5 0 0 1 3 0V21"/></svg></span>
+        <h3><span data-lang-it>Rispetto per tutti</span><span data-lang-en>Respect for everyone</span></h3>
+        <p data-lang-it>Accogliamo tutti con carità. Evitiamo di occupare posti riservati, di passare davanti durante le preghiere e di uscire in momenti importanti.</p><p data-lang-en>Let us welcome everyone with charity. Avoid taking reserved seats, walking in front of others during prayers and leaving at important moments.</p>
+        <p class="ic-key" data-lang-it>La carità inizia dai piccoli gesti.</p><p class="ic-key" data-lang-en>Charity begins with small gestures.</p>
+      </article>
+    </div>
+    <div class="ic-sep" data-reveal><h3><span data-lang-it>Le regole principali di un cristiano</span><span data-lang-en>A Christian's main rules</span></h3></div>
+    <div class="ic-virtues">
+      <div class="ic-virtue" data-reveal>
+        <span class="ic-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 12c0 4.7-7 9-7 9Z"/></svg></span>
+        <h4><span data-lang-it>Ama Dio</span><span data-lang-en>Love God</span></h4>
+        <p data-lang-it>Poni Dio al primo posto nella tua vita. Preghiera, fede e fiducia in Lui ogni giorno.</p><p data-lang-en>Put God first in your life. Prayer, faith and trust in Him every day.</p>
+      </div>
+      <div class="ic-virtue" data-reveal>
+        <span class="ic-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4a2 2 0 0 1 2-2h12v18H7a2 2 0 0 0-2 2V4Z"/><path d="M12 6v7M9.5 8.5h5"/></svg></span>
+        <h4><span data-lang-it>Conosci la sua Parola</span><span data-lang-en>Know His Word</span></h4>
+        <p data-lang-it>Leggi il Vangelo, ascolta e medita: la Parola illumina il cammino.</p><p data-lang-en>Read the Gospel, listen and meditate: the Word lights the way.</p>
+      </div>
+      <div class="ic-virtue" data-reveal>
+        <span class="ic-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8.5 10.6 7a2 2 0 0 0-3 2.6L12 14l4.4-4.4a2 2 0 0 0-3-2.6L12 8.5Z"/><path d="M3 14l4 4h6M21 14l-4 4h-4"/></svg></span>
+        <h4><span data-lang-it>Ama il prossimo</span><span data-lang-en>Love your neighbour</span></h4>
+        <p data-lang-it>Rispetta, aiuta, perdona e sii gentile con tutti, soprattutto con chi è nel bisogno.</p><p data-lang-en>Respect, help, forgive and be kind to all, especially those in need.</p>
+      </div>
+      <div class="ic-virtue" data-reveal>
+        <span class="ic-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M6 8h12"/></svg></span>
+        <h4><span data-lang-it>Vivi i Sacramenti</span><span data-lang-en>Live the Sacraments</span></h4>
+        <p data-lang-it>Partecipa alla Messa, confessati, ricevi l'Eucaristia: sono doni di grazia.</p><p data-lang-en>Go to Mass, go to Confession, receive the Eucharist: they are gifts of grace.</p>
+      </div>
+      <div class="ic-virtue" data-reveal>
+        <span class="ic-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 2 1.5 3.5 0 4.5-1.5-1-1.5-2.5 0-4.5Z"/><rect x="8" y="9" width="8" height="13" rx="1.5"/></svg></span>
+        <h4><span data-lang-it>Testimonia con la vita</span><span data-lang-en>Witness with your life</span></h4>
+        <p data-lang-it>Sii luce nel mondo con le tue scelte, le tue parole e i tuoi gesti.</p><p data-lang-en>Be a light in the world through your choices, words and deeds.</p>
+      </div>
+      <div class="ic-virtue" data-reveal>
+        <span class="ic-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17s-4-2.4-4-5a2.2 2.2 0 0 1 4-1.3A2.2 2.2 0 0 1 16 12c0 2.6-4 5-4 5Z"/><path d="M12 2v2M4.2 5.2l1.4 1.4M19.8 5.2l-1.4 1.4M2 12h2M20 12h2"/></svg></span>
+        <h4><span data-lang-it>Coltiva le virtù</span><span data-lang-en>Grow in virtue</span></h4>
+        <p data-lang-it>Sii umile, paziente, generoso, sincero e riconoscente: il bene costruisce.</p><p data-lang-en>Be humble, patient, generous, sincere and grateful: goodness builds up.</p>
+      </div>
+    </div>
+    <div class="ic-thanks" data-reveal>
+      <p data-lang-it>Grazie per il tuo rispetto e la tua testimonianza.</p><p data-lang-en>Thank you for your respect and your witness.</p>
+      <small><span data-lang-it>Insieme rendiamo la chiesa un luogo di pace e incontro con Dio</span><span data-lang-en>Together let us make the church a place of peace and encounter with God</span></small>
+    </div>
+  </div>
+</section>
+
+{{ partial "piede.html" . }}
+
+<!-- ===== LOCANDINA A SCHERMO INTERO ===== -->
+<div class="poster-lb" id="poster-lb" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Locandina">
+  <button class="lb-close" type="button" aria-label="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+<script>
+/* Fede e vita — stato automatico degli avvisi (in arrivo / oggi / in corso / concluso),
+   evidenza del prossimo appuntamento, filtri per categoria e locandina a schermo intero. */
+(function () {
+  var en = function () { return document.documentElement.lang === 'en'; };
+  var DAY = 864e5, now = new Date(); now.setHours(0, 0, 0, 0);
+  var items = [].slice.call(document.querySelectorAll('.fv-item'));
+  function d(s) { var p = s.split('-'); return new Date(+p[0], p[1] - 1, +p[2]); }
+  function paint() {
+    var nextDone = {};
+    items.forEach(function (it) {
+      var box = it.closest('section').id;
+      var st = it.querySelector('.fv-status');
+      it.classList.remove('is-past', 'is-next');
+      if (it.dataset.weekly) {
+        var w = Math.min.apply(null, it.dataset.weekly.split(',').map(function (g) { return (+g - now.getDay() + 7) % 7; }));
+        st.textContent = w === 0 ? (en() ? 'Today' : 'Oggi') : w === 1 ? (en() ? 'Tomorrow' : 'Domani') : (en() ? 'In ' + w + ' days' : 'Tra ' + w + ' giorni');
+        st.className = 'fv-status ' + (w === 0 ? 'now' : 'soon'); st.hidden = false; return;
+      }
+      if (!it.dataset.start) return;
+      var s = d(it.dataset.start), e = d(it.dataset.end || it.dataset.start), txt, cls;
+      if (now > e) { txt = en() ? 'Ended' : 'Concluso'; cls = 'past'; it.classList.add('is-past'); }
+      else if (now >= s) { txt = (+s === +e) ? (en() ? 'Today' : 'Oggi') : (en() ? 'Ongoing' : 'In corso'); cls = 'now'; }
+      else {
+        var n = Math.round((s - now) / DAY);
+        txt = n === 1 ? (en() ? 'Tomorrow' : 'Domani') : (en() ? 'In ' + n + ' days' : 'Tra ' + n + ' giorni'); cls = 'soon';
+      }
+      if (cls !== 'past' && !nextDone[box]) { it.classList.add('is-next'); nextDone[box] = true; }
+      st.textContent = txt; st.className = 'fv-status ' + cls; st.hidden = false;
+    });
+  }
+  paint();
+  document.querySelectorAll('.lang-toggle button').forEach(function (b) { b.addEventListener('click', function () { setTimeout(paint, 0); }); });
+
+  // filtri (solo la bacheca #avvisi: i viaggi hanno la loro sezione)
+  var fitems = [].slice.call(document.querySelectorAll('#avvisi .fv-item'));
+  var counts = { all: fitems.length };
+  fitems.forEach(function (it) { counts[it.dataset.cat] = (counts[it.dataset.cat] || 0) + 1; });
+  document.querySelectorAll('[data-count]').forEach(function (b) { b.textContent = counts[b.dataset.count] || 0; });
+  document.querySelectorAll('[data-filter]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var f = btn.dataset.filter;
+      document.querySelectorAll('[data-filter]').forEach(function (b) { var on = b === btn; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+      fitems.forEach(function (it) { it.hidden = !(f === 'all' || it.dataset.cat === f); });
+    });
+  });
+
+  // locandina a schermo intero
+  var lb = document.getElementById('poster-lb'), img = lb.querySelector('img'), cap = lb.querySelector('figcaption'), last;
+  function close() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); document.body.classList.remove('lb-lock'); img.removeAttribute('src'); if (last) last.focus(); }
+  document.querySelectorAll('[data-poster]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      last = b; img.src = b.dataset.poster;
+      cap.textContent = en() ? b.dataset.captionEn : b.dataset.captionIt; img.alt = cap.textContent;
+      lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); document.body.classList.add('lb-lock');
+      lb.querySelector('.lb-close').focus();
+    });
+  });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.closest('.lb-close')) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+# Unità Pastorale Sacra Famiglia
+
+> Unità Pastorale cattolica dell'Arcidiocesi di Agrigento che riunisce le parrocchie di Gesù e Maria e di San Giuseppe a Campobello di Licata (AG). Sito ufficiale con storia delle chiese, orari delle celebrazioni, sacramenti, feste e vita della comunità.
+
+## Informazioni principali
+
+- **Nome**: Unità Pastorale Sacra Famiglia
+- **Parrocchie**: Gesù e Maria (Via Napoli) · San Giuseppe (Piazza San Giuseppe)
+- **Luogo**: Campobello di Licata (AG), Sicilia — Italia
+- **Diocesi**: Arcidiocesi di Agrigento (https://www.diocesiag.it/)
+{{- range hugo.Data.sacerdoti.sacerdoti }}
+- **{{ .ruolo }}**: {{ .nome }}{{ end }}
+- **Email**: {{ hugo.Data.contatti.email }}
+- **Sito**: https://www.unitapastoralesacrafamiglia.it/
+- **Lingue**: Italiano (principale), Inglese
+
+## Le due chiese
+
+- **Chiesa di Gesù e Maria**: la chiesa più antica di Campobello di Licata, risalente alla seconda metà del XVII secolo; nata come cappella del feudo prima della fondazione del paese (1681). Restaurata e riaperta al culto il 9 giugno 2013.
+- **Chiesa di San Giuseppe**: ricostruita intorno al 1865 sull'impianto di una chiesetta del 1800; navata unica con volta a botte finestrata, statua di San Giuseppe nell'abside, facciata con portale ligneo arcuato sormontata da un trittico di campane e una cripta del nucleo originario.
+
+## Feste e tradizioni
+
+- **San Giuseppe — 19 marzo**: mese di marzo dedicato al Santo Patriarca con novene e tavolate; nel giorno della festa le tradizionali "Tavole di San Giuseppe" e la rappresentazione della "Fuga in Egitto" con processione.
+- **Immacolata Concezione — 8 dicembre**: presso la chiesa di Gesù e Maria, con Messa solenne, processione, i tradizionali "vamparotti" (falò) e la "muffuletta".
+
+## Pagine del sito
+
+- [Home](https://www.unitapastoralesacrafamiglia.it/): panoramica della comunità, chiese, orari, sacramenti e feste.
+- [Le Chiese](https://www.unitapastoralesacrafamiglia.it/le-chiese.html): storia e architettura di Gesù e Maria e San Giuseppe.
+- [Orari e Sacramenti](https://www.unitapastoralesacrafamiglia.it/orari-e-sacramenti.html): orari delle celebrazioni e i sette sacramenti.
+
+## Orari delle Sante Messe ({{ lower hugo.Data.orari.periodo }})
+
+- **Domenica**: {{ range $i, $d := sort hugo.Data.orari.domenica "ora" }}{{ if $i }} · {{ end }}{{ .ora }} {{ .chiesa }}{{ end }}
+{{- range hugo.Data.orari.riquadri }}
+- **{{ .titolo }}**: {{ range $i, $r := .righe }}{{ if $i }}, {{ end }}{{ .nome }} {{ .orario }}{{ end }}.{{ with .nota }} {{ partial "md.html" . | plainify | htmlUnescape }}{{ end }}{{ end }}
+{{- $oggi := now.Format "2006-01-02" }}{{ range hugo.Data.orari.variazioni }}{{ $f := partial "giorno.html" .fino_al }}{{ if or (not $f) (ge $f $oggi) }}
+- **Variazione**: {{ partial "md.html" .testo | plainify | htmlUnescape }}{{ end }}{{ end }}
+
+## Matrimonio — linee guida per i futuri sposi
+Dettagli: https://www.unitapastoralesacrafamiglia.it/orari-e-sacramenti.html#matrimonio
+- **Tempistiche**: presentarsi in parrocchia almeno 6-12 mesi prima della data fissata per le nozze per avviare l'istruttoria matrimoniale.
+- **Documenti necessari**: certificato di Battesimo e Cresima ad "uso matrimonio" (dalla parrocchia in cui si sono ricevuti i sacramenti); certificato contestuale cumulativo civile (residenza, stato libero) rilasciato dal Comune; attestato di partecipazione al corso prematrimoniale.
+- **Pubblicazioni**: il parroco guida la coppia nella richiesta delle pubblicazioni religiose e civili.
+- **Matrimonio Concordatario** (rito religioso cattolico con effetti civili, basato sul Concordato tra la Santa Sede e lo Stato Italiano): oltre ai documenti del matrimonio civile servono attestato del corso prematrimoniale (di solito non oltre due mesi), certificato di battesimo ad uso matrimonio rilasciato da non più di sei mesi, certificato di Cresima e, se dopo i 16 anni si è stati residenti in un'altra diocesi, la Prova di Stato Libero Ecclesiastico (due testimoni o, in mancanza, giuramento). Seguono pubblicazioni civili in Comune, «consenso» davanti al parroco, pubblicazioni religiose in parrocchia; per sposarsi in un'altra diocesi serve lo «stato dei documenti» vidimato dalla Curia. Dopo la celebrazione il parroco trasmette l'atto al Comune entro 5 giorni; gli effetti civili decorrono dalla celebrazione.
+
+- [Vita Parrocchiale](https://www.unitapastoralesacrafamiglia.it/vita-parrocchiale.html): catechesi, gruppi, Caritas, anno liturgico e gallerie fotografiche dei momenti di comunità.
+- [Fede e vita](https://www.unitapastoralesacrafamiglia.it/fede-e-vita.html): bacheca degli avvisi, viaggi e pellegrinaggi, informazioni utili e la sezione "In chiesa, un luogo sacro da vivere con rispetto".
+- [Messaggio della Regina della Pace](https://www.unitapastoralesacrafamiglia.it/#regina-della-pace): in home il messaggio mensile di Medjugorje (del 25 di ogni mese), con approvazione ecclesiastica.
+- [Contatti](https://www.unitapastoralesacrafamiglia.it/contatti.html): email, indirizzi, mappe e modulo di contatto.
+- [Dona](https://www.unitapastoralesacrafamiglia.it/donazioni.html): come sostenere la comunità con un'offerta, online (carta) o tramite bonifico bancario.
+
+## Avvisi e appuntamenti attuali
+{{ range partial "viaggi-ordinati.html" . }}
+- **{{ .Title }}** ({{ .Permalink }}): {{ range $i, $d := partial "dettagli.html" . }}{{ if $i }} · {{ end }}{{ partial "md.html" .testo | plainify | htmlUnescape }}{{ end }}. {{ partial "breve.html" (dict "t" (.Params.testo | default "") "n" 400) }}{{ end }}
+{{- range partial "avvisi-ordinati.html" . }}{{ $f := partial "giorno.html" (.Params.fine | default .Params.inizio) }}{{ if or .Params.giorni_settimana (not $f) (ge $f $oggi) }}
+- **{{ .Title }}** (https://www.unitapastoralesacrafamiglia.it/fede-e-vita.html#{{ .File.ContentBaseName }}): {{ range $i, $d := partial "dettagli.html" . }}{{ if $i }} · {{ end }}{{ partial "md.html" .testo | plainify | htmlUnescape }}{{ end }}. {{ partial "breve.html" (dict "t" (.Params.testo | default "") "n" 400) }}{{ end }}{{ end }}
+
+## Gruppi
+{{ range hugo.Data.gruppi.gruppi }}
+- **{{ .nome }}**: {{ partial "md.html" .testo | plainify | htmlUnescape }}{{ range .turni }} {{ .chiesa }}: {{ partial "md.html" .giorno | plainify | htmlUnescape }}, {{ partial "md.html" .ora | plainify | htmlUnescape }}.{{ end }}{{ end }}
+
+## Momenti di comunità
+{{ range partial "momenti-ordinati.html" . }}
+- **{{ .Title }}**{{ with .Params.data_e_luogo }} ({{ . }}){{ end }}: {{ partial "breve.html" (dict "t" (.Params.testo | default "") "n" 250) }}{{ end }}
+
+## Note
+
+Sito realizzato da EMC Digital Solutions (https://www.emcdigitalsolutions.it/).

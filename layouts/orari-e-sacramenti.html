@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="it" data-email="{{ hugo.Data.contatti.email }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem('emc-lang')==='en')document.documentElement.lang='en';}catch(e){}</script>
+
+<title>Orari delle celebrazioni e Sacramenti · Unità Pastorale Sacra Famiglia</title>
+<meta name="description" content="Orari delle Sante Messe, Confessioni e Adorazione nelle chiese di Gesù e Maria e San Giuseppe a Campobello di Licata, e i sette sacramenti: come riceverli, a chi rivolgersi, documenti e linee guida per il Matrimonio concordatario.">
+<meta name="keywords" content="orari messe campobello di licata, orari celebrazioni, confessioni, sacramenti, battesimo, comunione, cresima, matrimonio, matrimonio concordatario, documenti matrimonio in chiesa, corso prematrimoniale, pubblicazioni matrimonio, unzione infermi">
+<link rel="canonical" href="https://www.unitapastoralesacrafamiglia.it/orari-e-sacramenti.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="geo.region" content="IT-AG"><meta name="geo.placename" content="Campobello di Licata">
+<meta name="geo.position" content="37.2575;13.9185"><meta name="ICBM" content="37.2575, 13.9185">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Unità Pastorale Sacra Famiglia">
+<meta property="og:title" content="Orari delle celebrazioni e Sacramenti">
+<meta property="og:description" content="Orari delle Messe, Confessioni e Adorazione e i sette sacramenti dell'Unità Pastorale Sacra Famiglia.">
+<meta property="og:url" content="https://www.unitapastoralesacrafamiglia.it/orari-e-sacramenti.html">
+<meta property="og:image" content="https://www.unitapastoralesacrafamiglia.it/assets/img/og-cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Orari delle celebrazioni e Sacramenti">
+<meta name="twitter:image" content="https://www.unitapastoralesacrafamiglia.it/assets/img/og-cover.jpg">
+<meta name="theme-color" content="#151b3c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://www.unitapastoralesacrafamiglia.it/"},
+{"@type":"ListItem","position":2,"name":"Orari e Sacramenti","item":"https://www.unitapastoralesacrafamiglia.it/orari-e-sacramenti.html"}]}
+</script>
+</head>
+<body>
+
+{{ partial "testata.html" . }}
+
+<section class="page-hero">
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <span data-lang-it>Orari e Sacramenti</span><span data-lang-en>Times &amp; Sacraments</span></div>
+    <span class="eyebrow hero-eyebrow">Celebrazioni · Sacramenti</span>
+    <h1 data-lang-it>Orari e Sacramenti</h1><h1 data-lang-en>Times &amp; Sacraments</h1>
+    <p class="lead" data-lang-it>Gli orari delle celebrazioni nelle due chiese e le informazioni per ricevere i sacramenti.</p>
+    <p class="lead" data-lang-en>The times of the celebrations in the two churches and how to receive the sacraments.</p>
+  </div>
+</section>
+
+<!-- ===== ORARI ===== -->
+<section class="pad bg-ivory" id="orari">
+  <div class="container">
+    <div class="section-head center" data-reveal>
+      <span class="eyebrow center">Orari delle celebrazioni</span>
+      <h2 data-lang-it>Sante Messe e preghiera</h2><h2 data-lang-en>Holy Mass and prayer</h2>
+      <p class="lead" data-lang-it>La preghiera scandisce la settimana nelle chiese di Gesù e Maria e San Giuseppe.</p>
+      <p class="lead" data-lang-en>Prayer marks the week in the churches of Gesù e Maria and San Giuseppe.</p>
+    </div>
+
+    <div class="text-center" data-reveal style="margin:-1rem 0 2.4rem">
+      <span class="notice-chip" style="background:linear-gradient(135deg,var(--gold-2),var(--gold))">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/><circle cx="12" cy="12" r="4"/></svg>
+        {{ partial "t.html" (dict "it" hugo.Data.orari.periodo "en" hugo.Data.orari.periodo_en) }}
+      </span>
+    </div>
+
+    <div class="grid g-2">
+      {{ partial "orari-domenica.html" . }}
+      {{ range $i, $r := hugo.Data.orari.riquadri }}{{ partial "orari-riquadro.html" (dict "r" $r "i" $i) }}
+      {{ end }}
+    </div>
+
+    {{ with hugo.Data.orari.locandina }}{{ $l := partial "foto.html" (dict "f" . "larga" 1600 "chi" "orari") }}
+    <figure class="locandina" data-reveal>
+      <img src="{{ $l.src }}" alt="Locandina degli orari delle Sante Messe dell'Unità Pastorale Sacra Famiglia" loading="lazy" width="{{ $l.w }}" height="{{ $l.h }}">
+      <figcaption data-lang-it>{{ hugo.Data.orari.periodo }} delle Sante Messe — Unità Pastorale Sacra Famiglia</figcaption>
+      <figcaption data-lang-en>{{ hugo.Data.orari.periodo_en | default hugo.Data.orari.periodo }} of Holy Masses — Sacra Famiglia Pastoral Unit</figcaption>
+    </figure>{{ end }}
+
+    <div class="text-center mt-3" data-reveal>
+      <a class="btn btn-outline" href="contatti.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <span data-lang-it>Richiedi gli orari aggiornati</span><span data-lang-en>Request the current times</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SACRAMENTI ===== -->
+<section class="pad bg-paper" id="sacramenti">
+  <div class="container-narrow">
+    <div class="section-head center" data-reveal>
+      <span class="eyebrow center">I Sacramenti</span>
+      <h2 data-lang-it>I sette sacramenti</h2><h2 data-lang-en>The seven sacraments</h2>
+      <p class="lead" data-lang-it>Segni efficaci della grazia, istituiti da Cristo e affidati alla Chiesa, che accompagnano ogni tappa della vita cristiana.</p>
+      <p class="lead" data-lang-en>Effective signs of grace, instituted by Christ and entrusted to the Church, accompanying every stage of Christian life.</p>
+    </div>
+
+    <div data-reveal>
+      <div class="sacrament">
+        <span class="num">I</span>
+        <div><h3 data-lang-it>Battesimo</h3><h3 data-lang-en>Baptism</h3>
+          <p data-lang-it>Porta d'ingresso alla vita cristiana: libera dal peccato originale e fa rinascere come figli di Dio. Per il Battesimo dei bambini si concorda un incontro di preparazione con i genitori.</p>
+          <p data-lang-en>The gateway to Christian life: it frees from original sin and gives new birth as children of God. For infant Baptism a preparation meeting is arranged with the parents.</p></div>
+      </div>
+      <div class="sacrament">
+        <span class="num">II</span>
+        <div><h3 data-lang-it>Riconciliazione (Confessione)</h3><h3 data-lang-en>Reconciliation (Confession)</h3>
+          <p data-lang-it>Il sacramento del perdono, nel quale si fa esperienza della misericordia di Dio. I sacerdoti sono disponibili prima delle celebrazioni e su richiesta.</p>
+          <p data-lang-en>The sacrament of forgiveness, in which we experience the mercy of God. Priests are available before celebrations and on request.</p></div>
+      </div>
+      <div class="sacrament">
+        <span class="num">III</span>
+        <div><h3 data-lang-it>Eucaristia (Prima Comunione)</h3><h3 data-lang-en>Eucharist (First Communion)</h3>
+          <p data-lang-it>Fonte e culmine della vita cristiana: il pane e il vino divengono Corpo e Sangue di Cristo. I bambini vi si preparano attraverso il cammino di catechesi.</p>
+          <p data-lang-en>Source and summit of Christian life: bread and wine become the Body and Blood of Christ. Children prepare through the catechesis journey.</p></div>
+      </div>
+      <div class="sacrament" id="cresima">
+        <span class="num">IV</span>
+        <div><h3 data-lang-it>Confermazione (Cresima)</h3><h3 data-lang-en>Confirmation</h3>
+          <p data-lang-it>Il dono dello Spirito Santo che rafforza la fede e rende testimoni di Cristo. Si riceve al termine di un apposito percorso di preparazione.</p>
+          <p data-lang-en>The gift of the Holy Spirit that strengthens faith and makes us witnesses of Christ. It is received at the end of a dedicated preparation path.</p>
+          <a class="card-news" href="vita-parrocchiale.html#cresima-adulti"><span class="dot"></span><span data-lang-it>Aperte le iscrizioni al corso per gli adulti · dal 16 ottobre ore 19:00</span><span data-lang-en>Adult course enrolment open · from 16 October, 7 pm</span></a></div>
+      </div>
+      <div class="sacrament sacrament-wide" id="matrimonio">
+        <span class="num">V</span>
+        <div><h3 data-lang-it>Matrimonio</h3><h3 data-lang-en>Marriage</h3>
+          <p data-lang-it>L'alleanza d'amore tra un uomo e una donna, benedetta da Dio e resa segno del suo amore. È previsto un corso di preparazione da concordare con i sacerdoti.</p>
+          <p data-lang-en>The covenant of love between a man and a woman, blessed by God and made a sign of his love. A preparation course is arranged with the priests.</p>
+
+          <!-- Linee guida per il Matrimonio (testo del parroco, 29/9/2026) -->
+          <aside class="mat-guide" id="matrimonio-linee-guida" aria-labelledby="mat-guide-title">
+            <span class="notice-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 12c0 4.7-7 9-7 9Z"/></svg><span data-lang-it>Per i futuri sposi</span><span data-lang-en>For engaged couples</span></span>
+            <h4 id="mat-guide-title"><span data-lang-it>Linee guida per il Matrimonio</span><span data-lang-en>Guidelines for Marriage</span></h4>
+            <ul class="mat-steps" data-lang-it>
+              <li><span class="ms-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                <div><strong>Tempistiche</strong><p>Presentarsi in parrocchia almeno 6-12 mesi prima della data fissata per le nozze per avviare l'istruttoria matrimoniale.</p></div></li>
+              <li><span class="ms-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+                <div><strong>Documenti necessari</strong>
+                  <ul>
+                    <li>Certificato di Battesimo e Cresima ad «uso matrimonio», da richiedere nella parrocchia in cui si sono ricevuti i sacramenti.</li>
+                    <li>Certificato contestuale cumulativo civile (residenza, stato libero) rilasciato dal Comune.</li>
+                    <li>Attestato di partecipazione al corso prematrimoniale.</li>
+                  </ul></div></li>
+              <li><span class="ms-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11v2a1 1 0 0 0 1 1h2l5 4V6L7 10H5a1 1 0 0 0-1 1Z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></span>
+                <div><strong>Pubblicazioni</strong><p>Il parroco guiderà la coppia nella richiesta delle pubblicazioni religiose e civili.</p></div></li>
+            </ul>
+            <ul class="mat-steps" data-lang-en>
+              <li><span class="ms-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                <div><strong>Timing</strong><p>Come to the parish at least 6-12 months before the wedding date to begin the pre-marriage enquiry.</p></div></li>
+              <li><span class="ms-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+                <div><strong>Required documents</strong>
+                  <ul>
+                    <li>Certificate of Baptism and Confirmation «for marriage purposes», to be requested from the parish where the sacraments were received.</li>
+                    <li>Combined civil certificate (residence, free status) issued by the Municipality.</li>
+                    <li>Certificate of attendance of the marriage preparation course.</li>
+                  </ul></div></li>
+              <li><span class="ms-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11v2a1 1 0 0 0 1 1h2l5 4V6L7 10H5a1 1 0 0 0-1 1Z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></span>
+                <div><strong>Banns</strong><p>The parish priest will guide the couple in requesting the religious and civil banns.</p></div></li>
+            </ul>
+          </aside>
+
+          <!-- Approfondimento: il Matrimonio Concordatario (testo del parroco, 29/9/2026) -->
+          <details class="mat-more" id="matrimonio-concordatario">
+            <summary><span class="mm-txt"><small><span data-lang-it>Approfondimento</span><span data-lang-en>Learn more</span></small><span class="mm-title"><span data-lang-it>Il Matrimonio Concordatario</span><span data-lang-en>The Concordat Marriage</span></span></span><span class="plus" aria-hidden="true"></span></summary>
+            <div class="mm-body" data-lang-it>
+              <p>Il matrimonio celebrato con rito religioso cattolico produce anche effetti civili. Prende il nome di <strong>Matrimonio Concordatario</strong> poiché si basa sul Concordato tra la Santa Sede e lo Stato Italiano.</p>
+              <p>I documenti necessari per la celebrazione del matrimonio con rito religioso comprendono tutti quelli previsti per il matrimonio civile, e inoltre:</p>
+              <ol class="mm-docs">
+                <li><strong>Attestato di frequenza al corso prematrimoniale</strong>
+                  <p>La Chiesa Cattolica richiede ai futuri sposi la partecipazione ad un apposito corso preparatorio al matrimonio, da seguire presso una delle Parrocchie di provenienza oppure in una terza a scelta; la durata di tale corso di solito non supera i due mesi;</p></li>
+                <li><strong>Certificato di battesimo ad uso matrimonio, rilasciato da non più di sei mesi</strong>
+                  <p>Tale documento viene rilasciato dalla Chiesa in cui è stato ricevuto il sacramento. Nel caso in cui sia impossibile procurarsi un certificato di battesimo recente o anche vecchio, sarà sufficiente andare dal Parroco insieme ad un'altra persona (cristiana) che confermi il ricevimento del sacramento;</p></li>
+                <li><strong>Certificato di Cresima</strong>
+                  <p>Deve essere richiesto al parroco della parrocchia in cui è avvenuto il battesimo. Di solito, la Cresima è annotata nel certificato di battesimo. Se così non fosse, il certificato va richiesto alla parrocchia in cui si è svolta la cerimonia;</p></li>
+                <li><strong>Prova di Stato Libero Ecclesiastico della persona</strong>
+                  <p>È necessaria quando uno degli sposi, dopo aver compiuto il sedicesimo anno di età, è stato residente in diocesi diverse da quella attuale. La Prova di Stato Libero avviene alla presenza di due testimoni: il Parroco istruisce un «processicolo» e raccoglie la testimonianza di due persone che hanno conosciuto lo sposo (o la sposa) nel periodo in cui ha avuto la residenza in un'altra diocesi. Se non vi sono testimoni, la prova avviene tramite giuramento dell'interessato.</p></li>
+              </ol>
+              <p>Prodotti tali certificati, il parroco consegna ai futuri sposi la richiesta di pubblicazioni civili da portare in Comune. Quindi si procede con la prassi civile, al termine della quale l'Ufficiale di Stato Civile rilascerà il certificato di avvenute pubblicazioni civili. Tale documento, insieme ai certificati religiosi, verrà poi portato al Parroco che interrogherà separatamente i futuri sposi, durante il cosiddetto «consenso».</p>
+              <p>Accertata l'assenza di irregolarità, il Parroco provvede alle «Pubblicazioni Religiose». Le pubblicazioni, che indicano le generalità degli sposi e il luogo in cui intendono celebrare il matrimonio, vanno esposte in parrocchia o in entrambe se gli sposi non appartengono alla stessa.</p>
+              <p>Qualora la coppia abbia deciso di sposarsi presso una Diocesi differente dalla propria, il Parroco di quest'ultima rilascia un modulo denominato «stato dei documenti» che, vidimato dalla Curia, andrà consegnato alla Parrocchia prescelta per poter procedere al matrimonio.</p>
+              <p>Subito dopo la celebrazione, il Parroco compila l'atto di matrimonio in duplice originale ed entro i successivi 5 giorni ne trasmette una copia all'ufficiale di stato civile del comune in cui è avvenuto il matrimonio stesso. L'ufficiale trascrive l'atto il giorno seguente e comunica l'avvenuto adempimento al parroco.</p>
+              <h5>Effetti del Matrimonio Concordatario</h5>
+              <p>Il matrimonio concordatario produce gli stessi effetti del matrimonio civile: non dal momento della trascrizione, ma da quello della celebrazione anche se l'ufficiale dello stato civile, per qualsiasi ragione, abbia effettuato la trascrizione oltre il termine prescritto. Quest'efficacia retroattiva della trascrizione non è irrilevante: basti pensare al caso del coniuge che muore subito dopo la celebrazione, e che trasmette così al coniuge superstite parte della propria eredità: il coniuge superstite ha la qualità di legittimario.</p>
+            </div>
+            <div class="mm-body" data-lang-en>
+              <p>A marriage celebrated with the Catholic religious rite also has civil effects. It is called a <strong>Concordat Marriage</strong> because it is based on the Concordat between the Holy See and the Italian State.</p>
+              <p>The documents required for a marriage with the religious rite include all those required for a civil marriage, and in addition:</p>
+              <ol class="mm-docs">
+                <li><strong>Certificate of attendance of the marriage preparation course</strong>
+                  <p>The Catholic Church asks engaged couples to attend a specific marriage preparation course, held in one of their home parishes or in a third parish of their choice; the course usually lasts no longer than two months;</p></li>
+                <li><strong>Baptism certificate for marriage purposes, issued no more than six months earlier</strong>
+                  <p>This document is issued by the church where the sacrament was received. If it is impossible to obtain a recent or even an old baptism certificate, it is enough to go to the parish priest together with another (Christian) person who confirms that the sacrament was received;</p></li>
+                <li><strong>Confirmation certificate</strong>
+                  <p>It must be requested from the parish priest of the parish where the baptism took place. Confirmation is usually recorded on the baptism certificate. If not, the certificate must be requested from the parish where the ceremony took place;</p></li>
+                <li><strong>Proof of ecclesiastical free status</strong>
+                  <p>It is required when one of the spouses, after turning sixteen, has lived in dioceses other than the current one. The proof of free status takes place in the presence of two witnesses: the parish priest conducts a short inquiry (the «processicolo») and gathers the testimony of two people who knew the bride or groom while they lived in another diocese. If there are no witnesses, the proof is given by the person's own oath.</p></li>
+              </ol>
+              <p>Once these certificates have been produced, the parish priest gives the couple the request for civil banns to take to the Municipality. The civil procedure then follows, at the end of which the Civil Registrar issues the certificate confirming that the civil banns have been published. This document, together with the religious certificates, is then brought to the parish priest, who interviews the bride and groom separately during the so-called «consent».</p>
+              <p>Once it is established that there are no irregularities, the parish priest publishes the «Religious Banns». The banns, which state the personal details of the couple and the place where they intend to marry, are displayed in the parish, or in both parishes if the spouses do not belong to the same one.</p>
+              <p>If the couple has decided to marry in a diocese other than their own, the parish priest of their own parish issues a form called «status of documents» which, once endorsed by the Curia, must be delivered to the chosen parish so that the marriage can take place.</p>
+              <p>Immediately after the celebration, the parish priest draws up the marriage record in two originals and, within the following 5 days, sends a copy to the Civil Registrar of the municipality where the marriage took place. The registrar transcribes the record the following day and informs the parish priest that this has been done.</p>
+              <h5>Effects of the Concordat Marriage</h5>
+              <p>A Concordat marriage has the same effects as a civil marriage: not from the moment of transcription, but from the moment of the celebration, even if the Civil Registrar, for whatever reason, carried out the transcription after the prescribed deadline. This retroactive effect of the transcription is far from irrelevant: consider the case of a spouse who dies immediately after the celebration and thus passes part of their estate to the surviving spouse, who is entitled to a reserved share of the inheritance.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="sacrament">
+        <span class="num">VI</span>
+        <div><h3 data-lang-it>Ordine Sacro</h3><h3 data-lang-en>Holy Orders</h3>
+          <p data-lang-it>Il sacramento che consacra al ministero di diaconi, sacerdoti e vescovi, al servizio del popolo di Dio.</p>
+          <p data-lang-en>The sacrament that consecrates to the ministry of deacons, priests and bishops, in service to the people of God.</p></div>
+      </div>
+      <div class="sacrament">
+        <span class="num">VII</span>
+        <div><h3 data-lang-it>Unzione degli Infermi</h3><h3 data-lang-en>Anointing of the Sick</h3>
+          <p data-lang-it>Il conforto della grazia di Dio nella malattia e nella fragilità. Per gli ammalati a casa è possibile richiedere la visita del sacerdote.</p>
+          <p data-lang-en>The comfort of God's grace in illness and frailty. For the sick at home, a visit from the priest can be requested.</p></div>
+      </div>
+    </div>
+
+    <div class="card mt-3" data-reveal style="text-align:center;background:var(--ivory-2);border-color:var(--line-gold)">
+      <h3 data-lang-it>Come richiedere un sacramento</h3><h3 data-lang-en>How to request a sacrament</h3>
+      <p class="mt-1" data-lang-it>Per informazioni e per avviare la preparazione, scrivi alla parrocchia o parla con i sacerdoti al termine delle celebrazioni.</p>
+      <p class="mt-1" data-lang-en>For information and to begin preparation, write to the parish or speak with the priests after the celebrations.</p>
+      <a class="btn btn-gold mt-2" href="mailto:{{ hugo.Data.contatti.email }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        {{ hugo.Data.contatti.email }}
+      </a>
+    </div>
+  </div>
+</section>
+
+{{ partial "piede.html" . }}
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

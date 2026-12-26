@@ -1,0 +1,72 @@
+{{- $p := .Params -}}{{- $e := $p.inglese | default dict -}}{{- $id := .File.ContentBaseName -}}{{- $sez := .Section -}}
+{{- $cat := cond (eq $sez "viaggi") "viaggi" ($p.categoria | default "parrocchia") -}}
+{{- $nomi := dict "parrocchia" (slice "La nostra comunità" "Our community") "chiesa" (slice "Chiesa universale" "Universal Church") "vita" (slice "Vita concreta" "Everyday life") "viaggi" (slice "Viaggi e Pellegrinaggi" "Trips and Pilgrimages") -}}
+{{- $tag := index $nomi $cat -}}
+{{- $in := partial "giorno.html" $p.inizio -}}{{- $fi := partial "giorno.html" ($p.fine | default $p.inizio) -}}
+{{- $det := partial "dettagli.html" . -}}
+{{- $te := $e.title | default .Title -}}
+{{- $loc := partial "foto.html" (dict "f" $p.locandina "luogo" $p.luogo "piccola" 560 "larga" 1600 "chi" .File.Path) -}}
+{{- $min := $loc.piccola -}}{{- with $p.miniatura }}{{ $min = strings.TrimPrefix "/" . }}{{ end -}}
+{{- $url := printf "%savviso/%s.html" site.BaseURL $id -}}
+<article class="fv-item" id="{{ $id }}" data-cat="{{ $cat }}"{{ with $p.giorni_settimana }} data-weekly="{{ delimit . "," }}"{{ end }}{{ with $in }} data-start="{{ . }}"{{ end }}{{ if and $fi (or $p.fine (not $p.giorni_settimana)) }} data-end="{{ $fi }}"{{ end }} data-reveal>
+{{- if ($p.riquadro_data | default dict).riga1 }}{{ with $p.riquadro_data }}
+  <div class="fv-date evergreen weekly" aria-hidden="true">{{ partial "ico.html" (.icona | default "cal") }}<span class="m">{{ partial "t.html" (dict "it" .riga1 "en" .riga1_en) }}</span><span class="y">{{ partial "t.html" (dict "it" .riga2 "en" .riga2_en) }}</span></div>{{ end }}
+{{- else if $p.giorni_settimana }}
+  {{- $gi := slice "domenica" "lunedì" "martedì" "mercoledì" "giovedì" "venerdì" "sabato" }}{{ $ge := slice "Sunday" "Monday" "Tuesday" "Wednesday" "Thursday" "Friday" "Saturday" }}{{ $a := slice }}{{ $b := slice }}
+  {{- range $p.giorni_settimana }}{{ $a = $a | append (index $gi (int .)) }}{{ $b = $b | append (index $ge (int .)) }}{{ end }}
+  <div class="fv-date evergreen weekly" aria-hidden="true">{{ partial "ico.html" "cal" }}<span class="m"><span data-lang-it>Ogni {{ delimit $a ", " " e " }}</span><span data-lang-en>Every {{ delimit $b ", " " and " }}</span></span>{{ with $p.ora_inizio }}<span class="y"><span data-lang-it>ore {{ . }}</span><span data-lang-en>{{ partial "oraen.html" . }}</span></span>{{ end }}</div>
+{{- else if and $in (ne $in $fi) (ne $sez "viaggi") }}{{ $a := time.AsTime $in }}{{ $b := time.AsTime $fi }}
+  <div class="fv-date evergreen weekly" aria-hidden="true">{{ partial "ico.html" "cal" }}<span class="m"><span data-lang-it>{{ $a.Format "2" }} {{ partial "datait.html" (dict "d" $a "f" "mesebreve") }}</span><span data-lang-en>{{ $a.Format "2" }} {{ partial "dataen.html" (dict "d" $a "f" "mesebreve") }}</span></span><span class="y"><span data-lang-it>{{ $b.Format "2" }} {{ partial "datait.html" (dict "d" $b "f" "mesebreve") }}</span><span data-lang-en>{{ $b.Format "2" }} {{ partial "dataen.html" (dict "d" $b "f" "mesebreve") }}</span></span></div>
+{{- else if $in }}{{ $a := time.AsTime $in }}
+  <div class="fv-date" aria-hidden="true"><span class="d">{{ $a.Format "2" }}</span><span class="m"><span data-lang-it>{{ partial "datait.html" (dict "d" $a "f" "mese") }}</span><span data-lang-en>{{ partial "dataen.html" (dict "d" $a "f" "mese") }}</span></span><span class="y">{{ $a.Format "2006" }}</span></div>
+{{- else }}
+  <div class="fv-date evergreen" aria-hidden="true">{{ partial "ico.html" "infinity" }}<span class="m"><span data-lang-it>Sempre</span><span data-lang-en>Always</span></span><span class="y"><span data-lang-it>valido</span><span data-lang-en>useful</span></span></div>
+{{- end }}
+  <div class="fv-card">
+    <button class="fv-poster" type="button" data-poster="{{ $loc.src }}" data-caption-it="{{ .Title }}" data-caption-en="{{ $te }}" aria-label="Apri la locandina: {{ .Title }}">
+      <img src="{{ $min }}" alt="{{ $p.locandina_descrizione | default (printf "Locandina: %s" .Title) }}" loading="lazy" width="560" height="560">
+      <span class="fv-zoom">{{ partial "ico.html" "zoom" }}<span data-lang-it>Locandina</span><span data-lang-en>Poster</span></span>
+    </button>
+    <div class="fv-body">
+      <div class="fv-tags"><span class="fv-tag {{ $cat }}"><span data-lang-it>{{ index $tag 0 }}</span><span data-lang-en>{{ index $tag 1 }}</span></span>{{ with $p.etichetta }}<span class="fv-flag">{{ partial "t.html" (dict "it" . "en" $e.etichetta) }}</span>{{ end }}<span class="fv-status" hidden></span></div>
+      <h3 data-lang-it>{{ .Title }}</h3><h3 data-lang-en>{{ $te }}</h3>
+      {{- with $det }}
+      <div class="fv-when">{{ range . }}<div class="fv-when-row">{{ partial "ico.html" (index (dict "data" "cal" "orario" "clock" "luogo" "pin") (.tipo | default "data") | default .tipo) }}<span>{{ partial "t.html" (dict "it" .testo "en" .en) }}</span></div>{{ end }}</div>
+      {{- end }}
+      {{ with $p.testo }}{{ partial "paragrafi.html" (dict "it" . "en" $e.testo) }}{{ end }}
+      {{- with $p.punti }}
+      <ul class="fv-facts">{{ range . }}<li>{{ partial "ico.html" "check" }}<span>{{ partial "t.html" (dict "it" .testo "en" .en) }}</span></li>{{ end }}</ul>
+      {{- end }}
+      {{- with $p.programma }}
+      <details class="imm-program"{{ if $p.programma_aperto }} open{{ end }}>
+        <summary><span data-lang-it>Il programma giorno per giorno</span><span data-lang-en>The programme day by day</span></summary>
+        <ol class="imm-days">{{ range . }}{{ $g := .inglese | default dict }}<li class="imm-day{{ if eq .evidenza "festa" }} is-feast{{ else if eq .evidenza "vigilia" }} is-eve{{ end }}"><div class="imm-day-h"><b>{{ partial "t.html" (dict "it" .giorno "en" $g.giorno) }}</b>{{ with .titolo }}<em>{{ partial "t.html" (dict "it" . "en" $g.titolo) }}</em>{{ end }}</div>
+          {{- with .nota }}<p class="imm-note">{{ partial "t.html" (dict "it" . "en" $g.nota) }}</p>{{ end }}
+          {{- with .orari }}<ul>{{ range . }}<li><time>{{ .ora }}</time><span>{{ partial "t.html" (dict "it" .testo "en" .en) }}</span></li>{{ end }}</ul>{{ end }}
+          {{- with .in_fondo }}<p class="imm-foot">{{ partial "t.html" (dict "it" . "en" $g.in_fondo) }}</p>{{ end }}</li>{{ end }}</ol>
+      </details>
+      {{- end }}
+      {{- with $p.condizioni }}
+      <details class="imm-program">
+        <summary><span data-lang-it>Cosa comprende la quota · voli · documenti</span><span data-lang-en>What the price includes · flights · documents</span></summary>
+        <div class="trip-terms">{{ range . }}
+          <p class="trip-terms-h">{{ partial "t.html" (dict "it" .titolo "en" .en) }}</p>
+          <ul class="fv-facts">{{ range .voci }}<li>{{ partial "ico.html" "check" }}<span>{{ partial "t.html" (dict "it" .testo "en" .en) }}</span></li>{{ end }}</ul>{{ end }}
+        </div>
+      </details>
+      {{- end }}
+      {{- if $p.moduli }}{{ partial "moduli.html" . }}{{ end }}
+      {{- with $p.blocco_speciale }}{{ partial (printf "speciali/avviso-%s.html" .) $ }}{{ end }}
+      {{- with $p.citazione }}{{ if .testo }}
+      <blockquote class="fv-quote">{{ partial "ico.html" "quote" }}<p>{{ partial "t.html" (dict "it" .testo "en" .en) }}{{ if .fonte }} <cite>{{ partial "t.html" (dict "it" .fonte "en" .fonte_en) }}</cite>{{ end }}</p></blockquote>
+      {{- end }}{{ end }}
+      {{- with $p.aiuto }}
+      <p class="fv-help">{{ partial "t.html" (dict "it" . "en" $e.aiuto) }}</p>
+      {{- end }}
+      {{- with $p.fonte }}
+      <p class="fv-credit">{{ partial "ico.html" "info" }}<span>{{ partial "t.html" (dict "it" . "en" $e.fonte) }}</span></p>
+      {{- end }}
+      {{ $q := index $det 0 | default dict }}{{ partial "condividi.html" (dict "url" $url "titolo" .Title "titolo_en" $te "quando" ($q.testo | default "") "quando_en" ($q.en | default "") "img" $loc.src "file" (path.Base $loc.src)) }}
+    </div>
+  </div>
+</article>
