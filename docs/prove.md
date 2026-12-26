@@ -12,7 +12,7 @@
 | Immagine tolta per errore | ok, si vede la foto della chiesa |
 | Costruzione e controlli su GitHub (Linux) | ok |
 | Pubblicazione dal vivo (26/12): 401 indirizzi online, dominio, HTTPS, pannello raggiungibile | ok |
-| Accesso reale al pannello e primo salvataggio | **da fare** |
+| Accesso reale al pannello: avviso creato ed eliminato dal vivo (26/12), pubblicazione automatica riuscita | ok |
 | Telefono di Don Marco | **da fare** |
 
 Il pannello è stato provato su una copia locale dei file: `strumenti/pannello.mjs`.
