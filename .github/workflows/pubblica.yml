@@ -3,14 +3,14 @@ name: Pubblica il sito
 # Se un controllo fallisce non si pubblica nulla: online resta la versione precedente.
 on:
   push:
-    branches: [main]
+    branches: [main, 'prova/**', hugo-sveltia]   # sugli altri rami solo i controlli, senza pubblicare
   schedule:
     - cron: '10 23 * * *'   # 00:10 in Italia con l'ora solare, 01:10 con quella legale
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: pubblica
+  group: pubblica-${{ github.ref }}
   cancel-in-progress: true
 env:
   HUGO: 0.166.0
@@ -36,6 +36,7 @@ jobs:
         with: { path: public }
   pubblica:
     needs: prepara
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions: { pages: write, id-token: write }
