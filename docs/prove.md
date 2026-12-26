@@ -3,7 +3,7 @@
 | Prova | Esito |
 |---|---|
 | Testi, collegamenti e immagini: confronto automatico col sito precedente, pagina per pagina | ok, differenze solo volute |
-| Aspetto a 360, 768 e 1440 px, confronto col sito precedente | ok (contatti, donazioni e privacy: solo confronto dei testi a 768 e 1440) |
+| Aspetto a 360, 768 e 1440 px, confronto col sito precedente | ok, differenze solo volute (home e ordine degli avvisi) |
 | 714 collegamenti interni, dati per Google, pagine attese | ok, 0 errori |
 | Filtri, locandina a schermo intero, gallerie, inglese, pagine di condivisione | ok |
 | Pannello: modifica e salvataggio di tutti i 36 avvisi, viaggi e momenti e delle 7 sezioni | ok, nessun campo perso |
